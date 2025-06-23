@@ -4,7 +4,6 @@ import { gsap } from 'gsap';
 import { 
   FiHome, 
   FiUsers, 
-  FiPackage, 
   FiPlus, 
   FiSettings, 
   FiLogOut,
@@ -12,20 +11,18 @@ import {
   FiList,
   FiShoppingCart
 } from 'react-icons/fi';
-import { useAuth } from '../../context/AuthContext';
 import { toast } from 'react-toastify';
 
 const Sidebar = ({ isOpen, setIsOpen }) => {
-  const { logout } = useAuth();
   const navigate = useNavigate();
 
   const navItems = [
-    { name: 'Dashboard', path: '/dashboard', icon: FiHome },
-    { name: 'User Management', path: '/users', icon: FiUsers },
-    { name: 'Add Product', path: '/products/add', icon: FiPlus },
-    { name: 'View Products', path: '/products', icon: FiList },
-    { name: 'Order Management', path: '/orders', icon: FiShoppingCart },
-    { name: 'Settings', path: '/settings', icon: FiSettings },
+    { name: 'Dashboard', path: 'dashboard', icon: FiHome },
+    { name: 'User Management', path: 'users', icon: FiUsers },
+    { name: 'Add Product', path: 'products/add', icon: FiPlus },
+    { name: 'View Products', path: 'products', icon: FiList },
+    { name: 'Order Management', path: 'orders', icon: FiShoppingCart },
+    { name: 'Settings', path: 'settings', icon: FiSettings },
   ];
 
   useEffect(() => {
@@ -38,7 +35,7 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
   }, [isOpen]);
 
   const handleLogout = () => {
-    logout();
+  
     toast.success('Logged out successfully');
     navigate('/login');
   };

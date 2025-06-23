@@ -5,8 +5,6 @@ import {
   FiPackage, 
   FiShoppingCart, 
   FiDollarSign,
-  FiTrendingUp,
-  FiTrendingDown
 } from 'react-icons/fi';
 import StatsCard from '../components/Dashboard/StatsCard';
 import RecentOrders from '../components/Dashboard/RecentOrders';

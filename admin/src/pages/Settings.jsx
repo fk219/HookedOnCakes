@@ -1,20 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { FiUser, FiSettings, FiBell, FiShield, FiSave } from 'react-icons/fi';
-import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
 import { toast } from 'react-toastify';
 
 const Settings = () => {
-  const { user } = useAuth();
-  const { isDark, toggleTheme } = useTheme();
   
   const [activeTab, setActiveTab] = useState('profile');
   const [profileData, setProfileData] = useState({
-    name: user?.name || 'Admin User',
-    email: user?.email || 'admin@cakestore.com',
+    name: 'Admin User',
+    email: 'admin@cakestore.com',
     phone: '+1234567890',
-    role: user?.role || 'admin',
+    role: 'admin', // Removed reference to user?.role
     avatar: ''
   });
 
@@ -220,13 +216,12 @@ const Settings = () => {
             </div>
             <button
               type="button"
-              onClick={toggleTheme}
               className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                isDark ? 'bg-blue-600' : 'bg-gray-200'
+                false ? 'bg-blue-600' : 'bg-gray-200' // Placeholder for dark mode toggle
               }`}
             >
               <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                isDark ? 'translate-x-6' : 'translate-x-1'
+                false ? 'translate-x-6' : 'translate-x-1' // Placeholder for dark mode toggle
               }`} />
             </button>
           </div>
