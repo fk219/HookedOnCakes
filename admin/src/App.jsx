@@ -23,7 +23,7 @@ export const backendURL = import.meta.env.backendURL;
 // Main App component that sets up routing and global UI structure
 function App() {
   // State to manage authentication token, initialized with '1' (truthy, so authenticated routes render)
-  const [token, setToken] = useState('');
+  const [token, setToken] = useState('sd');
 
   return (
     // BrowserRouter (aliased as Router) provides routing context for the app
