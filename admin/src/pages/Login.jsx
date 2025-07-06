@@ -21,6 +21,7 @@ const Login = () => {
   const handleSubmit = async (e) => {
     try{
       e.preventDefault()
+      console.log(email, password)
       const backendURL = 'https://9kh7p2-5000.csb.app'
       const response = await axios.post(backendURL + '/api/user/owner', {email, password})
       console.log(response)
