@@ -1,7 +1,6 @@
-import React, { useContext, useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ShopContext } from '../context/ShopContext';
 import Title from '../components/Title';
 
 // Register ScrollTrigger with GSAP
@@ -30,9 +29,17 @@ const STYLES = {
 };
 
 const Orders = () => {
-  const context = useContext(ShopContext);
-  const products = context?.products || [];
-  const currency = context?.currency || '₹';
+  const [orders, setOrders] = useState([])
+  const currency = '₹'
+  const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
+  useEffect(() => {
+    const token = localStorage.getItem('hoc_user_token') || ''
+    if(!token) return
+    fetch(backendURL + '/api/order/my', { headers: { Authorization: `Bearer ${token}` }})
+      .then(r => r.json())
+      .then(d => { if(d && d.success) setOrders(d.orders) })
+      .catch(()=>{})
+  }, [])
 
   // Refs for GSAP animations
   const containerRef = useRef(null);
@@ -120,10 +127,10 @@ const Orders = () => {
         }
       );
     });
-  }, [products]);
+  }, [orders]);
 
   // Handle empty state
-  if (!products || products.length === 0) {
+  if (!orders || orders.length === 0) {
     return (
       <div className={STYLES.container} ref={containerRef}>
         <div className={STYLES.titleSection}>
@@ -142,7 +149,7 @@ const Orders = () => {
         <Title text1={'My'} text2={'ORDERS'} />
       </div>
       <div>
-        {products.slice(1, 4).map((item, index) => (
+        {orders.map((order, index) => (
           <div
             key={index}
             ref={el => orderItemsRef.current[index] = el}
@@ -156,25 +163,20 @@ const Orders = () => {
                 onError={() => console.error(`Failed to load image for ${item.name}`)}
               />
               <div className={STYLES.productDetailsWrapper}>
-                <p className={STYLES.productDetails}>{item.name}</p>
+                <p className={STYLES.productDetails}>Order #{order._id.slice(-6).toUpperCase()}</p>
                 <div className={STYLES.productOptions}>
-                  <p className={STYLES.price}>{currency} {item.price}</p>
-                  <p className={STYLES.optionTag}>{item.size}</p>
-                  <p className={STYLES.optionTag}>{item.crumbFlavor}</p>
-                  <p className={STYLES.optionTag}>{item.shape}</p>
-                  {item.isEggless && (
-                    <p className={STYLES.optionTag}>Eggless</p>
-                  )}
+                  <p className={STYLES.price}>{currency} {order.total}</p>
+                  <p className={STYLES.optionTag}>{order.items.map(i=>i.size).join(', ')}</p>
                 </div>
                 <p className={STYLES.date}>
-                  Date: <span className={STYLES.dateValue}>21 September 2024</span>
+                  Date: <span className={STYLES.dateValue}>{new Date(order.createdAt).toLocaleString()}</span>
                 </p>
               </div>
             </div>
             <div className={STYLES.statusWrapper}>
               <div className={STYLES.status}>
                 <p className={STYLES.statusDot}></p>
-                <p className={STYLES.statusText}>Ready To Ship</p>
+                <p className={STYLES.statusText}>{order.status}</p>
               </div>
               <button className={`${STYLES.trackButton} track-button`}>
                 Track Order

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -28,6 +29,8 @@ const Login = () => {
     password: ''
   });
   const [error, setError] = useState('');
+  const navigate = useNavigate();
+  const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
 
   // Refs for GSAP animations
   const containerRef = useRef(null);
@@ -61,10 +64,40 @@ const Login = () => {
       return;
     }
 
-    // Log form data (replace with actual API call in production)
-    console.log('Form submitted:', { ...formData, action: currentState });
-    // Reset form after submission
-    setFormData({ name: '', email: '', password: '' });
+    try{
+      if(currentState === 'Sign Up'){
+        const res = await fetch(backendURL + '/api/user/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: formData.name, email: formData.email, password: formData.password })
+        })
+        const data = await res.json()
+        if(data && data.success && data.token){
+          localStorage.setItem('hoc_user_token', data.token)
+          navigate('/')
+        } else {
+          setError(data?.message || 'Sign up failed')
+          return
+        }
+      } else {
+        const res = await fetch(backendURL + '/api/user/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: formData.email, password: formData.password })
+        })
+        const data = await res.json()
+        if(data && data.success && data.token){
+          localStorage.setItem('hoc_user_token', data.token)
+          navigate('/')
+        } else {
+          setError(data?.message || 'Login failed')
+          return
+        }
+      }
+      setFormData({ name: '', email: '', password: '' })
+    }catch(e){
+      setError('Request failed')
+    }
   };
 
   // GSAP Animations
