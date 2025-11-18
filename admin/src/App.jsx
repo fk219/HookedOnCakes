@@ -1,7 +1,7 @@
-import { useState, lazy, Suspense, Component } from 'react'; // Importing React hooks, lazy loading, and Component for error boundary
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'; // Importing routing components from react-router-dom
-import { ToastContainer } from 'react-toastify'; // Importing ToastContainer for displaying notifications
-import 'react-toastify/dist/ReactToastify.css'; // Importing default styles for react-toastify
+import { useEffect, useState, lazy, Suspense } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 // Importing Layout component for wrapping authenticated routes with a common layout (e.g., sidebar, header)
 import Layout from './components/Layout/Layout';
@@ -17,13 +17,16 @@ const OrderManagement = lazy(() => import('./pages/OrderManagement')); // Page f
 const Settings = lazy(() => import('./pages/Settings')); // Page for user settings
 
 
-export const backendURL = import.meta.env.backendURL;
+const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
 
 
 // Main App component that sets up routing and global UI structure
 function App() {
-  // State to manage authentication token, initialized with '1' (truthy, so authenticated routes render)
-  const [token, setToken] = useState('sd');
+  const [token, setToken] = useState('');
+  useEffect(() => {
+    const t = localStorage.getItem('hoc_admin_token') || '';
+    setToken(t);
+  }, []);
 
   return (
     // BrowserRouter (aliased as Router) provides routing context for the app
@@ -42,7 +45,7 @@ function App() {
                   {/* Public route for the login page */}
                   <Route
                     path="/login"
-                    element={<Login setToken={setToken} />} // Pass setToken to update token on login
+                    element={<Login setToken={setToken} backendURL={backendURL} />}
                   />
                   {/* Catch-all route redirects unauthenticated users to login */}
                   <Route path="*" element={<Navigate to="/login" replace />} />

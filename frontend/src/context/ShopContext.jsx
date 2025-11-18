@@ -1,6 +1,4 @@
 import { createContext, useEffect, useState } from 'react';
-// import { products } from '../assets/assets';
-import { products } from '../assets/products';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 
@@ -12,11 +10,35 @@ const ShopContextProvider = (props) => {
   const [search, setSearch] = useState('');
   const [showSearch, setShowSearch] = useState(false);
   const [cartItems, setCartItems] = useState({});
+  const [products, setProducts] = useState([]);
   const navigate = useNavigate();
 
   useEffect(() => {
-    console.log(cartItems);
-  }, [cartItems]);
+    const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
+    fetch(backendURL + '/api/product/list')
+      .then(r => r.json())
+      .then(d => {
+        if(d && d.success){
+          setProducts(d.products)
+        }
+      })
+      .catch(() => {})
+  }, []);
+
+  useEffect(() => {
+    try{
+      const saved = localStorage.getItem('hoc_cart')
+      if(saved){
+        setCartItems(JSON.parse(saved))
+      }
+    }catch{}
+  }, [])
+
+  useEffect(() => {
+    try{
+      localStorage.setItem('hoc_cart', JSON.stringify(cartItems))
+    }catch{}
+  }, [cartItems])
 
   const addToCart = async (itemId, isEggless, size, crumbFlavor, shape) => {
     // Build an array of missing selections.
@@ -109,13 +131,13 @@ const ShopContextProvider = (props) => {
 
     for (const key in cartItems) {
       const item = cartItems[key];
-      const productData = products.find(
+    const productData = products.find(
         (product) => product._id === item.itemId
       );
 
       if (productData) {
         const selectedSizePrice =
-          productData.sizes[item.size]?.price || productData.price;
+          productData.sizes?.[item.size]?.price || productData.price || 0;
         totalAmount += selectedSizePrice * item.qty;
       }
     }

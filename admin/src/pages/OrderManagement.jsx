@@ -4,120 +4,7 @@ import { FiSearch, FiFilter, FiEye, FiEdit, FiPackage, FiTruck, FiCheck, FiClock
 import { toast } from 'react-toastify';
 
 const OrderManagement = () => {
-  const [orders, setOrders] = useState([
-    {
-      id: '#ORD-001',
-      customerName: 'Sarah Johnson',
-      customerEmail: 'sarah@example.com',
-      customerAddress: 'New York, NY, 10001',
-      items: [
-        {
-          name: 'Chocolate Fudge Cake',
-          quantity: 1,
-          size: '1 Kg',
-          price: 45.00,
-          image: 'https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&dpr=1'
-        }
-      ],
-      totalAmount: 45.00,
-      paymentMethod: 'Credit Card',
-      paymentStatus: 'Paid',
-      orderStatus: 'Order Placed',
-      orderDate: '2024-01-15',
-      deliveryDate: '2024-01-17'
-    },
-    {
-      id: '#ORD-002',
-      customerName: 'Mike Chen',
-      customerEmail: 'mike@example.com',
-      customerAddress: 'Los Angeles, CA, 90210',
-      items: [
-        {
-          name: 'Red Velvet Cupcakes',
-          quantity: 12,
-          size: 'Regular',
-          price: 36.00,
-          image: 'https://images.pexels.com/photos/1721932/pexels-photo-1721932.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&dpr=1'
-        },
-        {
-          name: 'Vanilla Birthday Cake',
-          quantity: 1,
-          size: '2 Kg',
-          price: 65.00,
-          image: 'https://images.pexels.com/photos/1070850/pexels-photo-1070850.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&dpr=1'
-        }
-      ],
-      totalAmount: 101.00,
-      paymentMethod: 'PayPal',
-      paymentStatus: 'Paid',
-      orderStatus: 'Packing',
-      orderDate: '2024-01-14',
-      deliveryDate: '2024-01-16'
-    },
-    {
-      id: '#ORD-003',
-      customerName: 'Emma Wilson',
-      customerEmail: 'emma@example.com',
-      customerAddress: 'Chicago, IL, 60601',
-      items: [
-        {
-          name: 'Strawberry Donuts',
-          quantity: 6,
-          size: 'Regular',
-          price: 18.00,
-          image: 'https://images.pexels.com/photos/2955819/pexels-photo-2955819.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&dpr=1'
-        }
-      ],
-      totalAmount: 18.00,
-      paymentMethod: 'Cash on Delivery',
-      paymentStatus: 'Pending',
-      orderStatus: 'Shipped',
-      orderDate: '2024-01-13',
-      deliveryDate: '2024-01-15'
-    },
-    {
-      id: '#ORD-004',
-      customerName: 'David Brown',
-      customerEmail: 'david@example.com',
-      customerAddress: 'Houston, TX, 77001',
-      items: [
-        {
-          name: 'Chocolate Brownies',
-          quantity: 8,
-          size: 'Large',
-          price: 32.00,
-          image: 'https://images.pexels.com/photos/1055272/pexels-photo-1055272.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&dpr=1'
-        }
-      ],
-      totalAmount: 32.00,
-      paymentMethod: 'Credit Card',
-      paymentStatus: 'Paid',
-      orderStatus: 'Out for delivery',
-      orderDate: '2024-01-12',
-      deliveryDate: '2024-01-14'
-    },
-    {
-      id: '#ORD-005',
-      customerName: 'Lisa Garcia',
-      customerEmail: 'lisa@example.com',
-      customerAddress: 'Phoenix, AZ, 85001',
-      items: [
-        {
-          name: 'Vanilla Cupcakes',
-          quantity: 24,
-          size: 'Mini',
-          price: 48.00,
-          image: 'https://images.pexels.com/photos/1721932/pexels-photo-1721932.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&dpr=1'
-        }
-      ],
-      totalAmount: 48.00,
-      paymentMethod: 'Debit Card',
-      paymentStatus: 'Paid',
-      orderStatus: 'Delivered',
-      orderDate: '2024-01-10',
-      deliveryDate: '2024-01-12'
-    }
-  ]);
+  const [orders, setOrders] = useState([]);
 
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('');
@@ -134,6 +21,29 @@ const OrderManagement = () => {
       { opacity: 0, y: 30 },
       { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }
     );
+    const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
+    const token = localStorage.getItem('hoc_admin_token') || ''
+    fetch(backendURL + '/api/order/admin/list', { headers: { Authorization: `Bearer ${token}` }})
+      .then(r => r.json())
+      .then(d => {
+        if(d && d.success){
+          const mapped = d.orders.map(o => ({
+            id: '#'+o._id.slice(-6).toUpperCase(),
+            customerName: (o.address?.name) || 'Customer',
+            customerEmail: '',
+            customerAddress: `${o.address?.city || ''}, ${o.address?.state || ''}, ${o.address?.pincode || ''}`,
+            items: o.items.map(i => ({ name: i.productId, quantity: i.qty, size: i.size, price: i.unitPrice })),
+            totalAmount: o.total,
+            paymentMethod: o.gateway || 'N/A',
+            paymentStatus: (o.paymentStatus === 'paid' ? 'Paid' : o.paymentStatus === 'failed' ? 'Failed' : 'Pending'),
+            orderStatus: o.status === 'out_for_delivery' ? 'Out for delivery' : (o.status === 'delivered' ? 'Delivered' : o.status === 'placed' ? 'Order Placed' : o.status === 'baking' ? 'Packing' : 'Shipped'),
+            orderDate: new Date(o.createdAt).toLocaleDateString(),
+            deliveryDate: ''
+          }))
+          setOrders(mapped)
+        }
+      })
+      .catch(()=>{})
   }, []);
 
   const filteredOrders = orders.filter(order => {
@@ -146,14 +56,32 @@ const OrderManagement = () => {
     return matchesSearch && matchesStatus && matchesPayment;
   });
 
-  const updateOrderStatus = (orderId, newStatus) => {
-    setOrders(orders.map(order => 
-      order.id === orderId 
-        ? { ...order, orderStatus: newStatus }
-        : order
-    ));
-    toast.success(`Order ${orderId} status updated to ${newStatus}`);
+  const updateOrderStatus = async (orderId, newStatus) => {
+    const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
+    const token = localStorage.getItem('hoc_admin_token') || ''
+    const rawId = orderId.replace('#','')
+    const res = await fetch(backendURL + `/api/order/admin/${rawId}/status`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ status: mapStatusToBackend(newStatus) }) })
+    const data = await res.json()
+    if(data && data.success){
+      setOrders(orders.map(order => 
+        order.id === orderId 
+          ? { ...order, orderStatus: newStatus }
+          : order
+      ));
+      toast.success(`Order ${orderId} status updated to ${newStatus}`);
+    } else {
+      toast.error('Failed to update status')
+    }
   };
+
+  const mapStatusToBackend = (uiStatus) => {
+    if(uiStatus === 'Order Placed') return 'placed'
+    if(uiStatus === 'Packing') return 'baking'
+    if(uiStatus === 'Shipped') return 'confirmed'
+    if(uiStatus === 'Out for delivery') return 'out_for_delivery'
+    if(uiStatus === 'Delivered') return 'delivered'
+    return 'placed'
+  }
 
   const getStatusColor = (status) => {
     switch (status) {

@@ -18,6 +18,8 @@ const ProductAdd = () => {
     allergens: ''
   });
 
+  const [imageFiles, setImageFiles] = useState([])
+
   const [newSize, setNewSize] = useState({
     weight: '',
     price: '',
@@ -45,6 +47,7 @@ const ProductAdd = () => {
       ...prev,
       images: [...prev.images, ...imageUrls]
     }));
+    setImageFiles(prev => ([...prev, ...files]))
   };
 
   const removeImage = (index) => {
@@ -52,6 +55,7 @@ const ProductAdd = () => {
       ...prev,
       images: prev.images.filter((_, i) => i !== index)
     }));
+    setImageFiles(prev => prev.filter((_, i) => i !== index))
   };
 
   const addSize = () => {
@@ -90,23 +94,42 @@ const ProductAdd = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    
     if (formData.images.length === 0) {
       toast.error('At least one image is required');
       return;
     }
-    
     if (Object.keys(formData.sizes).length === 0) {
       toast.error('At least one size is required');
       return;
     }
-
-    // Simulate API call
-    setTimeout(() => {
-      toast.success('Product added successfully!');
-      // Reset form
+    const fd = new FormData()
+    fd.append('name', formData.name)
+    fd.append('description', formData.description)
+    fd.append('category', formData.category)
+    fd.append('subCategory', formData.subCategory)
+    fd.append('sizes', JSON.stringify(formData.sizes))
+    fd.append('isEggless', formData.isEggless)
+    formData.shape.forEach(s => fd.append('shape', s))
+    formData.crumbFlavor.forEach(c => fd.append('crumbFlavor', c))
+    fd.append('bestseller', formData.bestseller)
+    fd.append('allergens', formData.allergens)
+    for(let i=0;i<Math.min(imageFiles.length,4);i++){
+      fd.append(`image${i+1}`, imageFiles[i])
+    }
+    const token = localStorage.getItem('hoc_admin_token') || ''
+    const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
+    const res = await fetch(backendURL + '/api/product/add', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`
+      },
+      body: fd
+    })
+    const data = await res.json()
+    if(data && data.success){
+      toast.success('Product added successfully!')
       setFormData({
         name: '',
         description: '',
@@ -119,8 +142,11 @@ const ProductAdd = () => {
         crumbFlavor: [],
         bestseller: false,
         allergens: ''
-      });
-    }, 1000);
+      })
+      setImageFiles([])
+    } else {
+      toast.error(data?.message || 'Failed to add product')
+    }
   };
 
   return (

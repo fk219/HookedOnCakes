@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 import { FiEye, FiEyeOff, FiUser, FiLock } from 'react-icons/fi';
 // import { backendURL } from '../App';
 
-const Login = () => {
+const Login = ({ setToken, backendURL }) => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
@@ -21,12 +21,16 @@ const Login = () => {
   const handleSubmit = async (e) => {
     try{
       e.preventDefault()
-      console.log(email, password)
-      const backendURL = 'https://9kh7p2-5000.csb.app'
-      const response = await axios.post(backendURL + '/api/user/owner', {email, password})
-      console.log(response)
+      setLoading(true)
+      const response = await axios.post((backendURL || 'http://localhost:5000') + '/api/user/owner', {email, password})
+      const { data } = response
+      if(data && data.success && data.token){
+        localStorage.setItem('hoc_admin_token', data.token)
+        setToken(data.token)
+      }
+      setLoading(false)
     }catch(err){
-      console.error(err)
+      setLoading(false)
     }
   };
 

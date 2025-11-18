@@ -5,7 +5,30 @@ import { ShopContext } from '../context/ShopContext';
 
 const PlaceOrder = () => {
   const [method, setMethod] = useState('');
-  const { navigate } = useContext(ShopContext);
+  const { navigate, cartItems } = useContext(ShopContext);
+  const [firstName, setFirstName] = useState('')
+  const [lastName, setLastName] = useState('')
+  const [email, setEmail] = useState('')
+  const [street, setStreet] = useState('')
+  const [city, setCity] = useState('')
+  const [state, setState] = useState('')
+  const [zip, setZip] = useState('')
+  const [country, setCountry] = useState('')
+  const [phone, setPhone] = useState('')
+  const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
+  const place = async () => {
+    const token = localStorage.getItem('hoc_user_token') || ''
+    if(!token) { navigate('/login'); return }
+    const items = Object.values(cartItems).map(x => ({ productId: x.itemId, size: x.size, isEggless: x.isEggless, crumbFlavor: x.crumbFlavor, shape: x.shape, qty: x.qty }))
+    const address = { name: firstName + ' ' + lastName, phone, addressLine1: street, addressLine2: '', city, state, pincode: zip }
+    const res = await fetch(backendURL + '/api/order/create', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ items, address })
+    })
+    const data = await res.json()
+    if(data && data.success){ navigate('/orders') }
+  }
 
   return (
     <div className="flex flex-col sm:flex-row justify-between gap-4 pt-5 sm:pt-14 min-h-[80vh] border-t mt-[9vh]">
@@ -19,33 +42,45 @@ const PlaceOrder = () => {
             className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
             placeholder="First Name"
             type="text"
+            value={firstName}
+            onChange={e=>setFirstName(e.target.value)}
           />
           <input
             className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
             placeholder="Last Name"
             type="text"
+            value={lastName}
+            onChange={e=>setLastName(e.target.value)}
           />
         </div>
         <input
           className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
           placeholder="Email Address"
           type="email"
+          value={email}
+          onChange={e=>setEmail(e.target.value)}
         />
         <input
           className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
           placeholder="Street"
           type="text"
+          value={street}
+          onChange={e=>setStreet(e.target.value)}
         />
         <div className="flex gap-3">
           <input
             className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
             placeholder="City"
             type="text"
+            value={city}
+            onChange={e=>setCity(e.target.value)}
           />
           <input
             className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
             placeholder="State"
             type="text"
+            value={state}
+            onChange={e=>setState(e.target.value)}
           />
         </div>
         <div className="flex gap-3">
@@ -53,17 +88,23 @@ const PlaceOrder = () => {
             className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
             placeholder="Zip-Code"
             type="number"
+            value={zip}
+            onChange={e=>setZip(e.target.value)}
           />
           <input
             className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
             placeholder="Country"
             type="text"
+            value={country}
+            onChange={e=>setCountry(e.target.value)}
           />
         </div>
         <input
           className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
           placeholder="Phone"
           type="number"
+          value={phone}
+          onChange={e=>setPhone(e.target.value)}
         />
       </div>
 
@@ -108,7 +149,7 @@ const PlaceOrder = () => {
           </div>
           <div className="w-full text-end mt-8">
             <button
-              onClick={() => navigate('/orders')}
+              onClick={place}
               className="bg-black text-white px-16 py-3 text-sm rounded"
             >
               PLACE ORDER

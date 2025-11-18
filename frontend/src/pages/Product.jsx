@@ -319,7 +319,6 @@ const Product = () => {
         // Do not preselect any size; initialize to an empty string.
         setSize('');
         setServingSize('');
-        // Do not preselect shape or crumbFlavor either.
         setShape('');
         setCrumbFlavor('');
         console.log(item);
@@ -464,11 +463,11 @@ const Product = () => {
           )}
 
           {/* Select Shape */}
-          {productData.Shape && productData.Shape.length > 0 && (
+          {productData.shape && productData.shape.length > 0 && (
             <div className="flex flex-col gap-4 my-8">
               <p>Select Shape:</p>
               <div className="flex gap-2 flex-wrap">
-                {productData.Shape.map((item, index) => (
+                {productData.shape.map((item, index) => (
                   <button
                     onClick={() => setShape(item)}
                     className={`border py-2 px-4 bg-gray-100 rounded ${

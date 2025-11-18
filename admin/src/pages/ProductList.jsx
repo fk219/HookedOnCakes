@@ -6,52 +6,7 @@ import { toast } from 'react-toastify';
 
 const ProductList = () => {
   const navigate = useNavigate();
-  const [products, setProducts] = useState([
-    {
-      id: 1,
-      name: 'Chocolate Fudge Cake',
-      category: 'Cakes',
-      subCategory: 'Chocolate',
-      price: '$45.00',
-      bestseller: true,
-      isEggless: false,
-      status: 'active',
-      image: 'https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=300&h=200&dpr=1'
-    },
-    {
-      id: 2,
-      name: 'Vanilla Cupcakes',
-      category: 'Cakes',
-      subCategory: 'Vanilla',
-      price: '$28.50',
-      bestseller: false,
-      isEggless: true,
-      status: 'active',
-      image: 'https://images.pexels.com/photos/1721932/pexels-photo-1721932.jpeg?auto=compress&cs=tinysrgb&w=300&h=200&dpr=1'
-    },
-    {
-      id: 3,
-      name: 'Strawberry Donuts',
-      category: 'Donuts',
-      subCategory: 'Fruit',
-      price: '$15.00',
-      bestseller: true,
-      isEggless: false,
-      status: 'active',
-      image: 'https://images.pexels.com/photos/2955819/pexels-photo-2955819.jpeg?auto=compress&cs=tinysrgb&w=300&h=200&dpr=1'
-    },
-    {
-      id: 4,
-      name: 'Chocolate Brownies',
-      category: 'Brownies',
-      subCategory: 'Chocolate',
-      price: '$22.00',
-      bestseller: false,
-      isEggless: true,
-      status: 'inactive',
-      image: 'https://images.pexels.com/photos/1055272/pexels-photo-1055272.jpeg?auto=compress&cs=tinysrgb&w=300&h=200&dpr=1'
-    }
-  ]);
+  const [products, setProducts] = useState([]);
 
   const [searchTerm, setSearchTerm] = useState('');
   const [filterCategory, setFilterCategory] = useState('');
@@ -65,6 +20,26 @@ const ProductList = () => {
       { opacity: 0, y: 30 },
       { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }
     );
+    const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
+    fetch(backendURL + '/api/product/list')
+      .then(r => r.json())
+      .then(d => {
+        if(d && d.success){
+          const list = d.products.map(p => ({
+            id: p._id,
+            name: p.name,
+            category: p.category,
+            subCategory: p.subCategory,
+            bestseller: p.bestseller,
+            isEggless: p.isEggless,
+            images: p.images,
+            sizes: p.sizes,
+            status: 'active'
+          }))
+          setProducts(list)
+        }
+      })
+      .catch(() => {})
   }, []);
 
   const filteredProducts = products.filter(product => {
@@ -76,10 +51,20 @@ const ProductList = () => {
     return matchesSearch && matchesCategory && matchesStatus;
   });
 
-  const handleDeleteProduct = (productId) => {
-    if (window.confirm('Are you sure you want to delete this product?')) {
+  const handleDeleteProduct = async (productId) => {
+    if (!window.confirm('Are you sure you want to delete this product?')) return;
+    const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
+    const token = localStorage.getItem('hoc_admin_token') || ''
+    const res = await fetch(backendURL + `/api/product/remove/${productId}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` }
+    })
+    const data = await res.json()
+    if(data && data.success){
       setProducts(products.filter(product => product.id !== productId));
       toast.success('Product deleted successfully');
+    } else {
+      toast.error(data?.message || 'Failed to delete product')
     }
   };
 
@@ -222,7 +207,13 @@ const ProductList = () => {
                   {product.category} • {product.subCategory}
                 </span>
                 <span className="text-lg font-bold text-gray-900 dark:text-white">
-                  {product.price}
+                  {(() => {
+                    const sizes = product.sizes || {}
+                    const prices = Object.values(sizes).map(s => s.price)
+                    if(prices.length === 0) return ''
+                    const min = Math.min(...prices)
+                    return `₹${min}`
+                  })()}
                 </span>
               </div>
               

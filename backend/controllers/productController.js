@@ -127,20 +127,20 @@ const listProducts = async (req, res) => {
 // Function for Removing Products 
 const removeProduct = async (req, res) => {
   try{
-    
-    await productModel.findByIdAndDelete(req.body.id);
-    
+    const id = req.params.id || req.body.id;
+    if(!id){
+      return res.status(400).json({ success: false, message: 'Product ID is required' })
+    }
+    await productModel.findByIdAndDelete(id);
     res.json({
       success: true,
       message: 'Product Removed'
     })
-
   }catch(error){
-    console.error(error);
-    res.status({
+    res.status(500).json({
       success: false,
       message: "Error Deleting the Product",
-      message: error.message
+      error: error.message
     })
   }
 };

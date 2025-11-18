@@ -1,0 +1,39 @@
+import mongoose from 'mongoose'
+
+const itemSchema = new mongoose.Schema({
+  productId: { type: mongoose.Schema.Types.ObjectId, ref: 'product', required: true },
+  size: { type: String, required: true },
+  isEggless: { type: Boolean, default: false },
+  crumbFlavor: { type: String },
+  shape: { type: String },
+  qty: { type: Number, required: true },
+  unitPrice: { type: Number, required: true }
+}, { _id: false })
+
+const addressSchema = new mongoose.Schema({
+  name: String,
+  phone: String,
+  addressLine1: String,
+  addressLine2: String,
+  city: String,
+  state: String,
+  pincode: String
+}, { _id: false })
+
+const orderSchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  items: { type: [itemSchema], required: true },
+  subtotal: { type: Number, required: true },
+  deliveryFee: { type: Number, required: true },
+  tax: { type: Number, required: true },
+  total: { type: Number, required: true },
+  status: { type: String, enum: ['placed','confirmed','baking','out_for_delivery','delivered','cancelled'], default: 'placed' },
+  paymentStatus: { type: String, enum: ['pending','paid','failed'], default: 'pending' },
+  gateway: { type: String },
+  gatewayRefs: { type: Object },
+  address: addressSchema
+}, { timestamps: true })
+
+const orderModel = mongoose.models.order || mongoose.model('order', orderSchema)
+
+export default orderModel
