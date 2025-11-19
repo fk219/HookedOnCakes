@@ -3,15 +3,12 @@ import validator from "validator";
 import bcrypt from "bcrypt";  
 import jwt from "jsonwebtoken";
 
-
-
 const createToken = (id) => {
     return jwt.sign({ id }, process.env.JWT_SECRET, {expiresIn: '3d'})
 } 
 
 const loginUser = async (req, res) => {
     try {
-        
         const {email, password} = req.body
         
         const user = await userModel.findOne({ email });
@@ -50,7 +47,6 @@ const loginUser = async (req, res) => {
 }
 
 const registerUser = async (req, res) => {
-
     try {
         const {name, email, password} = req.body;
 
@@ -108,19 +104,17 @@ const registerUser = async (req, res) => {
             token
         })
     
-        
     } catch(error) {
         console.log(error);
         res.status(500).json({ message: "Internal server error" });
-        
     }
 }
-
 
 const adminLogin = async (req, res) => {
     try{
         const { email, password } = req.body;
         
+        // Check against env vars first
         if(email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD){
             const token = jwt.sign(
                 {
@@ -130,17 +124,31 @@ const adminLogin = async (req, res) => {
                 process.env.JWT_SECRET, 
                 { expiresIn: '3d' }
             );
-            res.status(200).json({
+            return res.status(200).json({
                 success: true,
                 message: 'Admin Logged In Successfully',
                 token
             });
-        } else {
-            res.status(401).json({
-                success: false,
-                message: 'Invalid Admin Credentials'
-            });
+        } 
+
+        // Check against database
+        const user = await userModel.findOne({ email });
+        if (user && user.role === 'admin') {
+            const isMatch = await bcrypt.compare(password, user.password);
+            if (isMatch) {
+                const token = createToken(user._id);
+                return res.status(200).json({
+                    success: true,
+                    message: 'Admin Logged In Successfully',
+                    token
+                });
+            }
         }
+
+        res.status(401).json({
+            success: false,
+            message: 'Invalid Admin Credentials'
+        });
     } catch(error) {
         console.error(error);
         res.status(500).json({
@@ -150,6 +158,5 @@ const adminLogin = async (req, res) => {
         });
     }
 }
-
 
 export { loginUser, registerUser, adminLogin }

@@ -7,15 +7,6 @@ import {
   FiPlus, 
   FiSettings, 
   FiLogOut,
-import React, { useEffect } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
-import { gsap } from 'gsap';
-import { 
-  FiHome, 
-  FiUsers, 
-  FiPlus, 
-  FiSettings, 
-  FiLogOut,
   FiX,
   FiList,
   FiShoppingCart

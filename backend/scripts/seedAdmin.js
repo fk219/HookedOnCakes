@@ -1,0 +1,46 @@
+import mongoose from 'mongoose';
+import bcrypt from 'bcrypt';
+import 'dotenv/config';
+import userModel from '../models/userModel.js';
+import connectDB from '../config/mongodb.js';
+
+const seedAdmin = async () => {
+  try {
+    await connectDB();
+
+    const email = 'test@test.com';
+    const password = 'Admin@123';
+    const name = 'Test Admin';
+
+    // Check if user exists
+    const existingUser = await userModel.findOne({ email });
+    if (existingUser) {
+      console.log('User already exists. Updating password...');
+      const salt = await bcrypt.genSalt(10);
+      const hashedPassword = await bcrypt.hash(password, salt);
+      existingUser.password = hashedPassword;
+      existingUser.role = 'admin'; // Ensure role is admin
+      await existingUser.save();
+      console.log('Admin user updated successfully');
+    } else {
+      console.log('Creating new admin user...');
+      const salt = await bcrypt.genSalt(10);
+      const hashedPassword = await bcrypt.hash(password, salt);
+      const newUser = new userModel({
+        name,
+        email,
+        password: hashedPassword,
+        role: 'admin'
+      });
+      await newUser.save();
+      console.log('Admin user created successfully');
+    }
+
+    process.exit(0);
+  } catch (error) {
+    console.error('Error seeding admin:', error);
+    process.exit(1);
+  }
+};
+
+seedAdmin();

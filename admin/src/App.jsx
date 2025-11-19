@@ -22,11 +22,12 @@ const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
 
 // Main App component that sets up routing and global UI structure
 function App() {
-  const [token, setToken] = useState('');
-  useEffect(() => {
-    const t = localStorage.getItem('hoc_admin_token') || '';
-    setToken(t);
-  }, []);
+  const [token, setToken] = useState(localStorage.getItem('hoc_admin_token') || '');
+  
+  // useEffect(() => {
+  //   const t = localStorage.getItem('hoc_admin_token') || '';
+  //   setToken(t);
+  // }, []);
 
   return (
     // BrowserRouter (aliased as Router) provides routing context for the app
