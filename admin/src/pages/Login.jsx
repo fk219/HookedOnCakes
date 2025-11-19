@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { gsap } from 'gsap';
 import { FiEye, FiEyeOff, FiUser, FiLock } from 'react-icons/fi';
+import { toast } from 'react-toastify';
 // import { backendURL } from '../App';
 
 const Login = ({ setToken, backendURL }) => {
@@ -11,6 +13,8 @@ const Login = ({ setToken, backendURL }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   
+  const navigate = useNavigate(); // Added navigate hook
+
   useEffect(() => {
     gsap.fromTo('.login-form', 
       { opacity: 0, y: 50 },
@@ -27,9 +31,14 @@ const Login = ({ setToken, backendURL }) => {
       if(data && data.success && data.token){
         localStorage.setItem('hoc_admin_token', data.token)
         setToken(data.token)
+        navigate('/dashboard') // Redirect to dashboard
+      } else {
+          toast.error(data.message)
       }
       setLoading(false)
     }catch(err){
+      console.error(err)
+      toast.error(err.message)
       setLoading(false)
     }
   };

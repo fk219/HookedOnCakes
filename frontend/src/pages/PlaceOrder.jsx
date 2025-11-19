@@ -1,4 +1,5 @@
 import React, { useContext, useState } from 'react';
+import { toast } from 'react-toastify';
 import Title from '../components/Title';
 import CartTotal from '../components/CartTotal';
 import { ShopContext } from '../context/ShopContext';
@@ -19,15 +20,62 @@ const PlaceOrder = () => {
   const place = async () => {
     const token = localStorage.getItem('hoc_user_token') || ''
     if(!token) { navigate('/login'); return }
+    if(!method) { toast.error('Please select a payment method'); return }
+    if(method === 'stripe') { toast.info('Stripe payment coming soon'); return }
+    
     const items = Object.values(cartItems).map(x => ({ productId: x.itemId, size: x.size, isEggless: x.isEggless, crumbFlavor: x.crumbFlavor, shape: x.shape, qty: x.qty }))
     const address = { name: firstName + ' ' + lastName, phone, addressLine1: street, addressLine2: '', city, state, pincode: zip }
-    const res = await fetch(backendURL + '/api/order/create', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ items, address })
-    })
-    const data = await res.json()
-    if(data && data.success){ navigate('/orders') }
+    
+    try {
+      const res = await fetch(backendURL + '/api/order/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ items, address, paymentMethod: method })
+      })
+      const data = await res.json()
+      if(data && data.success){
+        if(method === 'razorpay'){
+          const rpRes = await fetch(backendURL + '/api/payment/razorpay/create', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            body: JSON.stringify({ orderId: data.order._id })
+          })
+          const rpData = await rpRes.json()
+          if(rpData.success){
+            const options = {
+              key: rpData.keyId,
+              amount: rpData.rpOrder.amount,
+              currency: rpData.rpOrder.currency,
+              name: 'Hooked On Cakes',
+              description: 'Order Payment',
+              order_id: rpData.rpOrder.id,
+              handler: async (response) => {
+                navigate('/orders')
+              },
+              prefill: {
+                name: firstName + ' ' + lastName,
+                email: email,
+                contact: phone
+              },
+              theme: {
+                color: '#543A14'
+              }
+            }
+            const rzp = new window.Razorpay(options)
+            rzp.open()
+          } else {
+            toast.error('Razorpay init failed')
+          }
+        } else {
+          navigate('/orders')
+        }
+      } else {
+        toast.error(data.message || 'Order failed')
+      }
+    } catch (err) {
+      console.error(err)
+      toast.error('Something went wrong')
+    }
   }
 
   return (

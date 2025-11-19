@@ -7,6 +7,15 @@ import {
   FiPlus, 
   FiSettings, 
   FiLogOut,
+import React, { useEffect } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { gsap } from 'gsap';
+import { 
+  FiHome, 
+  FiUsers, 
+  FiPlus, 
+  FiSettings, 
+  FiLogOut,
   FiX,
   FiList,
   FiShoppingCart
@@ -17,12 +26,12 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
   const navigate = useNavigate();
 
   const navItems = [
-    { name: 'Dashboard', path: 'dashboard', icon: FiHome },
-    { name: 'User Management', path: 'users', icon: FiUsers },
-    { name: 'Add Product', path: 'products/add', icon: FiPlus },
-    { name: 'View Products', path: 'products', icon: FiList },
-    { name: 'Order Management', path: 'orders', icon: FiShoppingCart },
-    { name: 'Settings', path: 'settings', icon: FiSettings },
+    { name: 'Dashboard', path: '/dashboard', icon: FiHome },
+    { name: 'User Management', path: '/users', icon: FiUsers },
+    { name: 'Add Product', path: '/products/add', icon: FiPlus },
+    { name: 'View Products', path: '/products', icon: FiList },
+    { name: 'Order Management', path: '/orders', icon: FiShoppingCart },
+    { name: 'Settings', path: '/settings', icon: FiSettings },
   ];
 
   useEffect(() => {
@@ -35,9 +44,9 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
   }, [isOpen]);
 
   const handleLogout = () => {
-  
+    localStorage.removeItem('hoc_admin_token');
     toast.success('Logged out successfully');
-    navigate('/login');
+    window.location.href = '/login';
   };
 
   return (

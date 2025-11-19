@@ -6,7 +6,7 @@ const TAX_RATE = 0.0
 
 const createOrder = async (req, res) => {
   try{
-    const { items, address } = req.body
+    const { items, address, paymentMethod } = req.body
     if(!items || !Array.isArray(items) || items.length === 0) return res.status(400).json({ success: false, message: 'Items required' })
     const populated = []
     for(const it of items){
@@ -19,7 +19,7 @@ const createOrder = async (req, res) => {
     const subtotal = populated.reduce((s, x) => s + x.unitPrice * x.qty, 0)
     const tax = Math.round(subtotal * TAX_RATE)
     const total = subtotal + DELIVERY_FEE + tax
-    const order = await orderModel.create({ userId: req.userId, items: populated, subtotal, deliveryFee: DELIVERY_FEE, tax, total, address })
+    const order = await orderModel.create({ userId: req.userId, items: populated, subtotal, deliveryFee: DELIVERY_FEE, tax, total, address, paymentMethod })
     res.json({ success: true, order })
   }catch(err){
     res.status(500).json({ success: false, message: 'Error creating order' })
