@@ -26,160 +26,81 @@ const CONTENT = {
 };
 
 const Hero = () => {
-  const navigate = useNavigate(); // Hook for navigation
-
-  // Refs for GSAP animations
+  const navigate = useNavigate();
   const containerRef = useRef(null);
   const contentRef = useRef(null);
-  const topSloganRef = useRef(null);
-  const brandRef = useRef(null);
-  const bottomSloganRef = useRef(null);
-  const buttonRef = useRef(null);
   const imageRef = useRef(null);
+  const buttonRef = useRef(null);
 
-  // GSAP Animations
   useEffect(() => {
-    if (!containerRef.current || !contentRef.current || !topSloganRef.current || !brandRef.current || !bottomSloganRef.current || !buttonRef.current || !imageRef.current) return;
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-    // Container fade-in
-    gsap.fromTo(
-      containerRef.current,
-      { opacity: 0 },
-      { 
-        opacity: 1, 
-        duration: 1, 
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top 80%'
-        }
-      }
+    tl.fromTo(containerRef.current, 
+      { opacity: 0 }, 
+      { opacity: 1, duration: 0.8 }
+    )
+    .fromTo(contentRef.current.children, 
+      { y: 50, opacity: 0 }, 
+      { y: 0, opacity: 1, stagger: 0.2, duration: 0.8 }, 
+      "-=0.4"
+    )
+    .fromTo(imageRef.current,
+      { scale: 1.2, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 1.2 },
+      "-=0.8"
     );
 
-    // Content animation (staggered)
-    gsap.fromTo(
-      [topSloganRef.current, brandRef.current, bottomSloganRef.current],
-      { opacity: 0, y: 20 },
-      { 
-        opacity: 1, 
-        y: 0, 
-        duration: 0.8, 
-        stagger: 0.2,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: contentRef.current,
-          start: 'top 80%'
-        }
-      }
-    );
+    // Hover effect for button
+    const btn = buttonRef.current;
+    btn.addEventListener('mouseenter', () => {
+      gsap.to(btn, { scale: 1.05, backgroundColor: '#3E2723', color: '#fff', duration: 0.3 });
+    });
+    btn.addEventListener('mouseleave', () => {
+      gsap.to(btn, { scale: 1, backgroundColor: 'transparent', color: '#3E2723', duration: 0.3 });
+    });
 
-    // Button animation with bounce
-    gsap.fromTo(
-      buttonRef.current,
-      { scale: 0.8, opacity: 0 },
-      { 
-        scale: 1, 
-        opacity: 1, 
-        duration: 1, 
-        ease: 'back.out(1.7)',
-        scrollTrigger: {
-          trigger: buttonRef.current,
-          start: 'top 90%'
-        },
-        onStart: () => {
-          // Hover animation for button
-          const handleMouseEnter = () => {
-            gsap.to(buttonRef.current, { 
-              scale: 1.1, 
-              backgroundColor: '#543A14', // dark-choco
-              color: '#FFFFFF',
-              boxShadow: '0 4px 15px rgba(0, 0, 0, 0.2)',
-              duration: 0.4, 
-              ease: 'power2.out' 
-            });
-          };
-          const handleMouseLeave = () => {
-            gsap.to(buttonRef.current, { 
-              scale: 1, 
-              backgroundColor: 'transparent',
-              color: '#543A14', // dark-choco
-              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)',
-              duration: 0.4, 
-              ease: 'power2.in' 
-            });
-          };
-          buttonRef.current.addEventListener('mouseenter', handleMouseEnter);
-          buttonRef.current.addEventListener('mouseleave', handleMouseLeave);
-        }
-      }
-    );
-
-    // Image animation with parallax
-    gsap.fromTo(
-      imageRef.current,
-      { scale: 1.2 },
-      { 
-        scale: 1, 
-        duration: 1.5, 
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: imageRef.current,
-          start: 'top 80%',
-          end: 'bottom 20%',
-          scrub: true // Parallax effect
-        }
-      }
-    );
   }, []);
 
-  // Handle button click to redirect to /shop
-  const handleShopNowClick = () => {
-    navigate('/shop');
-  };
-
   return (
-    <section ref={containerRef} className={STYLES.container} aria-label="Hero Section">
-      {/* Hero Left Section */}
-      <div className={STYLES.leftSection}>
-        <div ref={contentRef} className={STYLES.content}>
-          {/* Top Slogan */}
-          <div ref={topSloganRef} className="flex items-center gap-2">
-            <span className={STYLES.line} aria-hidden="true" />
-            <p className={STYLES.slogan}>{CONTENT.topSlogan}</p>
-          </div>
-
-          {/* Brand Name */}
-          <h1 ref={brandRef} className={STYLES.brand}>{CONTENT.brandName}</h1>
-
-          {/* Bottom Slogan */}
-          <div ref={bottomSloganRef} className="flex items-center gap-1">
-            <p className={STYLES.slogan}>{CONTENT.bottomSlogan}</p>
-            <span className={STYLES.line} aria-hidden="true" />
-          </div>
-
-          {/* Shop Now Button */}
-          <button
-            ref={buttonRef}
-            onClick={handleShopNowClick} // Added onClick handler
-            className={STYLES.button}
-            type="button"
-            aria-label="Shop now for cakes"
-          >
-            SHOP NOW
-          </button>
+    <div ref={containerRef} className="relative w-full min-h-[80vh] bg-[#FDFBF7] overflow-hidden flex flex-col md:flex-row items-center justify-center px-6 md:px-16 py-12">
+      {/* Content Section */}
+      <div ref={contentRef} className="w-full md:w-1/2 flex flex-col items-start z-10 space-y-6 md:pr-12">
+        <div className="flex items-center space-x-4">
+          <div className="w-12 h-[2px] bg-[#3E2723]"></div>
+          <p className="text-[#3E2723] font-medium tracking-widest uppercase text-sm">Artisanal Bakery</p>
         </div>
+        
+        <h1 className="text-5xl md:text-7xl font-bold text-[#3E2723] leading-tight mystery-quest-regular">
+          Hooked On <br />
+          <span className="text-[#D4A373]">Cakes</span>
+        </h1>
+        
+        <p className="text-gray-600 text-lg md:text-xl max-w-md leading-relaxed">
+          Turning sweet moments into masterpieces with our freshly baked, handcrafted delights.
+        </p>
+        
+        <button 
+          ref={buttonRef}
+          onClick={() => navigate('/shop')}
+          className="mt-8 px-10 py-4 border-2 border-[#3E2723] text-[#3E2723] rounded-full font-semibold tracking-wide transition-all shadow-lg hover:shadow-xl"
+        >
+          EXPLORE MENU
+        </button>
       </div>
 
-      {/* Hero Right Section */}
-      <img
-        ref={imageRef}
-        src="/#"
-        alt="Delicious cake display"
-        className={STYLES.image}
-        loading="eager"
-        onError={() => console.error('Failed to load hero image')}
-      />
-    </section>
+      {/* Image Section */}
+      <div className="w-full md:w-1/2 relative mt-12 md:mt-0 flex justify-center">
+        <div className="relative w-full max-w-lg aspect-square">
+          <div className="absolute inset-0 bg-[#D4A373] rounded-full opacity-20 blur-3xl transform translate-y-10"></div>
+          <img 
+            ref={imageRef}
+            src="https://res.cloudinary.com/djbqlocu0/image/upload/v1763578012/hooked-on-cakes/fvrjnggvzqadtpz5uy1e.png" 
+            alt="Royal Chocolate Truffle Cake" 
+            className="relative w-full h-full object-contain drop-shadow-2xl z-10"
+          />
+        </div>
+      </div>
+    </div>
   );
 };
 

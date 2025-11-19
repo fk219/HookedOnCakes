@@ -34,7 +34,7 @@ const OrderManagement = () => {
             customerAddress: `${o.address?.city || ''}, ${o.address?.state || ''}, ${o.address?.pincode || ''}`,
             items: o.items.map(i => ({ name: i.productId, quantity: i.qty, size: i.size, price: i.unitPrice })),
             totalAmount: o.total,
-            paymentMethod: o.gateway || 'N/A',
+            paymentMethod: o.paymentMethod || o.gateway || 'N/A',
             paymentStatus: (o.paymentStatus === 'paid' ? 'Paid' : o.paymentStatus === 'failed' ? 'Failed' : 'Pending'),
             orderStatus: o.status === 'out_for_delivery' ? 'Out for delivery' : (o.status === 'delivered' ? 'Delivered' : o.status === 'placed' ? 'Order Placed' : o.status === 'baking' ? 'Packing' : 'Shipped'),
             orderDate: new Date(o.createdAt).toLocaleDateString(),

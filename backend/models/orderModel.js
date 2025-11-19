@@ -31,6 +31,7 @@ const orderSchema = new mongoose.Schema({
   paymentStatus: { type: String, enum: ['pending','paid','failed'], default: 'pending' },
   gateway: { type: String },
   gatewayRefs: { type: Object },
+  paymentMethod: { type: String, required: true },
   address: addressSchema
 }, { timestamps: true })
 
