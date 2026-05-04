@@ -2,6 +2,12 @@ import mongoose from 'mongoose';
 
 const connectDB = async () => {
   try {
+    const uri = process.env.MONGO_URI;
+    if (!uri || uri.includes('username:password') || uri.includes('cluster.mongodb.net/database')) {
+      console.warn('MONGO_URI is not configured. Skipping MongoDB connection.');
+      return;
+    }
+
     console.log('Trying to connect to MongoDB');
 
     // Add event listeners before connecting
@@ -15,7 +21,6 @@ const connectDB = async () => {
 
     mongoose.connection.on('error', (err) => {
       console.error(`MongoDB Connection Error: ${err.message}`);
-      process.exit(1);
     });
 
     // Handle app termination gracefully
@@ -31,10 +36,9 @@ const connectDB = async () => {
     });
 
     // Attempt to connect to MongoDB
-    await mongoose.connect(process.env.MONGO_URI);
+    await mongoose.connect(uri);
   } catch (err) {
     console.error(`Failed to connect to MongoDB: ${err.message}`);
-    process.exit(1);
   }
 };
 
