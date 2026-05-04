@@ -1,5 +1,7 @@
 import orderModel from '../models/orderModel.js'
 import productModel from '../models/productModel.js'
+import userModel from '../models/userModel.js'
+import { sendOrderConfirmationEmail, sendOrderStatusUpdateEmail } from '../utils/emailService.js'
 
 const DELIVERY_FEE = 100
 const TAX_RATE = 0.0
@@ -19,10 +21,24 @@ const createOrder = async (req, res) => {
     const subtotal = populated.reduce((s, x) => s + x.unitPrice * x.qty, 0)
     const tax = Math.round(subtotal * TAX_RATE)
     const total = subtotal + DELIVERY_FEE + tax
+    
+    // Get user for email notification
+    const user = await userModel.findById(req.userId)
+    
     const order = await orderModel.create({ userId: req.userId, items: populated, subtotal, deliveryFee: DELIVERY_FEE, tax, total, address, paymentMethod })
-    res.json({ success: true, order })
+    
+    // Populate product names in order for email
+    const orderWithProducts = await orderModel.findById(order._id).populate('items.productId')
+    
+    // Send order confirmation email
+    if (user && user.emailNotifications) {
+      await sendOrderConfirmationEmail(user.email, orderWithProducts, user.name)
+    }
+    
+    res.json({ success: true, order: orderWithProducts })
   }catch(err){
-    res.status(500).json({ success: false, message: 'Error creating order' })
+    console.error('Error creating order:', err)
+    res.status(500).json({ success: false, message: 'Error creating order', error: err.message })
   }
 }
 
@@ -47,7 +63,7 @@ const getOrder = async (req, res) => {
 
 const adminListOrders = async (req, res) => {
   try{
-    const orders = await orderModel.find({}).sort({ createdAt: -1 })
+    const orders = await orderModel.find({}).sort({ createdAt: -1 }).populate('userId', 'name email')
     res.json({ success: true, orders })
   }catch(err){
     res.status(500).json({ success: false, message: 'Error listing orders' })
@@ -59,10 +75,21 @@ const adminUpdateStatus = async (req, res) => {
     const { status } = req.body
     const allowed = ['placed','confirmed','baking','out_for_delivery','delivered','cancelled']
     if(!allowed.includes(status)) return res.status(400).json({ success: false, message: 'Invalid status' })
-    await orderModel.findByIdAndUpdate(req.params.id, { status })
-    res.json({ success: true })
+    
+    const order = await orderModel.findByIdAndUpdate(req.params.id, { status }, { new: true })
+    
+    // Send status update email
+    if (order) {
+      const user = await userModel.findById(order.userId)
+      if (user && user.emailNotifications) {
+        await sendOrderStatusUpdateEmail(user.email, order, status, user.name)
+      }
+    }
+    
+    res.json({ success: true, order })
   }catch(err){
-    res.status(500).json({ success: false, message: 'Error updating status' })
+    console.error('Error updating order status:', err)
+    res.status(500).json({ success: false, message: 'Error updating status', error: err.message })
   }
 }
 
