@@ -2,6 +2,8 @@ import userModel from "../models/userModel.js";
 import validator from "validator";
 import bcrypt from "bcrypt";  
 import jwt from "jsonwebtoken";
+import crypto from "crypto";
+import { sendPasswordResetEmail, sendWelcomeEmail } from "../utils/emailService.js";
 
 const createToken = (id) => {
     return jwt.sign({ id }, process.env.JWT_SECRET, {expiresIn: '3d'})
@@ -28,7 +30,13 @@ const loginUser = async (req, res) => {
             res.status(200).json({
                 success: true,
                 message: "User logged in successfully",
-                token
+                token,
+                user: {
+                    id: user._id,
+                    name: user.name,
+                    email: user.email,
+                    role: user.role
+                }
             })
         }else{
             return res.status(400).json({
@@ -96,12 +104,23 @@ const registerUser = async (req, res) => {
         // Save the new user to the database
         const user = await newUser.save();
 
+        // Send welcome email
+        if (user.emailNotifications) {
+            await sendWelcomeEmail(user.email, user.name);
+        }
+
         // Generating JWT Token
         const token = createToken(user._id);
         res.status(200).json({
             success: true,
             message: "User registered successfully",
-            token
+            token,
+            user: {
+                id: user._id,
+                name: user.name,
+                email: user.email,
+                role: user.role
+            }
         })
     
     } catch(error) {
@@ -109,6 +128,269 @@ const registerUser = async (req, res) => {
         res.status(500).json({ message: "Internal server error" });
     }
 }
+
+// Forgot Password - Generate reset token and send email
+const forgotPassword = async (req, res) => {
+    try {
+        const { email } = req.body;
+
+        if (!email) {
+            return res.status(400).json({
+                success: false,
+                message: "Email is required"
+            });
+        }
+
+        const user = await userModel.findOne({ email });
+        if (!user) {
+            // Don't reveal if email exists or not for security
+            return res.status(200).json({
+                success: true,
+                message: "If an account exists with this email, a password reset link has been sent."
+            });
+        }
+
+        // Generate reset token
+        const resetToken = crypto.randomBytes(32).toString('hex');
+        const resetTokenExpiry = new Date(Date.now() + 3600000); // 1 hour
+
+        user.resetToken = resetToken;
+        user.resetTokenExpiry = resetTokenExpiry;
+        await user.save();
+
+        // Send reset email
+        const emailResult = await sendPasswordResetEmail(user.email, resetToken, user.name);
+        
+        if (emailResult.success) {
+            res.status(200).json({
+                success: true,
+                message: "If an account exists with this email, a password reset link has been sent."
+            });
+        } else {
+            // Clear the token if email fails
+            user.resetToken = undefined;
+            user.resetTokenExpiry = undefined;
+            await user.save();
+            
+            res.status(500).json({
+                success: false,
+                message: "Failed to send reset email. Please try again later."
+            });
+        }
+    } catch (error) {
+        console.error("Forgot password error:", error);
+        res.status(500).json({
+            success: false,
+            message: "An error occurred. Please try again later."
+        });
+    }
+};
+
+// Reset Password - Validate token and update password
+const resetPassword = async (req, res) => {
+    try {
+        const { token, newPassword } = req.body;
+
+        if (!token || !newPassword) {
+            return res.status(400).json({
+                success: false,
+                message: "Token and new password are required"
+            });
+        }
+
+        // Validate password strength
+        if (!validator.isStrongPassword(newPassword)) {
+            return res.status(400).json({
+                success: false,
+                message: "Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character."
+            });
+        }
+
+        const user = await userModel.findOne({
+            resetToken: token,
+            resetTokenExpiry: { $gt: new Date() }
+        });
+
+        if (!user) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid or expired reset token"
+            });
+        }
+
+        // Hash new password
+        const salt = await bcrypt.genSalt(10);
+        const hashedPassword = await bcrypt.hash(newPassword, salt);
+
+        user.password = hashedPassword;
+        user.resetToken = undefined;
+        user.resetTokenExpiry = undefined;
+        await user.save();
+
+        res.status(200).json({
+            success: true,
+            message: "Password reset successfully"
+        });
+    } catch (error) {
+        console.error("Reset password error:", error);
+        res.status(500).json({
+            success: false,
+            message: "An error occurred. Please try again later."
+        });
+    }
+};
+
+// Get User Profile
+const getProfile = async (req, res) => {
+    try {
+        const user = await userModel.findById(req.userId).select('-password -resetToken -resetTokenExpiry');
+        
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            user
+        });
+    } catch (error) {
+        console.error("Get profile error:", error);
+        res.status(500).json({
+            success: false,
+            message: "An error occurred while fetching profile"
+        });
+    }
+};
+
+// Update User Profile
+const updateProfile = async (req, res) => {
+    try {
+        const { name, phone, dob, emailNotifications } = req.body;
+        
+        const updateData = {};
+        if (name) updateData.name = name;
+        if (phone) updateData.phone = phone;
+        if (dob !== undefined) updateData.dob = dob;
+        if (emailNotifications !== undefined) updateData.emailNotifications = emailNotifications;
+
+        const user = await userModel.findByIdAndUpdate(
+            req.userId,
+            updateData,
+            { new: true, runValidators: true }
+        ).select('-password -resetToken -resetTokenExpiry');
+
+        res.status(200).json({
+            success: true,
+            message: "Profile updated successfully",
+            user
+        });
+    } catch (error) {
+        console.error("Update profile error:", error);
+        res.status(500).json({
+            success: false,
+            message: "An error occurred while updating profile"
+        });
+    }
+};
+
+// Add Address
+const addAddress = async (req, res) => {
+    try {
+        const addressData = req.body;
+        
+        if (!addressData.name || !addressData.phone || !addressData.addressLine1 || !addressData.city || !addressData.pincode) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide all required address fields"
+            });
+        }
+
+        const user = await userModel.findById(req.userId);
+        
+        // If this is set as default, remove default from other addresses
+        if (addressData.isDefault) {
+            user.address.forEach(addr => addr.isDefault = false);
+        }
+        
+        user.address.push(addressData);
+        await user.save();
+
+        res.status(200).json({
+            success: true,
+            message: "Address added successfully",
+            address: user.address[user.address.length - 1]
+        });
+    } catch (error) {
+        console.error("Add address error:", error);
+        res.status(500).json({
+            success: false,
+            message: "An error occurred while adding address"
+        });
+    }
+};
+
+// Update Address
+const updateAddress = async (req, res) => {
+    try {
+        const { addressId } = req.params;
+        const addressData = req.body;
+        
+        const user = await userModel.findById(req.userId);
+        const addressIndex = user.address.findIndex(addr => addr._id.toString() === addressId);
+        
+        if (addressIndex === -1) {
+            return res.status(404).json({
+                success: false,
+                message: "Address not found"
+            });
+        }
+
+        // If setting as default, remove default from others
+        if (addressData.isDefault) {
+            user.address.forEach(addr => addr.isDefault = false);
+        }
+
+        user.address[addressIndex] = { ...user.address[addressIndex], ...addressData };
+        await user.save();
+
+        res.status(200).json({
+            success: true,
+            message: "Address updated successfully",
+            address: user.address[addressIndex]
+        });
+    } catch (error) {
+        console.error("Update address error:", error);
+        res.status(500).json({
+            success: false,
+            message: "An error occurred while updating address"
+        });
+    }
+};
+
+// Delete Address
+const deleteAddress = async (req, res) => {
+    try {
+        const { addressId } = req.params;
+        
+        const user = await userModel.findById(req.userId);
+        user.address = user.address.filter(addr => addr._id.toString() !== addressId);
+        await user.save();
+
+        res.status(200).json({
+            success: true,
+            message: "Address deleted successfully"
+        });
+    } catch (error) {
+        console.error("Delete address error:", error);
+        res.status(500).json({
+            success: false,
+            message: "An error occurred while deleting address"
+        });
+    }
+};
 
 const adminLogin = async (req, res) => {
     try{
@@ -159,4 +441,4 @@ const adminLogin = async (req, res) => {
     }
 }
 
-export { loginUser, registerUser, adminLogin }
+export { loginUser, registerUser, adminLogin, forgotPassword, resetPassword, getProfile, updateProfile, addAddress, updateAddress, deleteAddress }

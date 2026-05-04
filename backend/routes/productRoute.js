@@ -1,7 +1,9 @@
 import express from "express"
-import { addProduct, listProducts, singleProduct, removeProduct } from "../controllers/productController.js"
+import { addProduct, listProducts, singleProduct, removeProduct, addReview, getProductReviews } from "../controllers/productController.js"
 import upload from "../middleware/multer.js";
 import adminAuth from "../middleware/adminAuth.js";
+import userAuth from "../middleware/userAuth.js";
+import { reviewLimiter } from "../middleware/rateLimiter.js";
 
 const productRouter = express.Router()
 
@@ -11,6 +13,10 @@ productRouter.get('/single/:id', singleProduct);
 productRouter.get('/list', listProducts)
 productRouter.post('/remove', adminAuth, removeProduct);
 productRouter.delete('/remove/:id', adminAuth, removeProduct);
+
+// Review routes
+productRouter.post('/:id/reviews', userAuth, reviewLimiter, addReview);
+productRouter.get('/:id/reviews', getProductReviews);
 
 export default productRouter;
 
