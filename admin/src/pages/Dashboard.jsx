@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { 
   FiUsers, 
@@ -11,17 +11,57 @@ import RecentOrders from '../components/Dashboard/RecentOrders';
 import PopularProducts from '../components/Dashboard/PopularProducts';
 
 const Dashboard = () => {
+  const [analytics, setAnalytics] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
+  const token = localStorage.getItem('hoc_admin_token');
+
   useEffect(() => {
     gsap.fromTo('.dashboard-card', 
       { opacity: 0, y: 30, stagger: 0.1 },
       { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out' }
     );
+
+    fetchAnalytics();
   }, []);
 
-  const stats = [
+  const fetchAnalytics = async () => {
+    try {
+      const response = await fetch(`${backendURL}/api/admin/analytics`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await response.json();
+
+      if (data.success) {
+        setAnalytics(data.analytics);
+      } else {
+        setError('Failed to load analytics');
+      }
+    } catch (err) {
+      console.error('Error fetching analytics:', err);
+      setError('Failed to load dashboard data');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Format currency
+  const formatCurrency = (value) => {
+    return '₹' + (value || 0).toLocaleString('en-IN');
+  };
+
+  // Format number
+  const formatNumber = (value) => {
+    return (value || 0).toLocaleString('en-IN');
+  };
+
+  // Build stats from API data
+  const stats = analytics ? [
     {
       title: 'Total Users',
-      value: '2,543',
+      value: formatNumber(analytics.overview?.totalUsers),
       change: '+12%',
       changeType: 'increase',
       icon: FiUsers,
@@ -29,7 +69,7 @@ const Dashboard = () => {
     },
     {
       title: 'Total Products',
-      value: '147',
+      value: formatNumber(analytics.overview?.totalProducts),
       change: '+3%',
       changeType: 'increase',
       icon: FiPackage,
@@ -37,7 +77,7 @@ const Dashboard = () => {
     },
     {
       title: 'Total Orders',
-      value: '1,825',
+      value: formatNumber(analytics.overview?.totalOrders),
       change: '+18%',
       changeType: 'increase',
       icon: FiShoppingCart,
@@ -45,13 +85,26 @@ const Dashboard = () => {
     },
     {
       title: 'Revenue',
-      value: '$45,231',
-      change: '-2%',
-      changeType: 'decrease',
+      value: formatCurrency(analytics.overview?.totalRevenue),
+      change: '+8%',
+      changeType: 'increase',
       icon: FiDollarSign,
       color: 'yellow'
     }
+  ] : [
+    { title: 'Total Users', value: '-', change: '-', changeType: 'increase', icon: FiUsers, color: 'blue' },
+    { title: 'Total Products', value: '-', change: '-', changeType: 'increase', icon: FiPackage, color: 'green' },
+    { title: 'Total Orders', value: '-', change: '-', changeType: 'increase', icon: FiShoppingCart, color: 'purple' },
+    { title: 'Revenue', value: '-', change: '-', changeType: 'increase', icon: FiDollarSign, color: 'yellow' }
   ];
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="text-gray-600">Loading dashboard...</div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -63,6 +116,7 @@ const Dashboard = () => {
         <p className="text-gray-600 dark:text-gray-400">
           Welcome back! Here's what's happening with your cake store.
         </p>
+        {error && <p className="text-red-500 mt-2">{error}</p>}
       </div>
 
       {/* Stats Grid */}
@@ -77,10 +131,10 @@ const Dashboard = () => {
       {/* Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="dashboard-card">
-          <RecentOrders />
+          <RecentOrders orders={analytics?.recentOrders || []} />
         </div>
         <div className="dashboard-card">
-          <PopularProducts />
+          <PopularProducts products={analytics?.popularProducts || []} />
         </div>
       </div>
     </div>

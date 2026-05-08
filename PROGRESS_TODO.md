@@ -11,10 +11,10 @@
 
 | Category | Total | Completed | Progress |
 |----------|-------|-----------|----------|
-| 🔴 Critical (High) | 16 | 18 | 100% ✅ |
+| 🔴 Critical (High) | 16 | 21 | 100% ✅ |
 | 🟡 Important (Medium) | 10 | 0 | 0% |
 | 🟢 Polish (Lower) | 4 | 0 | 0% |
-| **TOTAL** | **30** | **18** | 60% |
+| **TOTAL** | **30** | **21** | 70% |
 
 ---
 
@@ -183,15 +183,18 @@
   - Quick links to orders, cart, shop ✓
   - Protected route (requires login) ✓
 
-#### 3.4 Saved Addresses Page
-- [ ] **Status:** Pending
-- [ ] **Route:** `/profile/addresses`
-- [ ] **Features:**
-  - List all saved addresses
-  - Add new address form
-  - Edit address
-  - Delete address
-  - Set default address
+#### 3.4 Saved Addresses Page ✅
+- [x] **Status:** Completed
+- [x] **File:** `frontend/src/pages/Addresses.jsx`
+- [x] **Route:** `/profile/addresses` ✓
+- [x] **Features:**
+  - List all saved addresses ✓
+  - Add new address form ✓
+  - Edit address ✓
+  - Delete address with confirmation ✓
+  - Set as default ✓
+  - Form validation ✓
+  - Protected route ✓
   - Address validation
 
 #### 3.5 Product Reviews Section
@@ -220,27 +223,30 @@
   - Clear all filters button
   - Active filter chips/tags
 
-#### 3.7 Payment Success Page
-- [ ] **Status:** Pending
-- [ ] **Route:** `/order/success`
-- [ ] **Features:**
-  - Order confirmation message
-  - Order ID display
-  - Order summary
-  - Estimated delivery date
-  - Continue shopping button
-  - View order details button
-  - Clear cart
+#### 3.7 Payment Success Page ✅
+- [x] **Status:** Completed
+- [x] **File:** `frontend/src/pages/PaymentSuccess.jsx`
+- [x] **Route:** `/order/success` ✓
+- [x] **Features:**
+  - Order confirmation message ✓
+  - Order ID display ✓
+  - Total amount display ✓
+  - Cart cleared on success ✓
+  - Continue shopping button ✓
+  - View orders button ✓
+  - Toast notification ✓
 
-#### 3.8 Payment Failure Page
-- [ ] **Status:** Pending
-- [ ] **Route:** `/order/failed`
-- [ ] **Features:**
-  - Error message
-  - Retry payment button
-  - Try different payment method
-  - Contact support link
-  - Cart preservation
+#### 3.8 Payment Failure Page ✅
+- [x] **Status:** Completed
+- [x] **File:** `frontend/src/pages/PaymentFailure.jsx`
+- [x] **Route:** `/order/failed` ✓
+- [x] **Features:**
+  - Error message display ✓
+  - Retry payment button ✓
+  - Review cart button ✓
+  - Contact support link ✓
+  - Common issues list ✓
+  - Cart preserved ✓
 
 ### 4. Admin Panel
 
