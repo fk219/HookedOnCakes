@@ -2,40 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { FiPlus, FiSearch, FiEdit, FiTrash2, FiMail, FiPhone } from 'react-icons/fi';
 import { toast } from 'react-toastify';
+import axios from 'axios';
 
 const UserManagement = () => {
-  const [users, setUsers] = useState([
-    {
-      id: 1,
-      name: 'John Doe',
-      email: 'john@example.com',
-      phone: '+1234567890',
-      role: 'customer',
-      status: 'active',
-      joinDate: '2024-01-15',
-      totalOrders: 12
-    },
-    {
-      id: 2,
-      name: 'Jane Smith',
-      email: 'jane@example.com',
-      phone: '+1234567891',
-      role: 'customer',
-      status: 'active',
-      joinDate: '2024-01-10',
-      totalOrders: 8
-    },
-    {
-      id: 3,
-      name: 'Mike Johnson',
-      email: 'mike@example.com',
-      phone: '+1234567892',
-      role: 'admin',
-      status: 'active',
-      joinDate: '2023-12-01',
-      totalOrders: 0
-    }
-  ]);
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
+  const token = localStorage.getItem('hoc_admin_token');
 
   const [searchTerm, setSearchTerm] = useState('');
   const [showModal, setShowModal] = useState(false);
@@ -48,6 +22,32 @@ const UserManagement = () => {
     status: 'active'
   });
 
+  // Fetch users from API
+  const fetchUsers = async () => {
+    try {
+      const response = await axios.get(`${backendURL}/api/admin/users`, {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+
+      if (response.data.success) {
+        setUsers(response.data.users || []);
+      } else {
+        setError('Failed to fetch users');
+      }
+    } catch (err) {
+      console.error('Error fetching users:', err);
+      setError(err.response?.data?.message || 'Failed to fetch users');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchUsers();
+  }, []);
+
   useEffect(() => {
     gsap.fromTo('.user-management-card', 
       { opacity: 0, y: 30 },
@@ -59,6 +59,36 @@ const UserManagement = () => {
     user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     user.email.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  // Toggle user status
+  const toggleUserStatus = async (userId, currentStatus) => {
+    try {
+      const response = await axios.patch(
+        `${backendURL}/api/admin/users/${userId}/status`,
+        { status: currentStatus === 'active' ? 'inactive' : 'active' },
+        {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        }
+      );
+
+      if (response.data.success) {
+        // Update local state
+        setUsers(users.map(user => 
+          user._id === userId 
+            ? { ...user, status: currentStatus === 'active' ? 'inactive' : 'active' }
+            : user
+        ));
+        toast.success(`User ${currentStatus === 'active' ? 'deactivated' : 'activated'} successfully`);
+      } else {
+        toast.error('Failed to update user status');
+      }
+    } catch (err) {
+      console.error('Error updating user status:', err);
+      toast.error(err.response?.data?.message || 'Failed to update user status');
+    }
+  };
 
   const handleAddUser = () => {
     setEditingUser(null);
@@ -124,6 +154,42 @@ const UserManagement = () => {
       ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
       : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200';
   };
+
+  if (loading) {
+    return (
+      <div className="p-6">
+        <div className="animate-pulse">
+          <div className="h-8 bg-gray-200 rounded mb-4"></div>
+          <div className="h-4 bg-gray-200 rounded w-1/4 mb-6"></div>
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow">
+            <div className="h-12 bg-gray-200 rounded-t-lg"></div>
+            <div className="p-4 space-y-4">
+              {[1,2,3,4,5].map((i) => (
+                <div key={i} className="h-16 bg-gray-200 rounded"></div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="p-6">
+        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+          <h3 className="text-red-800 font-medium">Error loading users</h3>
+          <p className="text-red-600 mt-1">{error}</p>
+          <button 
+            onClick={fetchUsers}
+            className="mt-3 px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -219,9 +285,21 @@ const UserManagement = () => {
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <span className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusColor(user.status)}`}>
-                      {user.status}
-                    </span>
+                    <div className="flex items-center space-x-2">
+                      <span className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusColor(user.status)}`}>
+                        {user.status}
+                      </span>
+                      <button
+                        onClick={() => toggleUserStatus(user._id || user.id, user.status)}
+                        className={`px-2 py-1 text-xs rounded transition-colors ${
+                          user.status === 'active' 
+                            ? 'bg-red-100 text-red-700 hover:bg-red-200' 
+                            : 'bg-green-100 text-green-700 hover:bg-green-200'
+                        }`}
+                      >
+                        {user.status === 'active' ? 'Deactivate' : 'Activate'}
+                      </button>
+                    </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">
                     {user.totalOrders}
