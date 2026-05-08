@@ -1,5 +1,9 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import 'tailwindcss/tailwind.css';
+import './styles/animations.css';
 
 import Home from './pages/Home';
 import Shop from './pages/Shop';
@@ -19,8 +23,6 @@ import PaymentFailure from './pages/PaymentFailure';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import SearchBar from './components/SearchBar';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 
 const App = () => {
   return (
