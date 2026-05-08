@@ -9,6 +9,8 @@ import {
 import StatsCard from '../components/Dashboard/StatsCard';
 import RecentOrders from '../components/Dashboard/RecentOrders';
 import PopularProducts from '../components/Dashboard/PopularProducts';
+import SalesChart from '../components/Dashboard/SalesChart';
+import OrderStatusChart from '../components/Dashboard/OrderStatusChart';
 
 const Dashboard = () => {
   const [analytics, setAnalytics] = useState(null);
@@ -126,6 +128,16 @@ const Dashboard = () => {
             <StatsCard {...stat} />
           </div>
         ))}
+      </div>
+
+      {/* Charts Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="dashboard-card">
+          <SalesChart salesTrend={analytics?.salesTrend || []} />
+        </div>
+        <div className="dashboard-card">
+          <OrderStatusChart orderStatusBreakdown={analytics?.orderStatusBreakdown || []} />
+        </div>
       </div>
 
       {/* Content Grid */}

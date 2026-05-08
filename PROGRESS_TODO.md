@@ -11,10 +11,10 @@
 
 | Category | Total | Completed | Progress |
 |----------|-------|-----------|----------|
-| 🔴 Critical (High) | 16 | 23 | 100% ✅ |
+| 🔴 Critical (High) | 16 | 24 | 100% ✅ |
 | 🟡 Important (Medium) | 10 | 0 | 0% |
 | 🟢 Polish (Lower) | 4 | 0 | 0% |
-| **TOTAL** | **30** | **23** | 77% |
+| **TOTAL** | **30** | **24** | 80% |
 
 ---
 
@@ -212,19 +212,19 @@
   - Filter reviews by rating
   - Helpful/not helpful votes (optional)
 
-#### 3.6 Search & Filter Sidebar
-- [ ] **Status:** Pending
-- [ ] **Location:** Shop page
-- [ ] **Features:**
-  - Search input with debounce
-  - Category filter checkboxes
-  - Price range slider (min/max)
-  - Shape filter (round, heart, square)
-  - Crumb flavor filter
-  - Eggless toggle
-  - Sort dropdown (price, newest, rating)
-  - Clear all filters button
-  - Active filter chips/tags
+#### 3.6 Search & Filter Sidebar ✅
+- [x] **Status:** Completed
+- [x] **Location:** `frontend/src/pages/Shop.jsx`
+- [x] **Features Added:**
+  - Search input with real-time filtering ✓
+  - Category filter checkboxes ✓
+  - Price range inputs (min/max) ✓
+  - Shape filter (Round, Heart, Square, Rectangle) ✓
+  - Flavour filter (Chocolate, Vanilla, Fruit, Strawberry, Butterscotch) ✓
+  - Eggless toggle ✓
+  - Sort dropdown (Relevant, Price Low-High, Price High-Low, Newest, Rating) ✓
+  - Clear all filters button ✓
+- [x] **Enhancements:** All filters work together with AND logic ✓
 
 #### 3.7 Payment Success Page ✅
 - [x] **Status:** Completed
