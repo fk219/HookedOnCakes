@@ -299,6 +299,7 @@ import { useParams } from 'react-router-dom';
 import { ShopContext } from '../context/ShopContext';
 import RelatedProducts from '../components/RelatedProducts';
 import ProductReviews from '../components/ProductReviews';
+import { ProductSkeleton, ProductReviewsSkeleton, LoadingSpinner } from '../components/LoadingSkeletons';
 
 const Product = () => {
   const { products, currency, addToCart } = useContext(ShopContext);
@@ -376,7 +377,33 @@ const Product = () => {
       : productData.Allergens
     : '';
 
-  return productData ? (
+  // Show skeleton while loading product data
+  if (!productData) {
+    return (
+      <div className="border-t-2 pt-10 m-5">
+        <div className="flex gap-12 sm:gap-12 flex-col sm:flex-row">
+          <div className="flex-1 flex flex-col-reverse gap-3 sm:flex-row">
+            <div className="flex sm:flex-col overflow-x-auto sm:overflow-y-scroll justify-between sm:justify-normal sm:w-[18.7%] w-full">
+              <ProductSkeleton />
+            </div>
+            <div className="w-full sm:w-[80%] rounded">
+              <ProductSkeleton />
+            </div>
+          </div>
+          <div className="flex-1">
+            <ProductSkeleton />
+          </div>
+        </div>
+        <div className="mt-20">
+          <div className="border px-5 py-5 rounded">
+            <ProductReviewsSkeleton />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
     <div className="border-t-2 pt-10 transition-opacity ease-in duration-500 opacity-100 m-5 mt-[9vh]">
       {/* Product Data  */}
       <div className="flex gap-12 sm:gap-12 flex-col sm:flex-row">

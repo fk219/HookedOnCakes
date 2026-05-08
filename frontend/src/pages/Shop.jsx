@@ -13,6 +13,7 @@ import {
 } from 'react-icons/fa';
 import Title from '../components/Title';
 import ProductItem from '../components/ProductItem';
+import { ProductGridSkeleton } from '../components/LoadingSkeletons';
 
 // Centralized styles with Tailwind and custom colors
 const STYLES = {
@@ -454,7 +455,9 @@ const Shop = () => {
           <SortDropdown sortType={sortType} setSortType={setSortType} />
         </div>
         {/* Product Grid */}
-        {filteredProducts.length > 0 ? (
+        {products.length === 0 ? (
+          <ProductGridSkeleton />
+        ) : filteredProducts.length > 0 ? (
           <div ref={productGridRef} className={STYLES.productGrid}>
             {filteredProducts.map((item) => (
               <ProductItem
