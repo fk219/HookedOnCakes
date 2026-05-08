@@ -298,6 +298,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ShopContext } from '../context/ShopContext';
 import RelatedProducts from '../components/RelatedProducts';
+import ProductReviews from '../components/ProductReviews';
 
 const Product = () => {
   const { products, currency, addToCart } = useContext(ShopContext);
@@ -309,6 +310,9 @@ const Product = () => {
   const [crumbFlavor, setCrumbFlavor] = useState(''); // no default selection
   const [isEggless, setIsEggless] = useState(false);
   const [servingSize, setServingSize] = useState('');
+  const [averageRating, setAverageRating] = useState(0);
+  const [numReviews, setNumReviews] = useState(0);
+  const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
 
   const fetchProductData = async () => {
     products.map((item) => {
@@ -346,8 +350,23 @@ const Product = () => {
     setIsEggless(!isEggless);
   };
 
+  // Fetch product reviews/rating
+  const fetchProductRating = async () => {
+    try {
+      const response = await fetch(`${backendURL}/api/product/${productId}/reviews`);
+      const data = await response.json();
+      if (data.success) {
+        setAverageRating(data.averageRating || 0);
+        setNumReviews(data.numReviews || 0);
+      }
+    } catch (err) {
+      console.error('Error fetching rating:', err);
+    }
+  };
+
   useEffect(() => {
     fetchProductData();
+    fetchProductRating();
   }, [productId, products]);
 
   // Update allergens based on isEggless selection
@@ -385,17 +404,25 @@ const Product = () => {
           <h1 className="font-medium text-2xl mt-2">{productData.name}</h1>
 
           {/* STARS & Review COUNT */}
-          <div className="flex item-center gap-1 mt-2">
+          <div className="flex items-center gap-1 mt-2">
             {/* STARS */}
-            {/* <img src={assets.star_icon} alt="StarIcon" className="w-3" />
-            <img src={assets.star_icon} alt="StarIcon" className="w-3" />
-            <img src={assets.star_icon} alt="StarIcon" className="w-3" />
-            <img src={assets.star_icon} alt="StarIcon" className="w-3" />
-            <img src={assets.star_icon} alt="StarIcon" className="w-3" />
-            <img src={assets.star_dull_icon} alt="DullStarIcon" className="w-3" /> */}
+            <div className="flex">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <svg
+                  key={star}
+                  className={`w-4 h-4 ${star <= Math.round(averageRating) ? 'text-yellow-400' : 'text-gray-300'}`}
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              ))}
+            </div>
 
             {/* Review COUNT */}
-            <p className="pl-2">(122)</p>
+            <p className="pl-2 text-sm text-gray-600">
+              {averageRating > 0 ? `${averageRating.toFixed(1)} ` : ''}({numReviews} {numReviews === 1 ? 'review' : 'reviews'})
+            </p>
           </div>
 
           {/* Products - Currency & Price */}
@@ -504,11 +531,18 @@ const Product = () => {
       {/* Product Details & REVIEW */}
       <div className="mt-20">
         {/* Headings - Description & Reviews */}
-        <div className="flex">
-          <b className="border px-5 py-3 text-sm rounded mr-1">
+        <div className="flex flex-wrap gap-2 mb-4">
+          <b className="border px-5 py-3 text-sm rounded">
             Product Details
           </b>
-          <p className="border px-5 py-3 text-sm rounded"> Reviews (122)</p>
+          <b className="border px-5 py-3 text-sm rounded bg-gray-100">
+            Reviews
+          </b>
+        </div>
+
+        {/* Reviews Section */}
+        <div className="border px-5 py-5 rounded mt-1 mb-6">
+          <ProductReviews productId={productId} />
         </div>
 
         {/* Description Box */}
