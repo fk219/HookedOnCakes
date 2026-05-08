@@ -13,6 +13,9 @@ import Orders from './pages/Orders';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import Profile from './pages/Profile';
+import Addresses from './pages/Addresses';
+import PaymentSuccess from './pages/PaymentSuccess';
+import PaymentFailure from './pages/PaymentFailure';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import SearchBar from './components/SearchBar';
@@ -37,7 +40,10 @@ const App = () => {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password/:token" element={<ResetPassword />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/profile/addresses" element={<Addresses />} />
         <Route path="/place-order" element={<PlaceOrder />} />
+        <Route path="/order/success" element={<PaymentSuccess />} />
+        <Route path="/order/failed" element={<PaymentFailure />} />
         <Route path="/orders" element={<Orders />} />
       </Routes>
       <Footer />

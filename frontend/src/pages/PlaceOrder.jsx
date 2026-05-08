@@ -50,7 +50,13 @@ const PlaceOrder = () => {
               description: 'Order Payment',
               order_id: rpData.rpOrder.id,
               handler: async (response) => {
-                navigate('/orders')
+                // Payment successful - navigate to success page
+                navigate('/order/success', {
+                  state: {
+                    orderId: data.order._id,
+                    total: data.order.total
+                  }
+                });
               },
               prefill: {
                 name: firstName + ' ' + lastName,
@@ -62,19 +68,51 @@ const PlaceOrder = () => {
               }
             }
             const rzp = new window.Razorpay(options)
+            
+            // Handle payment failure/close
+            rzp.on('payment.failed', (response) => {
+              navigate('/order/failed', {
+                state: {
+                  orderId: data.order._id,
+                  error: response.error?.description || 'Payment was cancelled or failed'
+                }
+              });
+            });
+            
             rzp.open()
           } else {
             toast.error('Razorpay init failed')
+            navigate('/order/failed', {
+              state: {
+                error: 'Payment gateway initialization failed'
+              }
+            });
           }
         } else {
-          navigate('/orders')
+          // COD or other methods - direct success
+          navigate('/order/success', {
+            state: {
+              orderId: data.order._id,
+              total: data.order.total
+            }
+          });
         }
       } else {
         toast.error(data.message || 'Order failed')
+        navigate('/order/failed', {
+          state: {
+            error: data.message || 'Order creation failed'
+          }
+        });
       }
     } catch (err) {
       console.error(err)
       toast.error('Something went wrong')
+      navigate('/order/failed', {
+        state: {
+          error: 'An unexpected error occurred. Please try again.'
+        }
+      });
     }
   }
 
