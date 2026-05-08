@@ -14,6 +14,8 @@ const UserManagement = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [editingUser, setEditingUser] = useState(null);
+  const [selectedUsers, setSelectedUsers] = useState([]);
+  const [showBulkActions, setShowBulkActions] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -121,6 +123,68 @@ const UserManagement = () => {
     }
   };
 
+  // Handle checkbox selection
+  const handleSelectUser = (userId) => {
+    setSelectedUsers(prev => 
+      prev.includes(userId) 
+        ? prev.filter(id => id !== userId)
+        : [...prev, userId]
+    );
+  };
+
+  // Handle select all
+  const handleSelectAll = () => {
+    if (selectedUsers.length === filteredUsers.length) {
+      setSelectedUsers([]);
+    } else {
+      setSelectedUsers(filteredUsers.map(user => user._id || user.id));
+    }
+  };
+
+  // Bulk actions
+  const handleBulkDeactivate = async () => {
+    if (window.confirm(`Are you sure you want to deactivate ${selectedUsers.length} users?`)) {
+      try {
+        // Update local state immediately for better UX
+        setUsers(users.map(user => 
+          selectedUsers.includes(user._id || user.id)
+            ? { ...user, status: 'inactive' }
+            : user
+        ));
+        
+        toast.success(`${selectedUsers.length} users deactivated`);
+        setSelectedUsers([]);
+        setShowBulkActions(false);
+      } catch (err) {
+        toast.error('Failed to deactivate users');
+      }
+    }
+  };
+
+  const handleBulkActivate = async () => {
+    if (window.confirm(`Are you sure you want to activate ${selectedUsers.length} users?`)) {
+      try {
+        // Update local state immediately for better UX
+        setUsers(users.map(user => 
+          selectedUsers.includes(user._id || user.id)
+            ? { ...user, status: 'active' }
+            : user
+        ));
+        
+        toast.success(`${selectedUsers.length} users activated`);
+        setSelectedUsers([]);
+        setShowBulkActions(false);
+      } catch (err) {
+        toast.error('Failed to activate users');
+      }
+    }
+  };
+
+  // Update showBulkActions when selection changes
+  useEffect(() => {
+    setShowBulkActions(selectedUsers.length > 0);
+  }, [selectedUsers]);
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (editingUser) {
@@ -212,6 +276,37 @@ const UserManagement = () => {
         </button>
       </div>
 
+      {/* Bulk Actions */}
+      {showBulkActions && (
+        <div className="user-management-card bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+          <div className="flex items-center justify-between">
+            <span className="text-sm text-blue-800 dark:text-blue-200">
+              {selectedUsers.length} user{selectedUsers.length !== 1 ? 's' : ''} selected
+            </span>
+            <div className="flex gap-2">
+              <button
+                onClick={handleBulkActivate}
+                className="px-3 py-1 bg-green-600 text-white text-sm rounded hover:bg-green-700"
+              >
+                Activate All
+              </button>
+              <button
+                onClick={handleBulkDeactivate}
+                className="px-3 py-1 bg-red-600 text-white text-sm rounded hover:bg-red-700"
+              >
+                Deactivate All
+              </button>
+              <button
+                onClick={() => setSelectedUsers([])}
+                className="px-3 py-1 bg-gray-600 text-white text-sm rounded hover:bg-gray-700"
+              >
+                Clear Selection
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Search and Filters */}
       <div className="user-management-card bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
         <div className="flex flex-col sm:flex-row gap-4">
@@ -235,6 +330,14 @@ const UserManagement = () => {
             <thead className="bg-gray-50 dark:bg-gray-700">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                  <input
+                    type="checkbox"
+                    checked={selectedUsers.length === filteredUsers.length && filteredUsers.length > 0}
+                    onChange={handleSelectAll}
+                    className="rounded border-gray-300 dark:border-gray-600"
+                  />
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                   User
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
@@ -257,6 +360,14 @@ const UserManagement = () => {
             <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
               {filteredUsers.map((user) => (
                 <tr key={user.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <input
+                      type="checkbox"
+                      checked={selectedUsers.includes(user._id || user.id)}
+                      onChange={() => handleSelectUser(user._id || user.id)}
+                      className="rounded border-gray-300 dark:border-gray-600"
+                    />
+                  </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div>
                       <div className="text-sm font-medium text-gray-900 dark:text-white">
