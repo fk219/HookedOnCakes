@@ -35,11 +35,14 @@ const STYLES = {
 
 // Constants for filter and sort options
 const CATEGORIES = ['Cakes', 'Donuts', 'Brownies'];
-const FLAVOURS = ['Chocolate', 'Vanilla', 'Fruit'];
+const FLAVOURS = ['Chocolate', 'Vanilla', 'Fruit', 'Strawberry', 'Butterscotch'];
+const SHAPES = ['Round', 'Heart', 'Square', 'Rectangle'];
 const SORT_OPTIONS = [
   { value: 'relevant', label: 'Relevant', icon: <FaSortAmountDownAlt /> },
   { value: 'low-high', label: 'Price: Low - High', icon: <FaSortNumericUp /> },
   { value: 'high-low', label: 'Price: High - Low', icon: <FaSortNumericDown /> },
+  { value: 'newest', label: 'Newest First', icon: <FaSort /> },
+  { value: 'rating', label: 'Highest Rated', icon: <FaSort /> },
 ];
 
 // Memoized FilterSection component to prevent re-renders
@@ -48,8 +51,17 @@ const FilterSection = React.memo(({
   isLargeScreen, 
   category, 
   subCategory, 
+  shape,
+  isEggless,
+  priceRange,
+  searchQuery,
   toggleCategory, 
-  toggleSubCategory 
+  toggleSubCategory,
+  toggleShape,
+  toggleEggless,
+  setPriceRange,
+  setSearchQuery,
+  clearFilters
 }) => {
   const filterRef = useRef(null);
 
@@ -72,6 +84,20 @@ const FilterSection = React.memo(({
   return (
     (isLargeScreen || showFilter) && (
       <div ref={filterRef} className="overflow-hidden">
+        {/* Search Input */}
+        <div className={STYLES.filterSection}>
+          <p className={STYLES.filterTitle}>
+            <FaFilter className="w-4 h-4" /> SEARCH
+          </p>
+          <input
+            type="text"
+            placeholder="Search products..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-dark-choco"
+          />
+        </div>
+
         {/* Category Filter */}
         <div className={STYLES.filterSection}>
           <p className={STYLES.filterTitle}>
@@ -92,6 +118,7 @@ const FilterSection = React.memo(({
             ))}
           </div>
         </div>
+
         {/* Flavour Filter */}
         <div className={STYLES.filterSubSection}>
           <p className={STYLES.filterTitle}>
@@ -112,6 +139,77 @@ const FilterSection = React.memo(({
             ))}
           </div>
         </div>
+
+        {/* Shape Filter */}
+        <div className={STYLES.filterSubSection}>
+          <p className={STYLES.filterTitle}>
+            <FaSort className="w-4 h-4" /> SHAPE
+          </p>
+          <div className="flex flex-col gap-2 text-sm font-light text-gray-700">
+            {SHAPES.map((s) => (
+              <label key={s} className={STYLES.filterLabel}>
+                <input
+                  type="checkbox"
+                  value={s}
+                  checked={shape.includes(s)}
+                  onChange={toggleShape}
+                  className={STYLES.checkbox}
+                />
+                {s}
+              </label>
+            ))}
+          </div>
+        </div>
+
+        {/* Price Range */}
+        <div className={STYLES.filterSubSection}>
+          <p className={STYLES.filterTitle}>
+            <FaSort className="w-4 h-4" /> PRICE RANGE
+          </p>
+          <div className="flex flex-col gap-2 px-1">
+            <div className="flex items-center gap-2">
+              <span className="text-sm">₹</span>
+              <input
+                type="number"
+                placeholder="Min"
+                value={priceRange.min || ''}
+                onChange={(e) => setPriceRange({...priceRange, min: e.target.value})}
+                className="w-full px-2 py-1 border border-gray-300 rounded text-sm"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-sm">₹</span>
+              <input
+                type="number"
+                placeholder="Max"
+                value={priceRange.max || ''}
+                onChange={(e) => setPriceRange({...priceRange, max: e.target.value})}
+                className="w-full px-2 py-1 border border-gray-300 rounded text-sm"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Eggless Toggle */}
+        <div className={STYLES.filterSubSection}>
+          <label className={STYLES.filterLabel}>
+            <input
+              type="checkbox"
+              checked={isEggless}
+              onChange={toggleEggless}
+              className={STYLES.checkbox}
+            />
+            <span className="font-medium">Eggless Only</span>
+          </label>
+        </div>
+
+        {/* Clear Filters */}
+        <button
+          onClick={clearFilters}
+          className="w-full mt-4 py-2 text-sm text-dark-choco border border-dark-choco rounded hover:bg-dark-choco hover:text-white transition-all"
+        >
+          Clear All Filters
+        </button>
       </div>
     )
   );
@@ -183,6 +281,10 @@ const Shop = () => {
   const [isLargeScreen, setIsLargeScreen] = useState(window.innerWidth >= 640);
   const [category, setCategory] = useState([]);
   const [subCategory, setSubCategory] = useState([]);
+  const [shape, setShape] = useState([]);
+  const [isEggless, setIsEggless] = useState(false);
+  const [priceRange, setPriceRange] = useState({ min: '', max: '' });
+  const [searchQuery, setSearchQuery] = useState('');
   const [sortType, setSortType] = useState('relevant');
 
   const productGridRef = useRef(null);
@@ -204,29 +306,57 @@ const Shop = () => {
   const filteredProducts = useMemo(() => {
     let filtered = [...products];
 
-    if (showSearch && search) {
+    // Search filter (from context or local)
+    const searchTerm = searchQuery || (showSearch ? search : '');
+    if (searchTerm) {
       filtered = filtered.filter(item => 
-        item.name.toLowerCase().includes(search.toLowerCase())
+        item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        item.description?.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
 
+    // Category filter
     if (category.length > 0) {
       filtered = filtered.filter(item => category.includes(item.category));
     }
 
+    // Flavour/Subcategory filter
     if (subCategory.length > 0) {
       filtered = filtered.filter(item => subCategory.includes(item.subCategory));
     }
 
+    // Shape filter
+    if (shape.length > 0) {
+      filtered = filtered.filter(item => shape.includes(item.shape));
+    }
+
+    // Eggless filter
+    if (isEggless) {
+      filtered = filtered.filter(item => item.isEggless === true);
+    }
+
+    // Price range filter
+    if (priceRange.min) {
+      filtered = filtered.filter(item => (item.price || item.sizes?.[0]?.price || 0) >= Number(priceRange.min));
+    }
+    if (priceRange.max) {
+      filtered = filtered.filter(item => (item.price || item.sizes?.[0]?.price || 0) <= Number(priceRange.max));
+    }
+
+    // Sorting
     switch (sortType) {
       case 'low-high':
-        return filtered.sort((a, b) => a.price - b.price);
+        return filtered.sort((a, b) => (a.price || 0) - (b.price || 0));
       case 'high-low':
-        return filtered.sort((a, b) => b.price - a.price);
+        return filtered.sort((a, b) => (b.price || 0) - (a.price || 0));
+      case 'newest':
+        return filtered.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+      case 'rating':
+        return filtered.sort((a, b) => (b.averageRating || 0) - (a.averageRating || 0));
       default:
         return filtered;
     }
-  }, [products, search, showSearch, category, subCategory, sortType]);
+  }, [products, search, showSearch, category, subCategory, shape, isEggless, priceRange, searchQuery, sortType]);
 
   // Memoized toggle handlers
   const toggleCategory = useCallback((e) => {
@@ -241,6 +371,27 @@ const Shop = () => {
     setSubCategory(prev => 
       prev.includes(value) ? prev.filter(item => item !== value) : [...prev, value]
     );
+  }, []);
+
+  const toggleShape = useCallback((e) => {
+    const value = e.target.value;
+    setShape(prev => 
+      prev.includes(value) ? prev.filter(item => item !== value) : [...prev, value]
+    );
+  }, []);
+
+  const toggleEggless = useCallback(() => {
+    setIsEggless(prev => !prev);
+  }, []);
+
+  const clearFilters = useCallback(() => {
+    setCategory([]);
+    setSubCategory([]);
+    setShape([]);
+    setIsEggless(false);
+    setPriceRange({ min: '', max: '' });
+    setSearchQuery('');
+    setSortType('relevant');
   }, []);
 
   // GSAP animation for product grid
@@ -282,8 +433,17 @@ const Shop = () => {
           isLargeScreen={isLargeScreen}
           category={category}
           subCategory={subCategory}
+          shape={shape}
+          isEggless={isEggless}
+          priceRange={priceRange}
+          searchQuery={searchQuery}
           toggleCategory={toggleCategory}
           toggleSubCategory={toggleSubCategory}
+          toggleShape={toggleShape}
+          toggleEggless={toggleEggless}
+          setPriceRange={setPriceRange}
+          setSearchQuery={setSearchQuery}
+          clearFilters={clearFilters}
         />
       </div>
 
