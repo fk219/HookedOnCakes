@@ -3,6 +3,10 @@ import { gsap } from 'gsap';
 import { FiSearch, FiEdit, FiTrash2, FiEye, FiFilter } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { api } from '../lib/api';
+
+const PLACEHOLDER_IMAGE =
+  "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23FDF2F8'/%3E%3Cstop%20offset='1'%20stop-color='%23F1F5F9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='800'%20height='600'%20rx='28'%20fill='url(%23g)'/%3E%3Ccircle%20cx='400'%20cy='280'%20r='120'%20fill='%23FFFFFF'/%3E%3Ctext%20x='400'%20y='305'%20text-anchor='middle'%20font-family='ui-sans-serif,system-ui,-apple-system,Segoe%20UI,Roboto'%20font-size='44'%20font-weight='800'%20fill='%230F172A'%3EHOC%3C/text%3E%3Ctext%20x='400'%20y='365'%20text-anchor='middle'%20font-family='ui-sans-serif,system-ui,-apple-system,Segoe%20UI,Roboto'%20font-size='18'%20font-weight='600'%20fill='%23475569'%3EProduct%3C/text%3E%3C/svg%3E";
 
 const ProductList = () => {
   const navigate = useNavigate();
@@ -20,12 +24,12 @@ const ProductList = () => {
       { opacity: 0, y: 30 },
       { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }
     );
-    const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
-    fetch(backendURL + '/api/product/list')
-      .then(r => r.json())
-      .then(d => {
-        if(d && d.success){
-          const list = d.products.map(p => ({
+    const load = async () => {
+      try {
+        const response = await api.get('/api/product/list');
+        const d = response.data;
+        if (d && d.success && Array.isArray(d.products)) {
+          const list = d.products.map((p) => ({
             id: p._id,
             name: p.name,
             category: p.category,
@@ -33,13 +37,23 @@ const ProductList = () => {
             bestseller: p.bestseller,
             isEggless: p.isEggless,
             images: p.images,
+            image: Array.isArray(p?.image)
+              ? p.image[0] || PLACEHOLDER_IMAGE
+              : Array.isArray(p?.images)
+                ? p.images[0] || PLACEHOLDER_IMAGE
+                : typeof p?.image === 'string' && p.image
+                  ? p.image
+                  : typeof p?.images === 'string' && p.images
+                    ? p.images
+                    : PLACEHOLDER_IMAGE,
             sizes: p.sizes,
             status: 'active'
-          }))
-          setProducts(list)
+          }));
+          setProducts(list);
         }
-      })
-      .catch(() => {})
+      } catch {}
+    };
+    load();
   }, []);
 
   const filteredProducts = products.filter(product => {
@@ -53,14 +67,9 @@ const ProductList = () => {
 
   const handleDeleteProduct = async (productId) => {
     if (!window.confirm('Are you sure you want to delete this product?')) return;
-    const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
-    const token = localStorage.getItem('hoc_admin_token') || ''
-    const res = await fetch(backendURL + `/api/product/remove/${productId}`, {
-      method: 'DELETE',
-      headers: { Authorization: `Bearer ${token}` }
-    })
-    const data = await res.json()
-    if(data && data.success){
+    const response = await api.delete(`/api/product/remove/${productId}`);
+    const data = response.data;
+    if (data && data.success) {
       setProducts(products.filter(product => product.id !== productId));
       toast.success('Product deleted successfully');
     } else {
@@ -177,6 +186,10 @@ const ProductList = () => {
                 src={product.image}
                 alt={product.name}
                 className="w-full h-48 object-cover"
+                loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.src = PLACEHOLDER_IMAGE;
+                }}
               />
               <div className="absolute top-2 right-2 flex gap-2">
                 {product.bestseller && (

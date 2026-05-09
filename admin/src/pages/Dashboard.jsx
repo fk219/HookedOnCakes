@@ -11,14 +11,12 @@ import RecentOrders from '../components/Dashboard/RecentOrders';
 import PopularProducts from '../components/Dashboard/PopularProducts';
 import SalesChart from '../components/Dashboard/SalesChart';
 import OrderStatusChart from '../components/Dashboard/OrderStatusChart';
+import { api } from '../lib/api';
 
 const Dashboard = () => {
   const [analytics, setAnalytics] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
-  const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
-  const token = localStorage.getItem('hoc_admin_token');
 
   useEffect(() => {
     gsap.fromTo('.dashboard-card', 
@@ -31,10 +29,8 @@ const Dashboard = () => {
 
   const fetchAnalytics = async () => {
     try {
-      const response = await fetch(`${backendURL}/api/admin/analytics`, {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-      const data = await response.json();
+      const response = await api.get('/api/admin/analytics');
+      const data = response.data;
 
       if (data.success) {
         setAnalytics(data.analytics);

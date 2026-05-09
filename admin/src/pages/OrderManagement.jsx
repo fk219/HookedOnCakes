@@ -2,6 +2,24 @@ import React, { useState, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { FiSearch, FiFilter, FiEye, FiEdit, FiPackage, FiTruck, FiCheck, FiClock, FiDollarSign } from 'react-icons/fi';
 import { toast } from 'react-toastify';
+import { api } from '../lib/api';
+
+const PLACEHOLDER_IMAGE =
+  "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23EEF2FF'/%3E%3Cstop%20offset='1'%20stop-color='%23FDF2F8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='800'%20height='600'%20rx='28'%20fill='url(%23g)'/%3E%3Ccircle%20cx='400'%20cy='280'%20r='120'%20fill='%23FFFFFF'/%3E%3Ctext%20x='400'%20y='305'%20text-anchor='middle'%20font-family='ui-sans-serif,system-ui,-apple-system,Segoe%20UI,Roboto'%20font-size='44'%20font-weight='800'%20fill='%230F172A'%3EHOC%3C/text%3E%3Ctext%20x='400'%20y='365'%20text-anchor='middle'%20font-family='ui-sans-serif,system-ui,-apple-system,Segoe%20UI,Roboto'%20font-size='18'%20font-weight='600'%20fill='%23475569'%3EItem%3C/text%3E%3C/svg%3E";
+
+const resolveImageUrl = (value) => {
+  const raw =
+    value?.image ??
+    value?.images ??
+    value?.productImage ??
+    value?.productImages ??
+    value?.thumbnail ??
+    value?.thumb;
+
+  if (Array.isArray(raw)) return raw[0] || PLACEHOLDER_IMAGE;
+  if (typeof raw === 'string' && raw) return raw;
+  return PLACEHOLDER_IMAGE;
+};
 
 const OrderManagement = () => {
   const [orders, setOrders] = useState([]);
@@ -21,29 +39,36 @@ const OrderManagement = () => {
       { opacity: 0, y: 30 },
       { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }
     );
-    const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
-    const token = localStorage.getItem('hoc_admin_token') || ''
-    fetch(backendURL + '/api/order/admin/list', { headers: { Authorization: `Bearer ${token}` }})
-      .then(r => r.json())
-      .then(d => {
-        if(d && d.success){
-          const mapped = d.orders.map(o => ({
-            id: '#'+o._id.slice(-6).toUpperCase(),
+    const load = async () => {
+      try {
+        const response = await api.get('/api/order/admin/list');
+        const d = response.data;
+        if (d && d.success && Array.isArray(d.orders)) {
+          const mapped = d.orders.map((o) => ({
+            id: '#' + o._id.slice(-6).toUpperCase(),
+            rawId: o._id,
             customerName: (o.address?.name) || 'Customer',
             customerEmail: '',
             customerAddress: `${o.address?.city || ''}, ${o.address?.state || ''}, ${o.address?.pincode || ''}`,
-            items: o.items.map(i => ({ name: i.productId, quantity: i.qty, size: i.size, price: i.unitPrice })),
+            items: o.items.map((i) => ({
+              name: i.name || i.productName || String(i.productId || 'Item'),
+              quantity: Number(i.qty) || 0,
+              size: i.size || '',
+              price: Number(i.unitPrice) || 0,
+              image: resolveImageUrl(i),
+            })),
             totalAmount: o.total,
             paymentMethod: o.paymentMethod || o.gateway || 'N/A',
             paymentStatus: (o.paymentStatus === 'paid' ? 'Paid' : o.paymentStatus === 'failed' ? 'Failed' : 'Pending'),
             orderStatus: o.status === 'out_for_delivery' ? 'Out for delivery' : (o.status === 'delivered' ? 'Delivered' : o.status === 'placed' ? 'Order Placed' : o.status === 'baking' ? 'Packing' : 'Shipped'),
             orderDate: new Date(o.createdAt).toLocaleDateString(),
             deliveryDate: ''
-          }))
-          setOrders(mapped)
+          }));
+          setOrders(mapped);
         }
-      })
-      .catch(()=>{})
+      } catch {}
+    };
+    load();
   }, []);
 
   const filteredOrders = orders.filter(order => {
@@ -57,12 +82,16 @@ const OrderManagement = () => {
   });
 
   const updateOrderStatus = async (orderId, newStatus) => {
-    const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
-    const token = localStorage.getItem('hoc_admin_token') || ''
-    const rawId = orderId.replace('#','')
-    const res = await fetch(backendURL + `/api/order/admin/${rawId}/status`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ status: mapStatusToBackend(newStatus) }) })
-    const data = await res.json()
-    if(data && data.success){
+    const order = orders.find((o) => o.id === orderId);
+    const rawId = order?.rawId;
+    if (!rawId) {
+      toast.error('Unable to update order: missing order id');
+      return;
+    }
+
+    const response = await api.patch(`/api/order/admin/${rawId}/status`, { status: mapStatusToBackend(newStatus) });
+    const data = response.data;
+    if (data && data.success) {
       setOrders(orders.map(order => 
         order.id === orderId 
           ? { ...order, orderStatus: newStatus }
@@ -388,6 +417,10 @@ const OrderManagement = () => {
                         src={item.image}
                         alt={item.name}
                         className="w-16 h-16 object-cover rounded-lg"
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.src = PLACEHOLDER_IMAGE;
+                        }}
                       />
                       <div className="flex-1">
                         <h5 className="font-medium text-gray-900 dark:text-white">{item.name}</h5>

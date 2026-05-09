@@ -4,7 +4,7 @@ import { ShopContext } from '../context/ShopContext';
 import { toast } from 'react-toastify';
 
 const STYLES = {
-  container: 'min-h-screen bg-gray-50 flex items-center justify-center p-4',
+  container: 'py-10 flex justify-center',
   card: 'bg-white rounded-lg shadow-lg p-8 max-w-md w-full text-center',
   icon: 'w-20 h-20 mx-auto mb-6 text-green-500',
   title: 'text-2xl font-bold text-gray-800 mb-2',

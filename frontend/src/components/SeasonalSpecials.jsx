@@ -10,18 +10,18 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Constants for styles
 const STYLES = {
-  container: 'my-12 px-5 sm:px-6 md:px-8',
-  titleSection: 'text-center py-8 text-3xl',
-  description: 'w-3/4 m-auto text-xs sm:text-sm md:text-base text-gray-600',
-  grid: 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3 gap-6 gap-y-6 place-items-center justify-center',
-  emptyMessage: 'text-center text-gray-500 py-10 text-lg'
+  container: 'my-20 px-5 sm:px-6 md:px-8',
+  titleSection: 'text-center py-8',
+  description: 'max-w-2xl m-auto text-sm sm:text-base text-ink/60 font-light',
+  grid: 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8 place-items-center justify-center max-w-5xl mx-auto',
+  emptyMessage: 'text-center text-ink/50 py-10 text-lg font-light'
 };
 
 // Constants for content
 const CONTENT = {
   title1: 'Seasonal',
-  title2: 'SPECIALS',
-  description: 'Limited-Time Delights made with the Freshest Seasonal Ingredients.'
+  title2: 'Specials',
+  description: 'Limited-time delights made with the freshest seasonal ingredients.'
 };
 
 const SeasonalSpecials = () => {

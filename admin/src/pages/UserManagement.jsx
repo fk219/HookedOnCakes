@@ -2,14 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { FiPlus, FiSearch, FiEdit, FiTrash2, FiMail, FiPhone } from 'react-icons/fi';
 import { toast } from 'react-toastify';
-import axios from 'axios';
+import { api } from '../lib/api';
 
 const UserManagement = () => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
-  const token = localStorage.getItem('hoc_admin_token');
 
   const [searchTerm, setSearchTerm] = useState('');
   const [showModal, setShowModal] = useState(false);
@@ -27,11 +25,7 @@ const UserManagement = () => {
   // Fetch users from API
   const fetchUsers = async () => {
     try {
-      const response = await axios.get(`${backendURL}/api/admin/users`, {
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
-      });
+      const response = await api.get('/api/admin/users');
 
       if (response.data.success) {
         setUsers(response.data.users || []);
@@ -65,15 +59,9 @@ const UserManagement = () => {
   // Toggle user status
   const toggleUserStatus = async (userId, currentStatus) => {
     try {
-      const response = await axios.patch(
-        `${backendURL}/api/admin/users/${userId}/status`,
-        { status: currentStatus === 'active' ? 'inactive' : 'active' },
-        {
-          headers: {
-            'Authorization': `Bearer ${token}`
-          }
-        }
-      );
+      const response = await api.patch(`/api/admin/users/${userId}/status`, {
+        status: currentStatus === 'active' ? 'inactive' : 'active'
+      });
 
       if (response.data.success) {
         // Update local state

@@ -8,12 +8,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Constants for styles
 const STYLES = {
-  container: 'text-center px-4 my-20 sm:px-6 md:px-8',
-  title: 'text-3xl font-medium text-dark-choco',
-  description: 'text-gray-600 mt-4 text-lg',
-  form: 'w-full sm:w-1/2 flex items-center gap-3 mx-auto my-6 border pl-3 rounded',
-  input: 'w-full sm:flex-1 outline-none',
-  button: 'text-xs sm:text-base bg-dark-choco text-white px-6 py-3 rounded'
+  container: 'text-center px-4 my-32 sm:px-6 md:px-8 max-w-4xl mx-auto',
+  title: 'text-3xl sm:text-4xl font-serif text-ink tracking-tight mb-4',
+  description: 'text-ink/60 mt-4 text-base sm:text-lg font-light max-w-xl mx-auto',
+  form: 'w-full sm:w-2/3 flex items-center gap-0 mx-auto mt-10 border border-ink/10 rounded-full overflow-hidden bg-white shadow-sm transition-all focus-within:border-ink/30 focus-within:shadow-md',
+  input: 'w-full flex-1 outline-none px-6 py-4 text-ink font-light placeholder:text-ink/30',
+  button: 'text-sm sm:text-base bg-ink text-white px-8 py-4 font-medium transition-colors hover:bg-ink/90'
 };
 
 // Constants for content
@@ -152,18 +152,14 @@ const NewsletterBox = () => {
           // Hover animation for button
           const handleMouseEnter = () => {
             gsap.to(buttonRef.current, { 
-              scale: 1.05, 
-              backgroundColor: 'rgba(84, 58, 20, 0.8)', // dark-choco with opacity
-              boxShadow: '0 4px 15px rgba(0, 0, 0, 0.2)',
+              backgroundColor: '#333333', // slightly lighter ink
               duration: 0.3, 
               ease: 'power2.out' 
             });
           };
           const handleMouseLeave = () => {
             gsap.to(buttonRef.current, { 
-              scale: 1, 
-              backgroundColor: '#543A14', // dark-choco
-              boxShadow: 'none',
+              backgroundColor: '#0a0a0a', // ink
               duration: 0.3, 
               ease: 'power2.in' 
             });

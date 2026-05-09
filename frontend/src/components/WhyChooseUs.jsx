@@ -2,44 +2,45 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Title from './Title';
+import { assets } from '../assets/assets';
 
 // Register ScrollTrigger with GSAP
 gsap.registerPlugin(ScrollTrigger);
 
 // Constants for styles
 const STYLES = {
-  container: 'py-20 px-4 sm:px-6 md:px-8 bg-gray-50',
-  titleWrapper: 'flex justify-center mb-5',
+  container: 'py-24 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto',
+  titleWrapper: 'flex justify-center mb-12',
   grid: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto',
-  card: 'flex flex-col items-center text-center p-6 bg-white rounded-lg shadow-sm',
-  image: 'w-16 h-16 mb-5 object-cover rounded-full',
-  cardTitle: 'font-semibold text-lg text-dark-choco mb-2',
-  cardDescription: 'text-gray-600 text-sm md:text-base',
+  card: 'flex flex-col items-center text-center p-8 bg-white rounded-2xl border border-ink/5 shadow-sm transition-all',
+  image: 'w-14 h-14 mb-6 object-contain opacity-80',
+  cardTitle: 'font-serif text-xl tracking-tight text-ink mb-3',
+  cardDescription: 'text-ink/60 font-light text-sm md:text-base leading-relaxed',
 };
 
 // Data for the section
 const FEATURES = [
   {
-    imageSrc: '/#',
+    imageSrc: assets.quality_icon,
     imageAlt: 'Fresh Baked Icon',
     title: 'Baked Fresh to Order',
     description: 'No pre-made or frozen cakes, only fresh goodness!',
   },
   {
-    imageSrc: '/#',
+    imageSrc: assets.star_icon,
     imageAlt: 'Affordable Luxury Icon',
     title: 'Affordable Luxury',
     description: 'Because indulgence should be within everyone’s reach!',
   },
   {
-    imageSrc: '/#',
+    imageSrc: assets.profile_icon,
     imageAlt: 'Customizable Icon',
     title: 'Completely Customizable',
     description:
       'From classic designs to creative themes, we bring your cake vision to life.',
   },
   {
-    imageSrc: '/#',
+    imageSrc: assets.search_icon,
     imageAlt: 'Flavors Icon',
     title: 'Irresistible Flavors',
     description:
@@ -111,29 +112,31 @@ const WhyChooseUs = () => {
             // Hover animation for card
             const handleMouseEnter = () => {
               gsap.to(card, {
-                scale: 1.05,
-                boxShadow: '0 10px 20px rgba(0, 0, 0, 0.15)',
-                backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                duration: 0.3,
+                y: -5,
+                boxShadow: '0 20px 40px rgba(0, 0, 0, 0.06)',
+                backgroundColor: 'rgba(255, 255, 255, 1)',
+                duration: 0.4,
                 ease: 'power2.out',
               });
               gsap.to(card.querySelector('.feature-image'), {
-                rotate: 12,
-                duration: 0.3,
+                scale: 1.1,
+                opacity: 1,
+                duration: 0.4,
                 ease: 'power2.out',
               });
             };
             const handleMouseLeave = () => {
               gsap.to(card, {
-                scale: 1,
-                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)',
+                y: 0,
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
                 backgroundColor: '#FFFFFF',
-                duration: 0.3,
+                duration: 0.4,
                 ease: 'power2.in',
               });
               gsap.to(card.querySelector('.feature-image'), {
-                rotate: 0,
-                duration: 0.3,
+                scale: 1,
+                opacity: 0.8,
+                duration: 0.4,
                 ease: 'power2.in',
               });
             };
@@ -166,9 +169,6 @@ const WhyChooseUs = () => {
               alt={item.imageAlt}
               className={`${STYLES.image} feature-image`}
               loading="lazy"
-              onError={() =>
-                console.error(`Failed to load image for ${item.title}`)
-              }
             />
             <p className={STYLES.cardTitle}>{item.title}</p>
             <p className={STYLES.cardDescription}>{item.description}</p>

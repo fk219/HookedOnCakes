@@ -5,11 +5,13 @@ import { FaSearch, FaTimes } from 'react-icons/fa'; // Importing React Icons
 
 // Constants for styles
 const STYLES = {
-  container: 'border-t border-b bg-gray-50 text-center mt-[9vh] transition-all duration-300 ease-in-out',
-  searchWrapper: 'inline-flex items-center justify-center border border-dark-choco px-5 py-2 my-4 mx-3 rounded-full w-3/4 sm:w-1/2 transition-all duration-300 ease-in-out hover:border-dark-choco hover:shadow-md',
-  input: 'flex-1 outline-none bg-inherit text-sm placeholder-gray-400 focus:ring-0',
-  searchIcon: 'w-5 h- text-dark-choco transition-transform duration-300 ease-in-out hover:scale-125', // Increased size, added dark-choco
-  closeIcon: 'inline w-6 h-6 text-dark-choco cursor-pointer transition-transform duration-300 ease-in-out hover:scale-125 hover:rotate-90 hover:opacity-80', // Increased size, added dark-choco
+  container:
+    'fixed left-1/2 top-20 z-30 w-[92%] max-w-3xl -translate-x-1/2 rounded-2xl border border-white/60 bg-white/80 px-4 py-3 shadow-[0_10px_30px_rgba(15,23,42,0.12)] backdrop-blur-md',
+  searchWrapper: 'flex items-center gap-3',
+  input: 'flex-1 outline-none bg-transparent text-sm text-slate-800 placeholder-slate-400',
+  searchIcon: 'w-5 h-5 text-dark-choco',
+  closeButton: 'rounded-full p-2 text-dark-choco transition hover:bg-cream/70 active:scale-95',
+  closeIcon: 'w-5 h-5',
 };
 
 const SearchBar = () => {
@@ -28,19 +30,24 @@ const SearchBar = () => {
   return showSearch && visible ? (
     <div className={STYLES.container}>
       <div className={STYLES.searchWrapper}>
+        <FaSearch className={STYLES.searchIcon} />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className={STYLES.input}
           type="text"
-          placeholder="Search"
+          placeholder="Search products…"
+          autoFocus
         />
-        <FaSearch className={STYLES.searchIcon} />
+        <button
+          type="button"
+          onClick={() => setShowSearch(false)}
+          className={STYLES.closeButton}
+          aria-label="Close search"
+        >
+          <FaTimes className={STYLES.closeIcon} />
+        </button>
       </div>
-      <FaTimes
-        onClick={() => setShowSearch(false)}
-        className={STYLES.closeIcon}
-      />
     </div>
   ) : null;
 };

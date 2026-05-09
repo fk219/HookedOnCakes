@@ -2,9 +2,18 @@ import mongoose from 'mongoose';
 
 const connectDB = async () => {
   try {
-    const uri = process.env.MONGO_URI;
-    if (!uri || uri.includes('username:password') || uri.includes('cluster.mongodb.net/database')) {
-      console.warn('MONGO_URI is not configured. Skipping MongoDB connection.');
+    const uri = process.env.MONGO_URI || process.env.MONGODB_URI || process.env.MONGODB_URL;
+    if (!uri) {
+      mongoose.set('bufferCommands', false);
+      mongoose.set('bufferTimeoutMS', 0);
+      console.warn('MONGO_URI is missing. Create backend/.env (copy from .env.example) and set a real Mongo connection string.');
+      return;
+    }
+
+    if (uri.includes('username:password') || uri.includes('cluster.mongodb.net/database')) {
+      mongoose.set('bufferCommands', false);
+      mongoose.set('bufferTimeoutMS', 0);
+      console.warn('MONGO_URI looks like a placeholder. Update backend/.env with a real Mongo connection string.');
       return;
     }
 

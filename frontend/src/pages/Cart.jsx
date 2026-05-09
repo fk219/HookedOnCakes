@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { ShopContext } from '../context/ShopContext';
 import Title from '../components/Title';
 import CartTotal from '../components/CartTotal';
+import { assets } from '../assets/assets';
 import { 
   FaTrash, 
   FaShoppingCart, 
@@ -15,26 +16,26 @@ import 'react-toastify/dist/ReactToastify.css';
 
 // Constants for styles
 const STYLES = {
-  container: 'border-t pt-14 mt-[9vh] p-4 bg-gray-50 min-h-screen',
+  container: 'py-8',
   titleSection: 'text-2xl mb-3 flex justify-between items-center',
   clearCartButton: 'text-sm text-red-500 hover:text-red-600 transition-colors duration-300 flex items-center gap-2',
-  cartItem: 'm-5 py-4 border-t border-b text-gray-700 grid grid-cols-[4fr_1fr_0.5fr_0.5fr] sm:grid-cols-[4fr_2fr_0.5fr_0.5fr] items-center gap-6 bg-white rounded-lg shadow-sm',
+  cartItem: 'p-5 grid grid-cols-1 sm:grid-cols-[4fr_2fr_1fr_auto] items-center gap-6 rounded-2xl border border-white/60 bg-white/70 backdrop-blur-md shadow-[0_10px_30px_rgba(15,23,42,0.10)]',
   productInfo: 'flex items-start gap-6',
-  productImage: 'w-16 sm:w-20 rounded-full object-cover',
-  productDetails: 'text-base sm:text-lg font-medium text-gray-800',
+  productImage: 'w-16 sm:w-20 rounded-2xl object-cover',
+  productDetails: 'text-base sm:text-lg font-semibold text-slate-900',
   productOptions: 'text-xs flex items-center gap-1 mt-2 flex-wrap',
-  optionTag: 'px-2 sm:px-3 sm:py-1 border bg-slate-50 rounded-full text-gray-600',
+  optionTag: 'px-3 py-1 rounded-full border border-slate-200 bg-white/70 text-slate-600',
   quantityWrapper: 'flex items-center gap-2',
-  quantityLabel: 'text-sm text-gray-600',
-  quantityButton: 'p-1 border rounded-full text-gray-600 hover:bg-gray-200 transition-colors duration-300',
+  quantityLabel: 'text-sm text-slate-600',
+  quantityButton: 'p-1.5 border border-slate-200 rounded-full text-slate-700 hover:bg-cream/60 transition',
   quantityInput: 'border max-w-10 sm:max-w-20 px-1 sm:px-2 py-1 rounded text-center',
   priceWrapper: 'flex items-center gap-2',
-  priceLabel: 'text-sm text-gray-600',
-  price: 'text-gray-700 font-medium',
-  removeIcon: 'w-4 mr-4 sm:w-5 cursor-pointer text-red-500 hover:text-red-600 transition-colors duration-300',
-  checkoutSection: 'flex justify-between items-center my-10 flex-col md:flex-row gap-6',
-  continueShopping: 'flex items-center gap-2 bg-dark-choco text-white px-4 py-2 rounded-lg shadow-md hover:bg-opacity-90 transition-colors duration-300',
-  checkoutButton: 'w-full bg-gradient-to-r from-dark-choco to-black text-white p-3 rounded-lg shadow-md hover:from-dark-choco/90 hover:to-black/90 transition-colors duration-300 flex items-center justify-center gap-2',
+  priceLabel: 'text-sm text-slate-600',
+  price: 'text-slate-900 font-semibold',
+  removeIcon: 'w-4 sm:w-5 cursor-pointer text-red-500 hover:text-red-600 transition',
+  checkoutSection: 'flex flex-col md:flex-row md:items-start md:justify-between gap-6 mt-10',
+  continueShopping: 'flex items-center justify-center gap-2 rounded-xl border border-dark-choco/30 bg-white/70 px-4 py-2 font-semibold text-dark-choco hover:bg-cream/60 transition',
+  checkoutButton: 'w-full rounded-xl bg-dark-choco text-white p-3 font-semibold shadow hover:bg-dark-choco/90 transition flex items-center justify-center gap-2',
   emptyMessage: 'text-center text-gray-500 py-10 text-lg flex flex-col items-center gap-4',
   startShoppingButton: 'mt-4 bg-dark-choco text-white px-6 py-2 rounded-lg shadow-md hover:bg-opacity-90 transition-colors duration-300 flex items-center gap-2',
   loadingSpinner: 'flex justify-center items-center py-10',
@@ -189,7 +190,7 @@ const Cart = () => {
           Clear Cart
         </button>
       </div>
-      <div>
+      <div className="space-y-4">
         {cartData.map((item) => {
           const productData = products.find(
             (product) => product._id === item.itemId
@@ -197,6 +198,10 @@ const Cart = () => {
           if (!productData) {
             return null;
           }
+          const imageValue = productData.image ?? productData.images;
+          const imageUrl = Array.isArray(imageValue)
+            ? imageValue[0] || assets.product_placeholder
+            : imageValue || assets.product_placeholder;
           const selectedSizePrice =
             productData.sizes?.[item.size]?.price || productData.price || 0;
           const totalPrice = selectedSizePrice * item.quantity;
@@ -207,10 +212,12 @@ const Cart = () => {
             >
               <div className={STYLES.productInfo}>
                 <img
-                  src={productData.image || '/fallback-image.jpg'}
+                  src={imageUrl}
                   alt={productData.name}
                   className={STYLES.productImage}
-                  onError={(e) => { e.target.src = '/fallback-image.jpg'; }}
+                  onError={(e) => {
+                    e.currentTarget.src = assets.product_placeholder;
+                  }}
                 />
                 <div>
                   <p className={STYLES.productDetails}>{productData.name}</p>

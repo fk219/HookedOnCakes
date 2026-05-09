@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { FiUpload, FiX, FiPlus } from 'react-icons/fi';
 import { toast } from 'react-toastify';
+import { api } from '../lib/api';
 
 const ProductAdd = () => {
   const [formData, setFormData] = useState({
@@ -118,17 +119,9 @@ const ProductAdd = () => {
     for(let i=0;i<Math.min(imageFiles.length,4);i++){
       fd.append(`image${i+1}`, imageFiles[i])
     }
-    const token = localStorage.getItem('hoc_admin_token') || ''
-    const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
-    const res = await fetch(backendURL + '/api/product/add', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`
-      },
-      body: fd
-    })
-    const data = await res.json()
-    if(data && data.success){
+    const response = await api.post('/api/product/add', fd);
+    const data = response.data;
+    if (data && data.success) {
       toast.success('Product added successfully!')
       setFormData({
         name: '',

@@ -1,7 +1,14 @@
 import request from 'supertest';
 import app from '../server.js';
 
-describe('Product Reviews API Tests', () => {
+const mongoUri = process.env.MONGO_URI;
+const hasMongo =
+  Boolean(mongoUri) &&
+  !mongoUri.includes('username:password') &&
+  !mongoUri.includes('cluster.mongodb.net/database');
+const describeIfMongo = hasMongo ? describe : describe.skip;
+
+describeIfMongo('Product Reviews API Tests', () => {
   let authToken;
   let testProductId = '65f1a2b3c4d5e6f7g8h9i0j1'; // Mock product ID
 

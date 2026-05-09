@@ -8,14 +8,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Define constants for reused styles
 const STYLES = {
-  container: 'flex flex-col sm:flex-row border border-gray-400 h-screen w-full m-0 p-0 box-border bg-gray-50',
-  leftSection: 'w-full sm:w-1/2 flex items-center justify-center py-10 sm:py-0',
-  content: 'text-[#414141] my-[20vw] flex flex-col items-center',
-  line: 'w-8 sm:w-12 h-[1px] sm:h-[2px] bg-[#414141]',
-  slogan: 'font-semibold text-xs text-[#414141] sm:text-sm md:text-base',
-  brand: 'text-3xl text-black pt-1 sm:py-3 md:text-4xl lg:text-5xl leading-relaxed mystery-quest-regular',
-  button: 'border-[1.5px] border-dark-choco my-5 py-3 px-20 text-dark-choco text-xs sm:text-sm md:text-base rounded-full shadow-sm', // Added shadow-sm
-  image: 'w-full sm:w-1/2 border block object-cover'
+  container: 'relative w-full min-h-[85vh] overflow-hidden flex flex-col md:flex-row items-center justify-between px-6 md:px-20 py-16 rounded-[2.5rem] bg-mist/40 border border-ink/5 shadow-sm',
+  leftSection: 'w-full md:w-1/2 flex flex-col items-start z-20 space-y-8',
+  line: 'w-16 h-[1px] bg-ink/40',
+  brand: 'text-6xl md:text-8xl font-medium text-ink leading-[1.1] font-serif tracking-tight',
+  button: 'mt-8 px-12 py-4 bg-ink text-white rounded-full text-sm font-medium tracking-widest uppercase transition-all duration-300 hover:shadow-xl hover:-translate-y-1 active:translate-y-0',
 };
 
 // Constants for content
@@ -40,64 +37,69 @@ const Hero = () => {
       { opacity: 1, duration: 0.8 }
     )
     .fromTo(contentRef.current.children, 
-      { y: 50, opacity: 0 }, 
-      { y: 0, opacity: 1, stagger: 0.2, duration: 0.8 }, 
+      { y: 30, opacity: 0 }, 
+      { y: 0, opacity: 1, stagger: 0.15, duration: 0.8 }, 
       "-=0.4"
     )
     .fromTo(imageRef.current,
-      { scale: 1.2, opacity: 0 },
+      { scale: 1.05, opacity: 0 },
       { scale: 1, opacity: 1, duration: 1.2 },
       "-=0.8"
     );
-
-    // Hover effect for button
-    const btn = buttonRef.current;
-    btn.addEventListener('mouseenter', () => {
-      gsap.to(btn, { scale: 1.05, backgroundColor: '#3E2723', color: '#fff', duration: 0.3 });
-    });
-    btn.addEventListener('mouseleave', () => {
-      gsap.to(btn, { scale: 1, backgroundColor: 'transparent', color: '#3E2723', duration: 0.3 });
-    });
-
   }, []);
 
   return (
-    <div ref={containerRef} className="relative w-full min-h-[80vh] bg-[#FDFBF7] overflow-hidden flex flex-col md:flex-row items-center justify-center px-6 md:px-16 py-12">
+    <div ref={containerRef} className={STYLES.container}>
+      {/* Background Decorative Elements */}
+      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-bl from-mist via-white to-transparent rounded-full blur-3xl opacity-60 -translate-y-1/4 translate-x-1/4 z-0 pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-cream via-white to-transparent rounded-full blur-3xl opacity-40 translate-y-1/4 -translate-x-1/4 z-0 pointer-events-none"></div>
+
       {/* Content Section */}
-      <div ref={contentRef} className="w-full md:w-1/2 flex flex-col items-start z-10 space-y-6 md:pr-12">
-        <div className="flex items-center space-x-4">
-          <div className="w-12 h-[2px] bg-[#3E2723]"></div>
-          <p className="text-[#3E2723] font-medium tracking-widest uppercase text-sm">Artisanal Bakery</p>
+      <div ref={contentRef} className={STYLES.leftSection}>
+        <div className="flex items-center space-x-6">
+          <div className={STYLES.line}></div>
+          <p className="text-ink/50 font-medium tracking-[0.3em] uppercase text-xs">Artisanal Bakery</p>
         </div>
         
-        <h1 className="text-5xl md:text-7xl font-bold text-[#3E2723] leading-tight mystery-quest-regular">
-          Hooked On <br />
-          <span className="text-[#D4A373]">Cakes</span>
+        <h1 className={STYLES.brand}>
+          Hooked <span className="font-light italic text-ink/80">On</span><br />
+          Cakes.
         </h1>
         
-        <p className="text-gray-600 text-lg md:text-xl max-w-md leading-relaxed">
+        <p className="text-ink/60 text-lg md:text-xl max-w-md leading-relaxed font-light mt-4">
           Turning sweet moments into masterpieces with our freshly baked, handcrafted delights.
         </p>
         
         <button 
           ref={buttonRef}
           onClick={() => navigate('/shop')}
-          className="mt-8 px-10 py-4 border-2 border-[#3E2723] text-[#3E2723] rounded-full font-semibold tracking-wide transition-all shadow-lg hover:shadow-xl"
+          className={STYLES.button}
         >
-          EXPLORE MENU
+          Explore Menu
         </button>
       </div>
 
       {/* Image Section */}
-      <div className="w-full md:w-1/2 relative mt-12 md:mt-0 flex justify-center">
-        <div className="relative w-full max-w-lg aspect-square">
-          <div className="absolute inset-0 bg-[#D4A373] rounded-full opacity-20 blur-3xl transform translate-y-10"></div>
+      <div className="w-full md:w-1/2 relative mt-16 md:mt-0 flex justify-end items-center z-10">
+        <div className="relative w-full max-w-[600px] aspect-square flex items-center justify-center">
+          {/* Subtle glow behind cake */}
+          <div className="absolute inset-0 bg-white/40 rounded-full blur-2xl scale-75"></div>
+          
           <img 
             ref={imageRef}
             src="https://res.cloudinary.com/djbqlocu0/image/upload/v1763578012/hooked-on-cakes/fvrjnggvzqadtpz5uy1e.png" 
             alt="Royal Chocolate Truffle Cake" 
-            className="relative w-full h-full object-contain drop-shadow-2xl z-10"
+            className="relative w-[110%] h-auto object-contain drop-shadow-[0_30px_50px_rgba(0,0,0,0.15)] z-20"
           />
+
+          {/* Floating badge */}
+          <div className="absolute top-1/4 -left-8 md:-left-12 bg-white/80 backdrop-blur-md border border-ink/5 shadow-xl rounded-2xl p-4 flex items-center gap-4 z-30 animate-bounce" style={{ animationDuration: '3s' }}>
+            <div className="w-10 h-10 rounded-full bg-ink/5 flex items-center justify-center text-xl">✨</div>
+            <div>
+              <p className="text-xs text-ink/50 font-medium uppercase tracking-wider">Bestseller</p>
+              <p className="text-sm font-serif font-medium text-ink">Royal Truffle</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

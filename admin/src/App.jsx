@@ -16,10 +16,6 @@ const ProductEdit = lazy(() => import('./pages/ProductEdit')); // Page for editi
 const OrderManagement = lazy(() => import('./pages/OrderManagement')); // Page for managing orders
 const Settings = lazy(() => import('./pages/Settings')); // Page for user settings
 
-
-const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
-
-
 // Main App component that sets up routing and global UI structure
 function App() {
   const [token, setToken] = useState(localStorage.getItem('hoc_admin_token') || '');
@@ -46,7 +42,7 @@ function App() {
                   {/* Public route for the login page */}
                   <Route
                     path="/login"
-                    element={<Login setToken={setToken} backendURL={backendURL} />}
+                    element={<Login setToken={setToken} />}
                   />
                   {/* Catch-all route redirects unauthenticated users to login */}
                   <Route path="*" element={<Navigate to="/login" replace />} />

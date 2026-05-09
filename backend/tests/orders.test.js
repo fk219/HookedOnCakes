@@ -1,7 +1,14 @@
 import request from 'supertest';
 import app from '../server.js';
 
-describe('Order API Tests', () => {
+const mongoUri = process.env.MONGO_URI;
+const hasMongo =
+  Boolean(mongoUri) &&
+  !mongoUri.includes('username:password') &&
+  !mongoUri.includes('cluster.mongodb.net/database');
+const describeIfMongo = hasMongo ? describe : describe.skip;
+
+describeIfMongo('Order API Tests', () => {
   let authToken;
   let testUserId;
 

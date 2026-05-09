@@ -26,28 +26,29 @@ import SearchBar from './components/SearchBar';
 
 const App = () => {
   return (
-    // <div className=" sm:px-[5vw] md:px-[7vw] lg:px-[9vw]">
-    <div>
+    <div className="min-h-screen text-ink">
       <ToastContainer />
       <Navbar />
       <SearchBar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/shop" element={<Shop />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/product/:productId" element={<Product />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/reset-password/:token" element={<ResetPassword />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/profile/addresses" element={<Addresses />} />
-        <Route path="/place-order" element={<PlaceOrder />} />
-        <Route path="/order/success" element={<PaymentSuccess />} />
-        <Route path="/order/failed" element={<PaymentFailure />} />
-        <Route path="/orders" element={<Orders />} />
-      </Routes>
+      <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-20">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/product/:productId" element={<Product />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password/:token" element={<ResetPassword />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/profile/addresses" element={<Addresses />} />
+          <Route path="/place-order" element={<PlaceOrder />} />
+          <Route path="/order/success" element={<PaymentSuccess />} />
+          <Route path="/order/failed" element={<PaymentFailure />} />
+          <Route path="/orders" element={<Orders />} />
+        </Routes>
+      </main>
       <Footer />
     </div>
   );

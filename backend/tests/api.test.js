@@ -1,7 +1,14 @@
 import request from 'supertest';
 import app from '../server.js';
 
-describe('User Authentication Tests', () => {
+const mongoUri = process.env.MONGO_URI;
+const hasMongo =
+  Boolean(mongoUri) &&
+  !mongoUri.includes('username:password') &&
+  !mongoUri.includes('cluster.mongodb.net/database');
+const describeIfMongo = hasMongo ? describe : describe.skip;
+
+describeIfMongo('User Authentication Tests', () => {
   describe('POST /api/user/register', () => {
     it('should register a new user with valid data', async () => {
       const userData = {
@@ -90,7 +97,7 @@ describe('User Authentication Tests', () => {
   });
 });
 
-describe('Product API Tests', () => {
+describeIfMongo('Product API Tests', () => {
   describe('GET /api/product/list', () => {
     it('should return list of products', async () => {
       const response = await request(app)
@@ -119,7 +126,7 @@ describe('Product API Tests', () => {
   });
 });
 
-describe('Rate Limiting Tests', () => {
+describeIfMongo('Rate Limiting Tests', () => {
   it('should apply rate limiting to login endpoint', async () => {
     // Make multiple rapid requests
     const promises = [];

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 const STYLES = {
-  container: 'min-h-screen bg-gradient-to-b from-gray-100 to-gray-200 flex items-center justify-center p-4',
+  container: 'py-10 flex justify-center',
   form: 'flex flex-col items-center w-[90%] sm:w-full sm:max-w-md m-auto gap-4 text-gray-800 font-Gabriela bg-white p-6 rounded-lg shadow-md',
   title: 'prata-regular text-2xl text-light-choco mb-2',
   description: 'text-sm text-gray-600 text-center mb-4',

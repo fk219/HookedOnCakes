@@ -1,35 +1,36 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { assets } from '../assets/assets';
 
 // Register ScrollTrigger with GSAP
 gsap.registerPlugin(ScrollTrigger);
 
 // Constants for styles
 const STYLES = {
-  container: 'px-4 sm:px-6 md:px-8 py-20 bg-gray-50 flex flex-col sm:flex-row justify-around gap-12 sm:gap-5',
-  card: 'flex flex-col items-center text-center p-6 bg-white rounded-lg shadow-sm',
-  image: 'w-12 mb-5',
-  title: 'font-semibold text-base sm:text-sm md:text-base text-dark-choco pb-2',
-  description: 'text-gray-400 text-xs sm:text-sm md:text-base'
+  container: 'px-4 sm:px-6 md:px-8 py-24 flex flex-col sm:flex-row justify-center gap-12 sm:gap-8 max-w-7xl mx-auto',
+  card: 'flex flex-col items-center text-center p-8 bg-white rounded-2xl border border-ink/5 shadow-sm transition-all flex-1 max-w-sm',
+  image: 'w-12 h-12 mb-6 object-contain opacity-80',
+  title: 'font-serif text-lg tracking-tight text-ink mb-2',
+  description: 'text-ink/60 font-light text-sm md:text-base leading-relaxed'
 };
 
 // Policy data
 const POLICIES = [
   {
-    imageSrc: '/#',
+    imageSrc: assets.quality_icon,
     imageAlt: 'Quality',
     title: 'Fresh & High-Quality Products',
     description: 'Indulge in our fresh, premium-quality baked delights.'
   },
   {
-    imageSrc: '/#',
+    imageSrc: assets.support_img,
     imageAlt: 'SupportImg',
     title: 'Customer Support',
     description: 'Have a question? Our team is here to help!'
   },
   {
-    imageSrc: '/#',
+    imageSrc: assets.exchange_icon,
     imageAlt: 'ExchangeIcon',
     title: 'No Exchange or Refund Policy',
     description: 'Please double-check your order before purchasing.'
@@ -82,29 +83,31 @@ const OurPolicy = () => {
             // Hover animation for card
             const handleMouseEnter = () => {
               gsap.to(card, { 
-                scale: 1.05, 
-                boxShadow: '0 10px 20px rgba(0, 0, 0, 0.15)',
-                backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                duration: 0.3, 
+                y: -5, 
+                boxShadow: '0 20px 40px rgba(0, 0, 0, 0.06)',
+                backgroundColor: 'rgba(255, 255, 255, 1)',
+                duration: 0.4, 
                 ease: 'power2.out' 
               });
               gsap.to(card.querySelector('.policy-image'), { 
-                rotate: 12, 
-                duration: 0.3, 
+                scale: 1.1,
+                opacity: 1,
+                duration: 0.4, 
                 ease: 'power2.out' 
               });
             };
             const handleMouseLeave = () => {
               gsap.to(card, { 
-                scale: 1, 
-                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)',
+                y: 0, 
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
                 backgroundColor: '#FFFFFF',
-                duration: 0.3, 
+                duration: 0.4, 
                 ease: 'power2.in' 
               });
               gsap.to(card.querySelector('.policy-image'), { 
-                rotate: 0, 
-                duration: 0.3, 
+                scale: 1,
+                opacity: 0.8,
+                duration: 0.4, 
                 ease: 'power2.in' 
               });
             };
@@ -129,7 +132,6 @@ const OurPolicy = () => {
             alt={policy.imageAlt}
             className={`${STYLES.image} policy-image`}
             loading="lazy"
-            onError={() => console.error(`Failed to load image for ${policy.title}`)}
           />
           <p className={STYLES.title}>{policy.title}</p>
           <p className={STYLES.description}>{policy.description}</p>

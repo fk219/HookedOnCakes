@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
 import { gsap } from 'gsap';
 import { FiEye, FiEyeOff, FiUser, FiLock } from 'react-icons/fi';
 import { toast } from 'react-toastify';
-// import { backendURL } from '../App';
+import { api } from '../lib/api';
 
-const Login = ({ setToken, backendURL }) => {
+const Login = ({ setToken }) => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
@@ -26,7 +25,7 @@ const Login = ({ setToken, backendURL }) => {
     try{
       e.preventDefault()
       setLoading(true)
-      const response = await axios.post((backendURL || 'http://localhost:5000') + '/api/user/owner', {email, password})
+      const response = await api.post('/api/user/owner', {email, password})
       const { data } = response
       if(data && data.success && data.token){
         localStorage.setItem('hoc_admin_token', data.token)
@@ -50,7 +49,9 @@ const Login = ({ setToken, backendURL }) => {
       <div className="login-form max-w-md w-full space-y-8">
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8">
           <div className="text-center mb-8">
-            <img src="/" alt="HOC Logo" className='rounded-full border border-gray-300 h-[7rem] w-[7rem] mx-auto mb-3 shadow-lg'/>
+            <div className="h-[7rem] w-[7rem] mx-auto mb-3 shadow-lg rounded-full border border-gray-200 dark:border-gray-700 bg-gradient-to-br from-indigo-600 to-blue-500 flex items-center justify-center text-white text-2xl font-bold">
+              HOC
+            </div>
             <h2 className="text-3xl font-bold text-gray-800 dark:text-white">
               Admin Login
             </h2>

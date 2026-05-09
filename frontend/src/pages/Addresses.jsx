@@ -4,7 +4,7 @@ import { toast } from 'react-toastify';
 import { ShopContext } from '../context/ShopContext';
 
 const STYLES = {
-  container: 'min-h-screen bg-gray-50 py-8 px-4',
+  container: 'py-8',
   wrapper: 'max-w-4xl mx-auto',
   title: 'prata-regular text-3xl text-light-choco mb-6',
   backLink: 'text-dark-choco hover:underline mb-4 inline-block',

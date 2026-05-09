@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import WhyChooseUs from '../components/WhyChooseUs';
 import NewsletterBox from '../components/NewsletterBox';
+import { assets } from '../assets/assets';
 import Title from '../components/Title';
 
 // Register ScrollTrigger with GSAP to enable scroll-based animations
@@ -11,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 // Centralized Styles Object
 const STYLES = {
   container:
-    'max-w-6xl mx-auto px-4 py-12 font-serif text-dark-choco min-h-screen',
+    'py-8 font-serif text-dark-choco',
   titleContainer: 'flex justify-center text-4xl mt-12 mb-2',
   heroSection: 'text-center mb-7',
   heroTitle: 'text-3xl md:text-5xl font-bold mb-2 text-dark-choco',
@@ -276,7 +277,7 @@ const About = () => {
         <div className={STYLES.imageContainer}>
           <img
             ref={imageRef}
-            src="/baker-portrait.jpg"
+            src={assets.baker_portrait}
             alt="Baker in her kitchen"
             className={STYLES.image}
           />

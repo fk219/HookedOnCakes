@@ -4,26 +4,27 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Title from '../components/Title';
 import NewsletterBox from '../components/NewsletterBox';
+import { assets } from '../assets/assets';
 
 // Register ScrollTrigger with GSAP
 gsap.registerPlugin(ScrollTrigger);
 
 // Centralized Styles Object
 const STYLES = {
-  container: 'p-4 min-h-screen',
-  titleSection: 'text-center text-4xl pt-10 border-t mt-12',
-  contactContainer: 'my-10 flex flex-col justify-center md:flex-row gap-10 mb-28',
-  contactImage: 'w-full md:max-w-[480px] rounded-lg shadow-lg',
-  sectionTitle: 'font-semibold text-xl text-dark-choco',
-  contactText: 'text-light-choco',
-  feedbackButton: 'relative text-dark-choco mt-2 px-7 py-3 text-sm border-2 border-dark-choco rounded',
-  modalOverlay: 'fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50',
-  modalContent: 'bg-white p-8 rounded-xl shadow-2xl max-w-md w-full relative',
-  modalInput: 'w-full p-3 border-2 border-dark-choco rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-dark-choco',
-  modalButton: 'w-full bg-dark-choco text-white py-3 rounded-lg',
-  socialIconContainer: 'flex space-x-6 items-center justify-center',
-  socialIcon: 'relative',
-  glowEffect: 'absolute -inset-1 bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 rounded-full opacity-50 blur-xl'
+  container: 'py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8',
+  titleSection: 'text-center pt-10 mt-12',
+  contactContainer: 'my-20 flex flex-col justify-center md:flex-row gap-16 mb-32 items-center',
+  contactImage: 'w-full md:max-w-[500px] rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-ink/5',
+  sectionTitle: 'font-serif text-2xl text-ink mb-4',
+  contactText: 'text-ink/60 font-light leading-relaxed',
+  feedbackButton: 'relative text-ink mt-4 px-8 py-3 text-sm font-medium border border-ink/20 rounded-full hover:bg-ink hover:text-white transition-colors',
+  modalOverlay: 'fixed inset-0 bg-white/80 backdrop-blur-sm flex justify-center items-center z-50',
+  modalContent: 'bg-white p-10 rounded-[2rem] shadow-[0_20px_60px_rgb(0,0,0,0.08)] border border-ink/5 max-w-md w-full relative',
+  modalInput: 'w-full p-4 border border-ink/10 rounded-xl mb-4 focus:outline-none focus:border-ink/30 bg-mist/50 font-light',
+  modalButton: 'w-full bg-ink text-white py-4 rounded-xl font-medium transition-colors hover:bg-ink/90',
+  socialIconContainer: 'flex space-x-8 items-center py-6',
+  socialIcon: 'relative text-ink/70 hover:text-ink transition-colors',
+  glowEffect: 'hidden' // removed heavy glow effect for minimalist design
 };
 
 // Social Media Links Constant
@@ -132,7 +133,8 @@ const Contact = () => {
     contactImageRef.current.addEventListener('mouseenter', handleImageMouseEnter);
     contactImageRef.current.addEventListener('mouseleave', handleImageMouseLeave);
 
-    // Social icons animation
+    const iconCleanupFns = [];
+
     socialIconsRef.current.forEach((icon, index) => {
       if (!icon) return; // Skip if ref is not assigned
       gsap.fromTo(
@@ -153,13 +155,7 @@ const Contact = () => {
       // Hover animation for social icons
       const handleIconMouseEnter = () => {
         gsap.to(icon, {
-          scale: 1.25,
-          rotate: 6,
-          duration: 0.3,
-          ease: 'power2.out'
-        });
-        gsap.to(icon.querySelector('.glow-effect'), {
-          opacity: 0.75,
+          scale: 1.1,
           duration: 0.3,
           ease: 'power2.out'
         });
@@ -167,24 +163,23 @@ const Contact = () => {
       const handleIconMouseLeave = () => {
         gsap.to(icon, {
           scale: 1,
-          rotate: 0,
-          duration: 0.3,
-          ease: 'power2.in'
-        });
-        gsap.to(icon.querySelector('.glow-effect'), {
-          opacity: 0.5,
           duration: 0.3,
           ease: 'power2.in'
         });
       };
       icon.addEventListener('mouseenter', handleIconMouseEnter);
       icon.addEventListener('mouseleave', handleIconMouseLeave);
+
+      iconCleanupFns.push(() => {
+        icon.removeEventListener('mouseenter', handleIconMouseEnter);
+        icon.removeEventListener('mouseleave', handleIconMouseLeave);
+      });
     });
 
     // Feedback button pulse animation
     gsap.to(feedbackButtonRef.current, {
-      scale: 1.02,
-      duration: 1,
+      y: -2,
+      duration: 1.5,
       repeat: -1,
       yoyo: true,
       ease: 'sine.inOut'
@@ -192,7 +187,7 @@ const Contact = () => {
     // Hover animation for feedback button
     const handleButtonMouseEnter = () => {
       gsap.to(feedbackButtonRef.current, {
-        backgroundColor: '#543A14',
+        backgroundColor: '#0a0a0a',
         color: '#FFFFFF',
         duration: 0.3,
         ease: 'power2.out'
@@ -201,7 +196,7 @@ const Contact = () => {
     const handleButtonMouseLeave = () => {
       gsap.to(feedbackButtonRef.current, {
         backgroundColor: 'transparent',
-        color: '#594545',
+        color: '#0a0a0a',
         duration: 0.3,
         ease: 'power2.in'
       });
@@ -215,12 +210,7 @@ const Contact = () => {
         contactImageRef.current.removeEventListener('mouseenter', handleImageMouseEnter);
         contactImageRef.current.removeEventListener('mouseleave', handleImageMouseLeave);
       }
-      socialIconsRef.current.forEach(icon => {
-        if (icon) {
-          icon.removeEventListener('mouseenter', handleIconMouseEnter);
-          icon.removeEventListener('mouseleave', handleIconMouseLeave);
-        }
-      });
+      iconCleanupFns.forEach((fn) => fn());
       if (feedbackButtonRef.current) {
         feedbackButtonRef.current.removeEventListener('mouseenter', handleButtonMouseEnter);
         feedbackButtonRef.current.removeEventListener('mouseleave', handleButtonMouseLeave);
@@ -282,12 +272,8 @@ const Contact = () => {
         <img
           ref={contactImageRef}
           className={STYLES.contactImage}
-          src="/placeholder-contact.jpg"
+          src={assets.contact_placeholder}
           alt="ContactImage"
-          onError={(e) => {
-            console.error('Failed to load contact image');
-            e.target.src = '/fallback-contact.jpg'; // Fallback image
-          }}
         />
         <div className="flex flex-col justify-center items-start gap-6">
           <p className={STYLES.sectionTitle}>Our Store</p>
@@ -301,7 +287,6 @@ const Contact = () => {
                 ref={el => socialIconsRef.current[index] = el}
                 className={STYLES.socialIcon}
               >
-                <div className={STYLES.glowEffect + ' glow-effect'}></div>
                 <a
                   href={social.link}
                   target="_blank"
@@ -310,8 +295,7 @@ const Contact = () => {
                   aria-label={`Visit our ${social.name} page`}
                 >
                   <social.icon
-                    size={36}
-                    className={`${social.color} drop-shadow-lg`}
+                    size={28}
                   />
                 </a>
               </div>

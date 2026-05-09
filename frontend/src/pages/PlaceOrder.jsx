@@ -3,6 +3,7 @@ import { toast } from 'react-toastify';
 import Title from '../components/Title';
 import CartTotal from '../components/CartTotal';
 import { ShopContext } from '../context/ShopContext';
+import { assets } from '../assets/assets';
 
 const PlaceOrder = () => {
   const [method, setMethod] = useState('');
@@ -117,116 +118,121 @@ const PlaceOrder = () => {
   }
 
   return (
-    <div className="flex flex-col sm:flex-row justify-between gap-4 pt-5 sm:pt-14 min-h-[80vh] border-t mt-[9vh]">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 py-8">
       {/* LEFT SIDE */}
-      <div className="flex flex-col gap-4 w-full sm:max-w-[480px]">
-        <div className="tex-xl sm:text-2xl my-3">
+      <div className="lg:col-span-7">
+        <div className="text-xl sm:text-2xl mb-4">
           <Title text1={'DELIVERY'} text2={'Information'} />
         </div>
-        <div className="flex gap-3">
-          <input
-            className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
+        <div className="rounded-2xl border border-white/60 bg-white/70 backdrop-blur-md shadow-[0_10px_30px_rgba(15,23,42,0.10)] p-6">
+          <div className="flex gap-3">
+            <input
+              className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
             placeholder="First Name"
             type="text"
             value={firstName}
             onChange={e=>setFirstName(e.target.value)}
-          />
-          <input
-            className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
+            />
+            <input
+              className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
             placeholder="Last Name"
             type="text"
             value={lastName}
             onChange={e=>setLastName(e.target.value)}
-          />
+            />
+          </div>
+          <div className="mt-3 space-y-3">
+            <input
+              className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
+              placeholder="Email Address"
+              type="email"
+              value={email}
+              onChange={e=>setEmail(e.target.value)}
+            />
+            <input
+              className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
+              placeholder="Street"
+              type="text"
+              value={street}
+              onChange={e=>setStreet(e.target.value)}
+            />
+            <div className="flex gap-3">
+              <input
+                className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
+                placeholder="City"
+                type="text"
+                value={city}
+                onChange={e=>setCity(e.target.value)}
+              />
+              <input
+                className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
+                placeholder="State"
+                type="text"
+                value={state}
+                onChange={e=>setState(e.target.value)}
+              />
+            </div>
+            <div className="flex gap-3">
+              <input
+                className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
+                placeholder="Zip Code"
+                type="text"
+                value={zip}
+                onChange={e=>setZip(e.target.value)}
+              />
+              <input
+                className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
+                placeholder="Country"
+                type="text"
+                value={country}
+                onChange={e=>setCountry(e.target.value)}
+              />
+            </div>
+            <input
+              className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
+              placeholder="Phone"
+              type="text"
+              value={phone}
+              onChange={e=>setPhone(e.target.value)}
+            />
+          </div>
         </div>
-        <input
-          className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
-          placeholder="Email Address"
-          type="email"
-          value={email}
-          onChange={e=>setEmail(e.target.value)}
-        />
-        <input
-          className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
-          placeholder="Street"
-          type="text"
-          value={street}
-          onChange={e=>setStreet(e.target.value)}
-        />
-        <div className="flex gap-3">
-          <input
-            className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
-            placeholder="City"
-            type="text"
-            value={city}
-            onChange={e=>setCity(e.target.value)}
-          />
-          <input
-            className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
-            placeholder="State"
-            type="text"
-            value={state}
-            onChange={e=>setState(e.target.value)}
-          />
-        </div>
-        <div className="flex gap-3">
-          <input
-            className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
-            placeholder="Zip-Code"
-            type="number"
-            value={zip}
-            onChange={e=>setZip(e.target.value)}
-          />
-          <input
-            className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
-            placeholder="Country"
-            type="text"
-            value={country}
-            onChange={e=>setCountry(e.target.value)}
-          />
-        </div>
-        <input
-          className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
-          placeholder="Phone"
-          type="number"
-          value={phone}
-          onChange={e=>setPhone(e.target.value)}
-        />
       </div>
 
       {/* RIGHT SIDE */}
-      <div className="mt-8">
-        <div className="mt-8 min-w-80">
+      <div className="lg:col-span-5">
+        <div className="rounded-2xl border border-white/60 bg-white/70 backdrop-blur-md shadow-[0_10px_30px_rgba(15,23,42,0.10)] p-6">
           <CartTotal />
         </div>
-        <div className="mt-12">
+
+        <div className="mt-6 rounded-2xl border border-white/60 bg-white/70 backdrop-blur-md shadow-[0_10px_30px_rgba(15,23,42,0.10)] p-6">
           <Title text1={'PAYMENT'} text2={'Method'} />
 
           {/* Payment Method Selection */}
-          <div className="flex gap-3 flex-col lg:flex-row">
+          <div className="mt-4 flex gap-3 flex-col">
             <div
               onClick={() => setMethod('stripe')}
-              className="flex item-center gap-3 border p-2 px-3 cursor-pointer rounded"
+              className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 cursor-pointer transition ${
+                method === 'stripe' ? 'border-dark-choco bg-cream/60' : 'border-slate-200 bg-white/70 hover:bg-white/80'
+              }`}
             >
-              <p
-                className={`min-w-3.5 h-3.5 border rounded-full ${
-                  method === 'stripe' ? 'bg-green-400' : ''
-                }`}
-              ></p>
-              {/* <img className='h-5 mx-4' src={assets.stripe_logo} alt="StripeLogo" /> */}
-              <img className="h-5 mx-4" src="/#" alt="StripeLogo" />
+              <div className="flex items-center gap-3">
+                <span className={`h-4 w-4 rounded-full border ${method === 'stripe' ? 'bg-green-400 border-green-400' : 'border-slate-300'}`} />
+                <span className="text-sm font-semibold text-slate-800">Stripe</span>
+              </div>
+              <img className="h-5" src={assets.stripe_logo} alt="Stripe" />
             </div>
             <div
               onClick={() => setMethod('razorpay')}
-              className="flex item-center gap-3 border p-2 px-3 cursor-pointer rounded"
+              className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 cursor-pointer transition ${
+                method === 'razorpay' ? 'border-dark-choco bg-cream/60' : 'border-slate-200 bg-white/70 hover:bg-white/80'
+              }`}
             >
-              <p
-                className={`min-w-3.5 h-3.5 border rounded-full ${
-                  method === 'razorpay' ? 'bg-green-400' : ''
-                }`}
-              ></p>
-              {/* <img className='h-5 mx-4' src={assets.razorpay_logo} alt="StripeLogo" /> */}
-              <img className="h-5 mx-4" src="/#" alt="RazorPayLogo" />
+              <div className="flex items-center gap-3">
+                <span className={`h-4 w-4 rounded-full border ${method === 'razorpay' ? 'bg-green-400 border-green-400' : 'border-slate-300'}`} />
+                <span className="text-sm font-semibold text-slate-800">Razorpay</span>
+              </div>
+              <img className="h-5" src={assets.razorpay_logo} alt="Razorpay" />
             </div>
             {/* <div onClick={()=>(setMethod('cod'))} className="flex item-center gap-3 border p-2 px-3 cursor-pointer">
               <p className={`min-w-3.5 h-3.5 border rounded-full ${method === 'cod' ? 'bg-green-400' : ''}`}></p>
@@ -236,7 +242,7 @@ const PlaceOrder = () => {
           <div className="w-full text-end mt-8">
             <button
               onClick={place}
-              className="bg-black text-white px-16 py-3 text-sm rounded"
+              className="rounded-xl bg-dark-choco px-10 py-3 text-sm font-semibold text-white shadow hover:bg-dark-choco/90 transition"
             >
               PLACE ORDER
             </button>

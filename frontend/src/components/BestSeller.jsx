@@ -10,11 +10,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Constants for styles to improve maintainability
 const STYLES = {
-  container: 'my-12 px-4 sm:px-6 md:px-8', 
-  titleSection: 'text-center text-3xl py-8',
-  description: 'w-3/4 m-auto text-xs sm:text-sm md:text-base text-gray-600',
-  grid: 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 gap-y-6 place-items-center',
-  emptyMessage: 'text-center text-gray-500 py-10 text-lg'
+  container: 'my-20 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto', 
+  titleSection: 'text-center py-8',
+  description: 'max-w-2xl m-auto text-sm sm:text-base text-ink/60 font-light',
+  grid: 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 gap-y-10 place-items-center',
+  emptyMessage: 'text-center text-ink/50 py-10 text-lg font-light'
 };
 
 // Constants for content

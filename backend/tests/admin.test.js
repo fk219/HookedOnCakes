@@ -1,7 +1,14 @@
 import request from 'supertest';
 import app from '../server.js';
 
-describe('Admin API Tests', () => {
+const mongoUri = process.env.MONGO_URI;
+const hasMongo =
+  Boolean(mongoUri) &&
+  !mongoUri.includes('username:password') &&
+  !mongoUri.includes('cluster.mongodb.net/database');
+const describeIfMongo = hasMongo ? describe : describe.skip;
+
+describeIfMongo('Admin API Tests', () => {
   let adminToken;
 
   beforeAll(async () => {

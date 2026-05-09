@@ -2,92 +2,137 @@ import { React, useContext, useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { ShopContext } from '../context/ShopContext';
 import { FaSearch, FaUser, FaShoppingCart, FaBars, FaHome, FaShoppingBag, FaInfoCircle, FaPhone, FaArrowLeft, FaUserCircle, FaBox, FaSignOutAlt } from 'react-icons/fa';
-// import { assets } from '../assets/assets'
+import { assets } from '../assets/assets';
 // Constants for styles (kept simple)
 const STYLES = {
-  container: 'w-[90%] flex items-center justify-between px-6 py-1 font-medium border rounded-full fixed left-1/2 top-3 -translate-x-1/2 bg-white shadow-xl z-40 transition-all duration-300 hover:shadow-2xl',
-  logo: 'w-36 h-11 transition-transform duration-300 hover:scale-105',
-  navList: 'hidden sm:flex gap-5 text-sm text-gray-700',
-  navLink: 'flex flex-col gap-1 items-center transition-all duration-300 hover:text-light-choco hover:scale-105 relative group',
-  navHr: 'hidden h-[1.5px] w-1/2 border-none bg-gray-700 transition-all duration-300 group-hover:w-full',
-  rightSection: 'flex items-center gap-4 sm:gap-8',
-  icon: 'w-5 h-5 sm:w-6 sm:h-6 cursor-pointer fill-dark-choco transition-all duration-300 hover:fill-dark-choco/80 hover:scale-110 hover:rotate-12 active:fill-dark-choco/60 active:scale-95',
-  cartCount: 'absolute right-[-8px] bottom-[-10px] w-4 text-center leading-4 bg-dark-choco text-white aspect-square rounded-full text-[10px] border border-white animate-pulse',
-  // Fullscreen sidebar with interactive elements - FIXED
-  sidebar: 'fixed inset-0 h-screen w-screen z-50 transition-all duration-300 ease-out',
-  sidebarContent: 'h-full w-full bg-gray-50 flex flex-col',
-  sidebarBack: 'flex items-center gap-4 p-4 cursor-pointer transition-all duration-200 hover:bg-dark-choco/2',
+  container: 'fixed left-1/2 top-4 -translate-x-1/2 z-40 w-[92%] max-w-6xl rounded-2xl border border-ink/5 bg-white/80 px-6 py-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-md transition-all hover:bg-white/90 flex items-center justify-between',
+  logo: 'h-8 w-auto transition-transform duration-300 hover:scale-[1.02]',
+  navList: 'hidden sm:flex items-center gap-1 text-sm font-medium text-ink/70',
+  navLinkBase: 'px-4 py-2 rounded-full transition-all duration-300',
+  rightSection: 'flex items-center gap-1 sm:gap-2',
+  iconBtn: 'rounded-full p-2.5 transition-colors hover:bg-ink/5 active:scale-95 text-ink',
+  icon: 'h-4 w-4 sm:h-5 sm:w-5',
+  cartCount: 'absolute -right-0 -bottom-0 min-w-[18px] h-[18px] px-1 flex items-center justify-center bg-ink text-white rounded-full text-[10px] font-medium shadow-sm border-2 border-white',
+  // Fullscreen sidebar with interactive elements
+  sidebar: 'fixed inset-0 h-screen w-screen z-50 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
+  sidebarContent: 'h-full w-full bg-white/95 backdrop-blur-xl flex flex-col',
+  sidebarBack: 'flex items-center gap-3 p-6 cursor-pointer transition-all duration-300 hover:opacity-70 text-ink',
   // Interactive sidebar link
-  sidebarLink: 'py-4 px-6 border-b border-gray-100 flex items-center gap-4 transition-all duration-200 relative overflow-hidden hover:bg-gray-100 hover:translate-x-2',
+  sidebarLink: 'py-5 px-8 text-2xl font-serif tracking-tight flex items-center gap-6 transition-all duration-500 relative overflow-hidden hover:bg-ink/5 hover:translate-x-2',
 };
 function Navbar() {
   const [visible, setVisible] = useState(false);
-  const { setShowSearch, getCartCount } = useContext(ShopContext);
+  const { setShowSearch, getCartCount, backendStatus, token, setAuthToken, navigate } = useContext(ShopContext);
+  const statusColor =
+    backendStatus === 'online'
+      ? 'bg-green-500'
+      : backendStatus === 'offline'
+        ? 'bg-red-500'
+        : 'bg-gray-400';
   return (
     <div className={STYLES.container}>
       {/* LEFT - Image */}
       <Link to="/">
         {/* <img src={assets.logo} alt="HOC Logo" /> */} {/* Your original comment preserved */}
-        <img src="/#" className={STYLES.logo} alt="HOCLogo" />
+        <img src={assets.logo} className={STYLES.logo} alt="HOCLogo" />
       </Link>
       {/* MIDDLE - Navigation Links */}
       <ul className={STYLES.navList}>
-        <NavLink to="/" className={STYLES.navLink}>
-          <p>HOME</p>
-          <hr className={STYLES.navHr} />
+        <NavLink
+          to="/"
+          className={({ isActive }) =>
+            `${STYLES.navLinkBase} ${isActive ? 'bg-ink text-white shadow-sm' : 'hover:bg-ink/5 hover:text-ink'}`
+          }
+        >
+          HOME
         </NavLink>
-        <NavLink to="/shop" className={STYLES.navLink}>
-          <p>SHOP</p>
-          <hr className={STYLES.navHr} />
+        <NavLink
+          to="/shop"
+          className={({ isActive }) =>
+            `${STYLES.navLinkBase} ${isActive ? 'bg-ink text-white shadow-sm' : 'hover:bg-ink/5 hover:text-ink'}`
+          }
+        >
+          SHOP
         </NavLink>
-        <NavLink to="/about" className={STYLES.navLink}>
-          <p>ABOUT</p>
-          <hr className={STYLES.navHr} />
+        <NavLink
+          to="/about"
+          className={({ isActive }) =>
+            `${STYLES.navLinkBase} ${isActive ? 'bg-ink text-white shadow-sm' : 'hover:bg-ink/5 hover:text-ink'}`
+          }
+        >
+          ABOUT
         </NavLink>
-        <NavLink to="/contact" className={STYLES.navLink}>
-          <p>CONTACT</p>
-          <hr className={STYLES.navHr} />
+        <NavLink
+          to="/contact"
+          className={({ isActive }) =>
+            `${STYLES.navLinkBase} ${isActive ? 'bg-ink text-white shadow-sm' : 'hover:bg-ink/5 hover:text-ink'}`
+          }
+        >
+          CONTACT
         </NavLink>
       </ul>
       {/* RIGHT - Search, Cart, Login */}
       <div className={STYLES.rightSection}>
+        <div className="hidden sm:flex items-center gap-2 text-xs text-gray-500">
+          <span className={`h-2 w-2 rounded-full ${statusColor}`} />
+          <span>{backendStatus === 'online' ? 'Backend Online' : backendStatus === 'offline' ? 'Backend Offline' : 'Backend'}</span>
+        </div>
         {/* Search ICON */}
-        <FaSearch
-          onClick={() => setShowSearch(true)}
-          className={STYLES.icon}
-        />
+        <button type="button" onClick={() => setShowSearch(true)} className={STYLES.iconBtn} aria-label="Search">
+          <FaSearch className={STYLES.icon} />
+        </button>
         {/* Profile ICON with DropDown */}
         <div className="group relative">
-          <Link to="/login">
+          <Link to={token ? '/profile' : '/login'}>
             {/* <img className="w-5 cursor-pointer" src="{assets.profile_icon}" alt="ProfileIcon" /> */}
-            <FaUser className={STYLES.icon} />
-          </Link>
-          <div className="group-hover:block hidden absolute dropdown-menu right-3 pt-2">
-            <div className="flex flex-col gap-2 w-36 py-3 px-5 bg-slate-100 text-gray-500 rounded">
-              <p className="cursor-pointer hover:text-black border-b flex items-center gap-2">
-                <FaUserCircle /> My Profile
-              </p>
-              <p className="cursor-pointer hover:text-black border-b flex items-center gap-2">
-                <FaBox /> Orders
-              </p>
-              <p className="cursor-pointer hover:text-black border-b flex items-center gap-2">
-                <FaSignOutAlt /> Log Out
-              </p>
+            <div className={STYLES.iconBtn} aria-label="Account">
+              <FaUser className={STYLES.icon} />
             </div>
-          </div>
+          </Link>
+          {token ? (
+            <div className="group-hover:block hidden absolute dropdown-menu right-0 pt-2">
+              <div className="flex flex-col gap-1 w-44 p-2 bg-white/90 backdrop-blur-md border border-white/60 shadow-lg rounded-2xl text-slate-700">
+                <button
+                  type="button"
+                  onClick={() => navigate('/profile')}
+                  className="w-full flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-cream/70 transition text-left"
+                >
+                  <FaUserCircle /> My Profile
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/orders')}
+                  className="w-full flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-cream/70 transition text-left"
+                >
+                  <FaBox /> Orders
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthToken('');
+                    navigate('/login');
+                  }}
+                  className="w-full flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-cream/70 transition text-left"
+                >
+                  <FaSignOutAlt /> Log Out
+                </button>
+              </div>
+            </div>
+          ) : null}
         </div>
         {/* Cart ICON */}
         <Link to="/cart" className="relative">
           {/* <img src={assets.profile_icon} className='w-5 min-w-5' alt="CartIcon" /> */}
-          <FaShoppingCart className={STYLES.icon} />
+          <div className={STYLES.iconBtn} aria-label="Cart">
+            <FaShoppingCart className={STYLES.icon} />
+          </div>
           <p className={STYLES.cartCount}>{getCartCount()}</p>
         </Link>
         {/* Hamburger ICON */}
         {/* <img onClick={()=>setVisible(true)} className='w-5 cursor-pointer sm:hidden' src={assets.menu_icon} alt="MenuIcon"/> */}
-        <FaBars
-          onClick={() => setVisible(true)}
-          className={`${STYLES.icon} sm:hidden`}
-        />
+        <button type="button" onClick={() => setVisible(true)} className={`${STYLES.iconBtn} sm:hidden`} aria-label="Menu">
+          <FaBars className={STYLES.icon} />
+        </button>
       </div>
       {/* Fullscreen SideBar Menu for MOBILE - FIXED */}
       <div 

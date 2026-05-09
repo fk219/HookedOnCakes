@@ -4,8 +4,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        'dark-choco': '#543310',
-        'light-choco': '#A28B55',
+        'dark-choco': '#171717',
+        'light-choco': '#a3a3a3',
+        cream: '#fafafa',
+        mist: '#f5f5f5',
+        ink: '#0a0a0a',
+        accent: '#525252',
+      },
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        serif: ['"Playfair Display"', 'serif'],
+        display: ['"Playfair Display"', 'serif'],
       },
     },
   },

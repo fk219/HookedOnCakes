@@ -17,21 +17,22 @@ import { ProductGridSkeleton } from '../components/LoadingSkeletons';
 
 // Centralized styles with Tailwind and custom colors
 const STYLES = {
-  container: 'flex flex-col sm:flex-row gap-1 sm:gap-10 pt-6 border-t mx-2 p-3 mt-[9vh]',
-  mobileFilterToggle: 'flex items-center justify-between cursor-pointer sm:hidden p-2 hover:bg-gray-100 rounded',
-  filterIcon: 'flex items-center gap-2 text-xl text-dark-choco',
-  chevronIcon: (isOpen) => `w-5 h-5 text-dark-choco transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`,
-  filterSection: 'border border-dark-choco pl-5 py-3 mt-4 rounded-lg bg-white shadow-sm',
-  filterSubSection: 'border border-dark-choco pl-5 py-3 my-5 rounded-lg bg-white shadow-sm',
-  filterTitle: 'mb-3 text-sm font-medium flex items-center gap-2 text-dark-choco',
-  filterLabel: 'flex items-center gap-2 cursor-pointer hover:bg-gray-100 p-1 rounded transition-colors duration-200',
-  sortContainer: 'relative text-sm sm:text-base text-dark-choco',
-  sortButton: 'border border-dark-choco px-3 py-2 rounded-lg bg-white flex items-center gap-2 cursor-pointer hover:bg-gray-100', // Thinner border
-  sortDropdown: 'absolute top-full mt-1 w-full bg-white border border-dark-choco rounded-lg shadow-lg z-10',
-  sortOption: 'flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer',
+  container: 'flex flex-col lg:flex-row gap-8 py-12 max-w-7xl mx-auto px-4 sm:px-6 md:px-8',
+  panel: 'rounded-2xl border border-ink/5 bg-white shadow-sm',
+  mobileFilterToggle: 'flex items-center justify-between cursor-pointer lg:hidden p-4 hover:bg-ink/5 transition rounded-2xl border border-ink/5 bg-white shadow-sm',
+  filterIcon: 'flex items-center gap-2 text-base font-medium tracking-wide text-ink',
+  chevronIcon: (isOpen) => `w-4 h-4 text-ink transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`,
+  filterSection: 'rounded-2xl border border-ink/5 bg-white shadow-sm p-6 mb-4',
+  filterSubSection: 'rounded-2xl border border-ink/5 bg-white shadow-sm p-6 mb-4',
+  filterTitle: 'mb-4 text-xs font-bold uppercase tracking-widest text-ink/70 flex items-center gap-2',
+  filterLabel: 'flex items-center gap-3 cursor-pointer rounded-lg px-2 py-2 text-ink/80 hover:bg-ink/5 hover:text-ink transition font-light',
+  sortContainer: 'relative text-sm sm:text-base text-ink',
+  sortButton: 'rounded-full border border-ink/10 bg-white px-6 py-2.5 flex items-center gap-3 cursor-pointer hover:border-ink/30 transition shadow-sm font-light',
+  sortDropdown: 'absolute top-full mt-2 w-full rounded-xl border border-ink/10 bg-white shadow-lg z-10 overflow-hidden',
+  sortOption: 'flex items-center gap-2 px-4 py-3 hover:bg-ink/5 cursor-pointer transition font-light text-sm',
   productGrid: 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6',
-  noProductsMessage: 'text-center text-gray-500 py-10 text-lg',
-  checkbox: 'form-checkbox text-dark-choco focus:ring-dark-choco h-4 w-4'
+  noProductsMessage: 'text-center text-ink/50 py-20 text-lg font-light',
+  checkbox: 'form-checkbox text-ink border-ink/20 focus:ring-ink h-4 w-4 rounded transition-colors'
 };
 
 // Constants for filter and sort options
@@ -95,7 +96,7 @@ const FilterSection = React.memo(({
             placeholder="Search products..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-dark-choco"
+            className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white/70 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-light-choco/40"
           />
         </div>
 
@@ -175,7 +176,7 @@ const FilterSection = React.memo(({
                 placeholder="Min"
                 value={priceRange.min || ''}
                 onChange={(e) => setPriceRange({...priceRange, min: e.target.value})}
-                className="w-full px-2 py-1 border border-gray-300 rounded text-sm"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white/70 text-sm"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -185,7 +186,7 @@ const FilterSection = React.memo(({
                 placeholder="Max"
                 value={priceRange.max || ''}
                 onChange={(e) => setPriceRange({...priceRange, max: e.target.value})}
-                className="w-full px-2 py-1 border border-gray-300 rounded text-sm"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white/70 text-sm"
               />
             </div>
           </div>
@@ -207,7 +208,7 @@ const FilterSection = React.memo(({
         {/* Clear Filters */}
         <button
           onClick={clearFilters}
-          className="w-full mt-4 py-2 text-sm text-dark-choco border border-dark-choco rounded hover:bg-dark-choco hover:text-white transition-all"
+          className="w-full mt-2 py-3 text-sm font-medium text-ink rounded-xl border border-ink/10 hover:bg-ink/5 transition-colors"
         >
           Clear All Filters
         </button>
@@ -416,7 +417,7 @@ const Shop = () => {
   return (
     <div className={STYLES.container}>
       {/* Left Sidebar - Filters */}
-      <div className="min-w-40">
+      <div className="w-full lg:max-w-xs">
         {/* Mobile Filter Toggle */}
         <div 
           onClick={() => setShowFilter(!showFilter)}
@@ -450,8 +451,8 @@ const Shop = () => {
 
       {/* Right Side - Product Listing */}
       <div className="flex-1">
-        <div className="flex justify-between items-center text-base sm:text-2xl mb-6">
-          <Title text1={'SWEET'} text2={'SELECTION'} />
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
+          <Title text1={'Sweet'} text2={'Selection'} />
           <SortDropdown sortType={sortType} setSortType={setSortType} />
         </div>
         {/* Product Grid */}
