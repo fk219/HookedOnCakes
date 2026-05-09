@@ -104,9 +104,14 @@ const registerUser = async (req, res) => {
         // Save the new user to the database
         const user = await newUser.save();
 
-        // Send welcome email
+        // Send welcome email (non-blocking)
         if (user.emailNotifications) {
-            await sendWelcomeEmail(user.email, user.name);
+            try {
+                await sendWelcomeEmail(user.email, user.name);
+            } catch (emailError) {
+                console.error("Failed to send welcome email:", emailError);
+                // Continue registration even if email fails
+            }
         }
 
         // Generating JWT Token
@@ -124,8 +129,21 @@ const registerUser = async (req, res) => {
         })
     
     } catch(error) {
-        console.log(error);
-        res.status(500).json({ message: "Internal server error" });
+        console.error("Register Error:", error);
+        
+        // Handle Mongoose validation errors explicitly
+        if (error.name === 'ValidationError') {
+            const messages = Object.values(error.errors).map(val => val.message);
+            return res.status(400).json({ 
+                success: false, 
+                message: `Validation failed: ${messages.join(', ')}` 
+            });
+        }
+        
+        res.status(500).json({ 
+            success: false, 
+            message: error.message || "Internal server error" 
+        });
     }
 }
 

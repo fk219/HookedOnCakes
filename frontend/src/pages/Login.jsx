@@ -3,16 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import { ShopContext } from '../context/ShopContext';
 
 const STYLES = {
-  container: 'py-10 flex justify-center',
-  panel: 'w-full max-w-md rounded-3xl border border-white/60 bg-white/70 backdrop-blur-md shadow-[0_10px_30px_rgba(15,23,42,0.12)] p-8',
-  title: 'text-2xl font-extrabold text-slate-900',
-  subtitle: 'mt-1 text-sm text-slate-600',
-  field: 'w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm text-slate-800 placeholder-slate-400 outline-none focus:ring-2 focus:ring-light-choco/40',
-  row: 'grid grid-cols-1 gap-3',
-  error: 'text-sm text-red-600',
-  links: 'flex items-center justify-between text-sm text-slate-600',
-  link: 'font-semibold text-dark-choco hover:opacity-80 transition',
-  button: 'w-full rounded-xl bg-dark-choco py-2.5 text-sm font-semibold text-white shadow hover:bg-dark-choco/90 transition'
+  container: 'min-h-[70vh] flex items-center justify-center py-10 px-4',
+  panel: 'w-full max-w-[420px] rounded-[2rem] border border-ink/5 bg-white/80 backdrop-blur-xl shadow-2xl p-10 relative overflow-hidden',
+  decorativeCircle: 'absolute top-0 right-0 w-64 h-64 bg-mist rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/4 pointer-events-none',
+  title: 'text-4xl font-serif tracking-tight text-ink relative z-10',
+  subtitle: 'mt-3 text-base text-ink/60 font-light relative z-10',
+  field: 'w-full rounded-xl border border-ink/10 bg-white/50 px-4 py-3.5 text-base text-ink placeholder-ink/30 outline-none focus:ring-2 focus:ring-ink/20 focus:border-ink/20 transition-all font-light',
+  row: 'grid grid-cols-1 gap-4 relative z-10',
+  error: 'text-sm text-red-500 font-medium bg-red-50 p-3 rounded-lg',
+  links: 'flex items-center justify-between text-sm mt-2',
+  link: 'font-medium text-ink/70 hover:text-ink transition-colors',
+  button: 'w-full rounded-full bg-ink mt-6 py-4 text-sm tracking-widest uppercase font-medium text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all'
 };
 
 const Login = () => {
@@ -83,21 +84,24 @@ const Login = () => {
       }
       setFormData({ name: '', email: '', password: '' })
     }catch(e){
-      setError('Request failed')
+      console.error("Auth error:", e);
+      setError(e.message || 'Request failed. Is the backend running?');
     }
   };
 
   return (
     <div className={STYLES.container}>
       <form onSubmit={onSubmitHandler} className={STYLES.panel}>
-        <div>
-          <div className={STYLES.title}>{currentState === 'Sign Up' ? 'Create account' : 'Welcome back'}</div>
+        <div className={STYLES.decorativeCircle}></div>
+        
+        <div className="mb-8">
+          <div className={STYLES.title}>{currentState === 'Sign Up' ? 'Create Account' : 'Welcome Back'}</div>
           <div className={STYLES.subtitle}>
             {currentState === 'Sign Up' ? 'Sign up to start ordering.' : 'Log in to continue.'}
           </div>
         </div>
 
-        <div className={`mt-6 ${STYLES.row}`}>
+        <div className={STYLES.row}>
         {currentState === 'Login' ? null : (
           <input
             type="text"
@@ -115,7 +119,7 @@ const Login = () => {
           value={formData.email}
           onChange={handleInputChange}
           className={STYLES.field}
-          placeholder="Email"
+          placeholder="Email address"
           required
         />
         <input
@@ -128,17 +132,32 @@ const Login = () => {
           required
         />
         {error ? <p className={STYLES.error}>{error}</p> : null}
+        
+        {currentState === 'Sign Up' && (
+          <div className="bg-mist/30 border border-ink/5 p-4 rounded-xl mt-2">
+            <p className="text-xs font-bold uppercase tracking-widest text-ink/70 mb-2">Password Rules</p>
+            <ul className="text-xs text-ink/60 space-y-1.5 font-light list-disc pl-4">
+              <li>At least 8 characters long</li>
+              <li>At least one uppercase letter (A-Z)</li>
+              <li>At least one lowercase letter (a-z)</li>
+              <li>At least one number (0-9)</li>
+              <li>At least one special character (@, !, etc.)</li>
+            </ul>
+          </div>
+        )}
 
         <div className={STYLES.links}>
-          <button type="button" className={STYLES.link} onClick={() => navigate('/forgot-password')}>
-            Forgot password?
-          </button>
+          {currentState === 'Login' && (
+            <button type="button" className={STYLES.link} onClick={() => navigate('/forgot-password')}>
+              Forgot password?
+            </button>
+          )}
           <button
             type="button"
-            className={STYLES.link}
+            className={`${STYLES.link} ${currentState === 'Sign Up' ? 'w-full text-center' : ''}`}
             onClick={() => setCurrentState(currentState === 'Login' ? 'Sign Up' : 'Login')}
           >
-            {currentState === 'Login' ? 'Create account' : 'Log in'}
+            {currentState === 'Login' ? 'Create account' : 'Already have an account? Log in'}
           </button>
         </div>
 

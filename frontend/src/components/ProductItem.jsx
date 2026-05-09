@@ -9,17 +9,28 @@ const ProductItem = ({ id, image, name, price }) => {
 
   return (
     <Link className="group block text-ink cursor-pointer product-card" to={`/product/${id}`}>
-      <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white transition-all duration-500 group-hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+      <div className="relative overflow-hidden rounded-3xl border border-ink/5 bg-mist/20 transition-all duration-500 group-hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] group-hover:-translate-y-2">
+        {/* Subtle overlay on hover */}
+        <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/5 transition-colors duration-500 z-10"></div>
+        
         <img
           src={imageUrl}
           alt={name}
-          className="w-full aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-105"
+          className="w-full aspect-[4/5] object-cover transition-transform duration-700 ease-out group-hover:scale-110"
           loading="lazy"
         />
+        
+        {/* Quick View / Hover Button indicator */}
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 z-20">
+          <span className="bg-white/90 backdrop-blur-sm text-ink text-xs font-medium uppercase tracking-widest px-6 py-2.5 rounded-full shadow-lg">
+            View Details
+          </span>
+        </div>
       </div>
-      <div className="pt-4 pb-1">
-        <h3 className="text-base font-medium tracking-tight text-ink mb-1">{name}</h3>
-        <p className="text-sm font-semibold text-accent">
+      
+      <div className="pt-5 pb-2 text-center">
+        <h3 className="text-lg md:text-xl font-serif tracking-tight text-ink mb-1 group-hover:text-ink/70 transition-colors">{name}</h3>
+        <p className="text-base font-medium text-ink/80">
           {currency} {price}
         </p>
       </div>

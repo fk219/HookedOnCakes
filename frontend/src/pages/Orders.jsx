@@ -5,21 +5,21 @@ import { assets } from '../assets/assets';
 
 // Constants for styles
 const STYLES = {
-  container: 'py-8',
-  titleSection: 'mb-6',
-  panel: 'rounded-2xl border border-white/60 bg-white/70 backdrop-blur-md shadow-[0_10px_30px_rgba(15,23,42,0.10)]',
-  empty: 'text-center text-slate-600 py-10',
-  ctaButton: 'mt-4 inline-flex items-center justify-center rounded-xl bg-dark-choco px-5 py-2.5 text-sm font-semibold text-white hover:bg-dark-choco/90 transition',
-  orderCard: 'rounded-2xl border border-white/60 bg-white/70 backdrop-blur-md shadow-[0_10px_30px_rgba(15,23,42,0.10)] p-5',
-  metaRow: 'flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3',
-  orderTitle: 'text-base sm:text-lg font-semibold text-slate-900',
-  pills: 'flex flex-wrap items-center gap-2',
-  pill: 'rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-xs font-semibold text-slate-700',
-  status: 'rounded-full bg-cream/70 px-3 py-1 text-xs font-semibold text-dark-choco border border-dark-choco/20',
-  line: 'mt-4 flex items-start gap-4',
-  thumb: 'h-14 w-14 rounded-xl object-cover',
-  amount: 'text-sm font-semibold text-slate-900',
-  muted: 'text-xs text-slate-500'
+  container: 'py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto',
+  titleSection: 'mb-8',
+  panel: 'rounded-3xl border border-ink/5 bg-white shadow-sm p-10 text-center',
+  empty: 'flex flex-col items-center justify-center min-h-[30vh]',
+  ctaButton: 'mt-6 inline-flex items-center justify-center rounded-full bg-ink px-8 py-3 text-sm font-medium tracking-wide text-white hover:shadow-lg hover:-translate-y-0.5 transition-all',
+  orderCard: 'rounded-3xl border border-ink/5 bg-white shadow-sm p-6 hover:shadow-md transition-all',
+  metaRow: 'flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-ink/5 mb-6',
+  orderTitle: 'font-serif text-xl sm:text-2xl text-ink tracking-tight',
+  pills: 'flex flex-wrap items-center gap-2 mt-3',
+  pill: 'rounded-full border border-ink/10 bg-mist/30 px-3 py-1 text-xs font-medium text-ink/70',
+  status: 'rounded-full bg-ink text-white px-4 py-1.5 text-xs font-medium tracking-widest uppercase shadow-sm',
+  line: 'flex items-start gap-4',
+  thumb: 'h-20 w-20 rounded-2xl object-cover border border-ink/5',
+  amount: 'text-lg font-medium text-ink',
+  muted: 'text-sm font-light text-ink/60 mt-1'
 };
 
 const Orders = () => {
@@ -61,19 +61,31 @@ const Orders = () => {
         <Title text1={'My'} text2={'ORDERS'} />
       </div>
       {!token ? (
-        <div className={`${STYLES.panel} p-6 ${STYLES.empty}`}>
-          <p className="text-sm font-semibold text-slate-800">Sign in to view your orders.</p>
+        <div className={`${STYLES.panel} ${STYLES.empty}`}>
+          <div className="w-16 h-16 bg-mist rounded-full flex items-center justify-center mb-4 mx-auto text-ink">
+            <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          </div>
+          <p className="text-xl font-serif text-ink tracking-tight mb-2">Sign in to view your orders</p>
+          <p className="text-sm font-light text-ink/60 max-w-md mx-auto">Track your past purchases, view order details, and manage your account by logging in.</p>
           <button type="button" className={STYLES.ctaButton} onClick={() => navigate('/login')}>
-            Go to Login
+            Log In
           </button>
         </div>
       ) : loading ? (
-        <div className={`${STYLES.panel} p-6 ${STYLES.empty}`}>
-          <p className="text-sm text-slate-600">Loading orders…</p>
+        <div className={`${STYLES.panel} ${STYLES.empty}`}>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-ink mb-4 mx-auto"></div>
+          <p className="text-sm font-light text-ink/60">Loading your orders...</p>
         </div>
       ) : orders.length === 0 ? (
-        <div className={`${STYLES.panel} p-6 ${STYLES.empty}`}>
-          <p className="text-sm text-slate-600">No orders yet.</p>
+        <div className={`${STYLES.panel} ${STYLES.empty}`}>
+          <div className="w-16 h-16 bg-mist rounded-full flex items-center justify-center mb-4 mx-auto text-ink">
+            <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          </div>
+          <p className="text-xl font-serif text-ink tracking-tight mb-2">No orders yet</p>
+          <p className="text-sm font-light text-ink/60 max-w-md mx-auto">You haven't placed any orders yet. Browse our shop to find something delicious!</p>
+          <button type="button" className={STYLES.ctaButton} onClick={() => navigate('/shop')}>
+            Start Shopping
+          </button>
         </div>
       ) : (
         <div className="space-y-4">

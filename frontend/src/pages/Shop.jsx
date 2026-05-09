@@ -17,20 +17,25 @@ import { ProductGridSkeleton } from '../components/LoadingSkeletons';
 
 // Centralized styles with Tailwind and custom colors
 const STYLES = {
-  container: 'flex flex-col lg:flex-row gap-8 py-12 max-w-7xl mx-auto px-4 sm:px-6 md:px-8',
-  panel: 'rounded-2xl border border-ink/5 bg-white shadow-sm',
-  mobileFilterToggle: 'flex items-center justify-between cursor-pointer lg:hidden p-4 hover:bg-ink/5 transition rounded-2xl border border-ink/5 bg-white shadow-sm',
-  filterIcon: 'flex items-center gap-2 text-base font-medium tracking-wide text-ink',
-  chevronIcon: (isOpen) => `w-4 h-4 text-ink transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`,
-  filterSection: 'rounded-2xl border border-ink/5 bg-white shadow-sm p-6 mb-4',
-  filterSubSection: 'rounded-2xl border border-ink/5 bg-white shadow-sm p-6 mb-4',
+  container: 'py-12 max-w-7xl mx-auto px-4 sm:px-6 md:px-8',
+  filterToggleBtn: 'flex items-center gap-2 px-6 py-2.5 rounded-full border border-ink/10 bg-white hover:bg-ink/5 transition shadow-sm font-light text-sm sm:text-base text-ink',
+  
+  // Drawer styles
+  drawerOverlay: 'fixed inset-0 bg-ink/20 backdrop-blur-sm z-40 transition-opacity duration-300',
+  drawer: 'fixed top-0 left-0 h-full w-[280px] sm:w-[320px] bg-white z-50 shadow-2xl transform transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex flex-col',
+  drawerHeader: 'flex items-center justify-between p-6 border-b border-ink/5',
+  drawerContent: 'flex-1 overflow-y-auto p-6 space-y-6',
+  
+  filterSection: 'bg-mist/10 rounded-2xl p-5 border border-ink/5',
   filterTitle: 'mb-4 text-xs font-bold uppercase tracking-widest text-ink/70 flex items-center gap-2',
   filterLabel: 'flex items-center gap-3 cursor-pointer rounded-lg px-2 py-2 text-ink/80 hover:bg-ink/5 hover:text-ink transition font-light',
+  
   sortContainer: 'relative text-sm sm:text-base text-ink',
   sortButton: 'rounded-full border border-ink/10 bg-white px-6 py-2.5 flex items-center gap-3 cursor-pointer hover:border-ink/30 transition shadow-sm font-light',
-  sortDropdown: 'absolute top-full mt-2 w-full rounded-xl border border-ink/10 bg-white shadow-lg z-10 overflow-hidden',
+  sortDropdown: 'absolute top-full right-0 mt-2 w-48 rounded-xl border border-ink/10 bg-white shadow-lg z-10 overflow-hidden',
   sortOption: 'flex items-center gap-2 px-4 py-3 hover:bg-ink/5 cursor-pointer transition font-light text-sm',
-  productGrid: 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6',
+  
+  productGrid: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8',
   noProductsMessage: 'text-center text-ink/50 py-20 text-lg font-light',
   checkbox: 'form-checkbox text-ink border-ink/20 focus:ring-ink h-4 w-4 rounded transition-colors'
 };
@@ -48,9 +53,9 @@ const SORT_OPTIONS = [
 ];
 
 // Memoized FilterSection component to prevent re-renders
-const FilterSection = React.memo(({ 
-  showFilter, 
-  isLargeScreen, 
+const FilterDrawer = React.memo(({ 
+  isOpen,
+  onClose,
   category, 
   subCategory, 
   shape,
@@ -65,155 +70,155 @@ const FilterSection = React.memo(({
   setSearchQuery,
   clearFilters
 }) => {
-  const filterRef = useRef(null);
-
-  // GSAP animation for filter section
-  useEffect(() => {
-    if (filterRef.current && (isLargeScreen || showFilter)) {
-      gsap.fromTo(
-        filterRef.current,
-        { height: 0, opacity: 0 },
-        { 
-          height: 'auto', 
-          opacity: 1, 
-          duration: 0.6, 
-          ease: 'power3.out' 
-        }
-      );
-    }
-  }, [showFilter, isLargeScreen]);
-
   return (
-    (isLargeScreen || showFilter) && (
-      <div ref={filterRef} className="overflow-hidden">
-        {/* Search Input */}
-        <div className={STYLES.filterSection}>
-          <p className={STYLES.filterTitle}>
-            <FaFilter className="w-4 h-4" /> SEARCH
-          </p>
-          <input
-            type="text"
-            placeholder="Search products..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white/70 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-light-choco/40"
-          />
+    <>
+      {/* Overlay */}
+      <div 
+        className={`${STYLES.drawerOverlay} ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+        onClick={onClose}
+      />
+      
+      {/* Drawer */}
+      <div className={`${STYLES.drawer} ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        <div className={STYLES.drawerHeader}>
+          <h2 className="text-lg font-serif font-medium text-ink">Filters</h2>
+          <button onClick={onClose} className="p-2 hover:bg-ink/5 rounded-full transition text-ink/70">
+            <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 512 512" className="w-5 h-5" xmlns="http://www.w3.org/2000/svg">
+              <path d="M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z"></path>
+            </svg>
+          </button>
         </div>
 
-        {/* Category Filter */}
-        <div className={STYLES.filterSection}>
-          <p className={STYLES.filterTitle}>
-            <FaFilter className="w-4 h-4" /> CATEGORIES
-          </p>
-          <div className="flex flex-col gap-2 text-sm font-light text-gray-700">
-            {CATEGORIES.map((cat) => (
-              <label key={cat} className={STYLES.filterLabel}>
-                <input
-                  type="checkbox"
-                  value={cat}
-                  checked={category.includes(cat)}
-                  onChange={toggleCategory}
-                  className={STYLES.checkbox}
-                />
-                {cat}
-              </label>
-            ))}
-          </div>
-        </div>
-
-        {/* Flavour Filter */}
-        <div className={STYLES.filterSubSection}>
-          <p className={STYLES.filterTitle}>
-            <FaSort className="w-4 h-4" /> FLAVOURS
-          </p>
-          <div className="flex flex-col gap-2 text-sm font-light text-gray-700">
-            {FLAVOURS.map((flavour) => (
-              <label key={flavour} className={STYLES.filterLabel}>
-                <input
-                  type="checkbox"
-                  value={flavour}
-                  checked={subCategory.includes(flavour)}
-                  onChange={toggleSubCategory}
-                  className={STYLES.checkbox}
-                />
-                {flavour}
-              </label>
-            ))}
-          </div>
-        </div>
-
-        {/* Shape Filter */}
-        <div className={STYLES.filterSubSection}>
-          <p className={STYLES.filterTitle}>
-            <FaSort className="w-4 h-4" /> SHAPE
-          </p>
-          <div className="flex flex-col gap-2 text-sm font-light text-gray-700">
-            {SHAPES.map((s) => (
-              <label key={s} className={STYLES.filterLabel}>
-                <input
-                  type="checkbox"
-                  value={s}
-                  checked={shape.includes(s)}
-                  onChange={toggleShape}
-                  className={STYLES.checkbox}
-                />
-                {s}
-              </label>
-            ))}
-          </div>
-        </div>
-
-        {/* Price Range */}
-        <div className={STYLES.filterSubSection}>
-          <p className={STYLES.filterTitle}>
-            <FaSort className="w-4 h-4" /> PRICE RANGE
-          </p>
-          <div className="flex flex-col gap-2 px-1">
-            <div className="flex items-center gap-2">
-              <span className="text-sm">₹</span>
-              <input
-                type="number"
-                placeholder="Min"
-                value={priceRange.min || ''}
-                onChange={(e) => setPriceRange({...priceRange, min: e.target.value})}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white/70 text-sm"
-              />
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-sm">₹</span>
-              <input
-                type="number"
-                placeholder="Max"
-                value={priceRange.max || ''}
-                onChange={(e) => setPriceRange({...priceRange, max: e.target.value})}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white/70 text-sm"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Eggless Toggle */}
-        <div className={STYLES.filterSubSection}>
-          <label className={STYLES.filterLabel}>
+        <div className={STYLES.drawerContent}>
+          {/* Search Input */}
+          <div className={STYLES.filterSection}>
+            <p className={STYLES.filterTitle}>
+              <FaFilter className="w-4 h-4" /> SEARCH
+            </p>
             <input
-              type="checkbox"
-              checked={isEggless}
-              onChange={toggleEggless}
-              className={STYLES.checkbox}
+              type="text"
+              placeholder="Search products..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white/70 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ink/20"
             />
-            <span className="font-medium">Eggless Only</span>
-          </label>
-        </div>
+          </div>
 
-        {/* Clear Filters */}
-        <button
-          onClick={clearFilters}
-          className="w-full mt-2 py-3 text-sm font-medium text-ink rounded-xl border border-ink/10 hover:bg-ink/5 transition-colors"
-        >
-          Clear All Filters
-        </button>
+          {/* Category Filter */}
+          <div className={STYLES.filterSection}>
+            <p className={STYLES.filterTitle}>
+              <FaFilter className="w-4 h-4" /> CATEGORIES
+            </p>
+            <div className="flex flex-col gap-2 text-sm font-light text-gray-700">
+              {CATEGORIES.map((cat) => (
+                <label key={cat} className={STYLES.filterLabel}>
+                  <input
+                    type="checkbox"
+                    value={cat}
+                    checked={category.includes(cat)}
+                    onChange={toggleCategory}
+                    className={STYLES.checkbox}
+                  />
+                  {cat}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Flavour Filter */}
+          <div className={STYLES.filterSection}>
+            <p className={STYLES.filterTitle}>
+              <FaSort className="w-4 h-4" /> FLAVOURS
+            </p>
+            <div className="flex flex-col gap-2 text-sm font-light text-gray-700">
+              {FLAVOURS.map((flavour) => (
+                <label key={flavour} className={STYLES.filterLabel}>
+                  <input
+                    type="checkbox"
+                    value={flavour}
+                    checked={subCategory.includes(flavour)}
+                    onChange={toggleSubCategory}
+                    className={STYLES.checkbox}
+                  />
+                  {flavour}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Shape Filter */}
+          <div className={STYLES.filterSection}>
+            <p className={STYLES.filterTitle}>
+              <FaSort className="w-4 h-4" /> SHAPE
+            </p>
+            <div className="flex flex-col gap-2 text-sm font-light text-gray-700">
+              {SHAPES.map((s) => (
+                <label key={s} className={STYLES.filterLabel}>
+                  <input
+                    type="checkbox"
+                    value={s}
+                    checked={shape.includes(s)}
+                    onChange={toggleShape}
+                    className={STYLES.checkbox}
+                  />
+                  {s}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Price Range */}
+          <div className={STYLES.filterSection}>
+            <p className={STYLES.filterTitle}>
+              <FaSort className="w-4 h-4" /> PRICE RANGE
+            </p>
+            <div className="flex flex-col gap-2 px-1">
+              <div className="flex items-center gap-2">
+                <span className="text-sm">₹</span>
+                <input
+                  type="number"
+                  placeholder="Min"
+                  value={priceRange.min || ''}
+                  onChange={(e) => setPriceRange({...priceRange, min: e.target.value})}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white/70 text-sm focus:outline-none focus:ring-2 focus:ring-ink/20"
+                />
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-sm">₹</span>
+                <input
+                  type="number"
+                  placeholder="Max"
+                  value={priceRange.max || ''}
+                  onChange={(e) => setPriceRange({...priceRange, max: e.target.value})}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white/70 text-sm focus:outline-none focus:ring-2 focus:ring-ink/20"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Eggless Toggle */}
+          <div className={STYLES.filterSection}>
+            <label className={STYLES.filterLabel}>
+              <input
+                type="checkbox"
+                checked={isEggless}
+                onChange={toggleEggless}
+                className={STYLES.checkbox}
+              />
+              <span className="font-medium">Eggless Only</span>
+            </label>
+          </div>
+
+          {/* Clear Filters */}
+          <button
+            onClick={clearFilters}
+            className="w-full mt-4 py-3 text-sm font-medium text-ink bg-mist/50 rounded-xl hover:bg-mist transition-colors"
+          >
+            Clear All Filters
+          </button>
+        </div>
       </div>
-    )
+    </>
   );
 });
 
@@ -280,7 +285,6 @@ const SortDropdown = ({ sortType, setSortType }) => {
 const Shop = () => {
   const { products, search, showSearch } = useContext(ShopContext);
   const [showFilter, setShowFilter] = useState(false);
-  const [isLargeScreen, setIsLargeScreen] = useState(window.innerWidth >= 640);
   const [category, setCategory] = useState([]);
   const [subCategory, setSubCategory] = useState([]);
   const [shape, setShape] = useState([]);
@@ -290,19 +294,6 @@ const Shop = () => {
   const [sortType, setSortType] = useState('relevant');
 
   const productGridRef = useRef(null);
-
-  // Handle screen resize
-  useEffect(() => {
-    const handleResize = () => {
-      const largeScreen = window.innerWidth >= 640;
-      setIsLargeScreen(largeScreen);
-      if (largeScreen) setShowFilter(false);
-    };
-
-    window.addEventListener('resize', handleResize);
-    handleResize();
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   // Memoized filter logic
   const filteredProducts = useMemo(() => {
@@ -416,45 +407,41 @@ const Shop = () => {
 
   return (
     <div className={STYLES.container}>
-      {/* Left Sidebar - Filters */}
-      <div className="w-full lg:max-w-xs">
-        {/* Mobile Filter Toggle */}
-        <div 
-          onClick={() => setShowFilter(!showFilter)}
-          className={STYLES.mobileFilterToggle}
-        >
-          <div className={STYLES.filterIcon}>
-            <FaSlidersH className="w-5 h-5" />
-            FILTERS
-          </div>
-          <FaChevronDown className={STYLES.chevronIcon(showFilter)} />
+      {/* Top Header - Filters Toggle & Sort */}
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-10 border-b border-ink/5 pb-6">
+        <div className="flex items-center gap-6">
+          <Title text1={'Sweet'} text2={'Selection'} />
+          <button 
+            onClick={() => setShowFilter(true)}
+            className={STYLES.filterToggleBtn}
+          >
+            <FaSlidersH className="w-4 h-4" /> Filters
+          </button>
         </div>
-        {/* Filter Section */}
-        <FilterSection 
-          showFilter={showFilter}
-          isLargeScreen={isLargeScreen}
-          category={category}
-          subCategory={subCategory}
-          shape={shape}
-          isEggless={isEggless}
-          priceRange={priceRange}
-          searchQuery={searchQuery}
-          toggleCategory={toggleCategory}
-          toggleSubCategory={toggleSubCategory}
-          toggleShape={toggleShape}
-          toggleEggless={toggleEggless}
-          setPriceRange={setPriceRange}
-          setSearchQuery={setSearchQuery}
-          clearFilters={clearFilters}
-        />
+        <SortDropdown sortType={sortType} setSortType={setSortType} />
       </div>
 
+      {/* Filter Drawer Component */}
+      <FilterDrawer 
+        isOpen={showFilter}
+        onClose={() => setShowFilter(false)}
+        category={category}
+        subCategory={subCategory}
+        shape={shape}
+        isEggless={isEggless}
+        priceRange={priceRange}
+        searchQuery={searchQuery}
+        toggleCategory={toggleCategory}
+        toggleSubCategory={toggleSubCategory}
+        toggleShape={toggleShape}
+        toggleEggless={toggleEggless}
+        setPriceRange={setPriceRange}
+        setSearchQuery={setSearchQuery}
+        clearFilters={clearFilters}
+      />
+
       {/* Right Side - Product Listing */}
-      <div className="flex-1">
-        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
-          <Title text1={'Sweet'} text2={'Selection'} />
-          <SortDropdown sortType={sortType} setSortType={setSortType} />
-        </div>
+      <div className="w-full">
         {/* Product Grid */}
         {products.length === 0 ? (
           <ProductGridSkeleton />
@@ -472,7 +459,7 @@ const Shop = () => {
           </div>
         ) : (
           <div className={STYLES.noProductsMessage}>
-            No products found
+            No products found matching your filters.
           </div>
         )}
       </div>

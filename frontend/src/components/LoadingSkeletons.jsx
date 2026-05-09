@@ -10,13 +10,21 @@ export const ProductSkeleton = () => (
 );
 
 // Product grid skeleton
-export const ProductGridSkeleton = ({ count = 8 }) => (
-  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-    {Array.from({ length: count }).map((_, index) => (
-      <ProductSkeleton key={index} />
-    ))}
-  </div>
-);
+export const ProductGridSkeleton = () => {
+  return (
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full">
+      {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+        <div key={i} className="animate-pulse">
+          <div className="bg-gray-200 rounded-3xl aspect-[4/5] mb-4"></div>
+          <div className="flex flex-col items-center">
+            <div className="h-5 bg-gray-200 rounded w-3/4 mb-2"></div>
+            <div className="h-4 bg-gray-200 rounded w-1/4"></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 // Stats card skeleton for dashboard
 export const StatsCardSkeleton = () => (

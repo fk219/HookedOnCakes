@@ -4,19 +4,21 @@ import { toast } from 'react-toastify';
 import { ShopContext } from '../context/ShopContext';
 
 const STYLES = {
-  container: 'py-8',
+  container: 'py-12 px-4 sm:px-6 lg:px-8',
   wrapper: 'max-w-4xl mx-auto',
-  title: 'prata-regular text-3xl text-light-choco mb-6',
-  section: 'bg-white rounded-lg shadow-md p-6 mb-6',
-  sectionTitle: 'text-xl font-semibold text-gray-800 mb-4 border-b pb-2',
-  grid: 'grid grid-cols-1 md:grid-cols-2 gap-4',
-  label: 'text-sm font-medium text-gray-700 mb-1 block',
-  input: 'w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-dark-choco transition-all duration-300',
-  button: 'bg-dark-choco text-white px-6 py-2 rounded hover:bg-opacity-90 transition-all duration-300 disabled:opacity-50',
-  buttonSecondary: 'bg-gray-200 text-gray-700 px-4 py-2 rounded hover:bg-gray-300 transition-all duration-300',
-  addressCard: 'border border-gray-200 rounded-lg p-4 mb-3 relative',
-  defaultBadge: 'bg-green-100 text-green-800 text-xs px-2 py-1 rounded',
-  link: 'text-dark-choco hover:underline cursor-pointer text-sm'
+  title: 'font-serif text-4xl text-ink mb-8 tracking-tight',
+  section: 'bg-white rounded-3xl border border-ink/5 shadow-sm p-8 mb-8',
+  sectionHeader: 'flex justify-between items-center mb-6',
+  sectionTitle: 'text-2xl font-serif text-ink tracking-tight',
+  grid: 'grid grid-cols-1 md:grid-cols-2 gap-6',
+  label: 'text-xs font-bold uppercase tracking-widest text-ink/50 mb-2 block',
+  input: 'w-full px-4 py-3 border border-ink/10 bg-mist/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-ink/20 transition-all font-light text-ink',
+  value: 'text-lg font-light text-ink',
+  button: 'bg-ink text-white px-8 py-3 rounded-full hover:shadow-lg hover:-translate-y-0.5 transition-all text-sm font-medium tracking-wide disabled:opacity-50',
+  buttonSecondary: 'bg-white border border-ink/10 text-ink px-6 py-2.5 rounded-full hover:bg-mist/50 transition-all text-sm font-medium',
+  addressCard: 'border border-ink/10 rounded-2xl p-6 relative bg-mist/10 hover:bg-mist/30 transition-colors',
+  defaultBadge: 'absolute top-6 right-6 bg-ink text-white text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-medium',
+  link: 'text-ink/60 hover:text-ink transition-colors cursor-pointer text-sm font-medium uppercase tracking-widest mt-4 inline-block'
 };
 
 const Profile = () => {
@@ -118,14 +120,14 @@ const Profile = () => {
 
         {/* Profile Information */}
         <div className={STYLES.section}>
-          <div className="flex justify-between items-center mb-4 border-b pb-2">
+          <div className={STYLES.sectionHeader}>
             <h2 className={STYLES.sectionTitle}>Personal Information</h2>
             {!editMode && (
               <button
                 className={STYLES.buttonSecondary}
                 onClick={() => setEditMode(true)}
               >
-                Edit
+                Edit Details
               </button>
             )}
           </div>
@@ -163,7 +165,7 @@ const Profile = () => {
                   onChange={handleInputChange}
                 />
               </div>
-              <div className="flex items-end gap-2">
+              <div className="flex items-end gap-3 md:col-span-2 mt-4">
                 <button
                   className={STYLES.button}
                   onClick={handleSaveProfile}
@@ -190,19 +192,19 @@ const Profile = () => {
             <div className={STYLES.grid}>
               <div>
                 <label className={STYLES.label}>Name</label>
-                <p className="text-gray-800">{user?.name || 'Not set'}</p>
+                <p className={STYLES.value}>{user?.name || 'Not set'}</p>
               </div>
               <div>
                 <label className={STYLES.label}>Email</label>
-                <p className="text-gray-800">{user?.email}</p>
+                <p className={STYLES.value}>{user?.email}</p>
               </div>
               <div>
                 <label className={STYLES.label}>Phone</label>
-                <p className="text-gray-800">{user?.phone || 'Not set'}</p>
+                <p className={STYLES.value}>{user?.phone || 'Not set'}</p>
               </div>
               <div>
                 <label className={STYLES.label}>Date of Birth</label>
-                <p className="text-gray-800">{user?.dob || 'Not set'}</p>
+                <p className={STYLES.value}>{user?.dob || 'Not set'}</p>
               </div>
             </div>
           )}
@@ -210,52 +212,50 @@ const Profile = () => {
 
         {/* Saved Addresses */}
         <div className={STYLES.section}>
-          <div className="flex justify-between items-center mb-4 border-b pb-2">
+          <div className={STYLES.sectionHeader}>
             <h2 className={STYLES.sectionTitle}>Saved Addresses</h2>
             <button
-              className={STYLES.button}
+              className={STYLES.buttonSecondary}
               onClick={() => navigate('/profile/addresses')}
             >
-              Manage Addresses
+              Manage
             </button>
           </div>
 
           {user?.address && user.address.length > 0 ? (
-            <div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {user.address.slice(0, 2).map((addr, index) => (
                 <div key={index} className={STYLES.addressCard}>
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <p className="font-medium">{addr.name}</p>
-                      <p className="text-sm text-gray-600">{addr.phone}</p>
-                      <p className="text-sm text-gray-600 mt-1">
-                        {addr.addressLine1}
-                        {addr.addressLine2 && `, ${addr.addressLine2}`}
-                      </p>
-                      <p className="text-sm text-gray-600">
-                        {addr.city}, {addr.state} {addr.pincode}
-                      </p>
-                    </div>
-                    {addr.isDefault && (
-                      <span className={STYLES.defaultBadge}>Default</span>
-                    )}
-                  </div>
+                  {addr.isDefault && (
+                    <span className={STYLES.defaultBadge}>Default</span>
+                  )}
+                  <p className="font-serif text-lg text-ink mb-1">{addr.name}</p>
+                  <p className="text-sm font-light text-ink/70 mb-3">{addr.phone}</p>
+                  <p className="text-sm font-light text-ink/70 leading-relaxed">
+                    {addr.addressLine1}
+                    {addr.addressLine2 && <br />}
+                    {addr.addressLine2}
+                    <br />
+                    {addr.city}, {addr.state} {addr.pincode}
+                  </p>
                 </div>
               ))}
               {user.address.length > 2 && (
-                <p className={STYLES.link} onClick={() => navigate('/profile/addresses')}>
-                  + {user.address.length - 2} more addresses
-                </p>
+                <div className="col-span-full">
+                  <p className={STYLES.link} onClick={() => navigate('/profile/addresses')}>
+                    View {user.address.length - 2} more addresses →
+                  </p>
+                </div>
               )}
             </div>
           ) : (
-            <p className="text-gray-600">No saved addresses. Add one to speed up checkout!</p>
+            <p className="text-ink/60 font-light">No saved addresses. Add one to speed up checkout!</p>
           )}
         </div>
 
         {/* Quick Links */}
         <div className={STYLES.section}>
-          <h2 className={STYLES.sectionTitle}>Quick Links</h2>
+          <h2 className={STYLES.sectionTitle + " mb-6"}>Quick Links</h2>
           <div className="flex flex-wrap gap-4">
             <button
               className={STYLES.buttonSecondary}
