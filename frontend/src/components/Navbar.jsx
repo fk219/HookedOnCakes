@@ -5,20 +5,20 @@ import { FaSearch, FaUser, FaShoppingCart, FaBars, FaHome, FaShoppingBag, FaInfo
 // import { assets } from '../assets/assets'
 // Constants for styles (kept simple)
 const STYLES = {
-  container: 'w-[90%] flex items-center justify-between px-6 py-1 font-medium border rounded-full fixed left-1/2 top-3 -translate-x-1/2 bg-white shadow-xl z-40',
-  logo: 'w-36 h-11',
+  container: 'w-[90%] flex items-center justify-between px-6 py-1 font-medium border rounded-full fixed left-1/2 top-3 -translate-x-1/2 bg-white shadow-xl z-40 transition-all duration-300 hover:shadow-2xl',
+  logo: 'w-36 h-11 transition-transform duration-300 hover:scale-105',
   navList: 'hidden sm:flex gap-5 text-sm text-gray-700',
-  navLink: 'flex flex-col gap-1 items-center transition-all duration-300 hover:text-light-choco hover:text-shadow-[0_0_8px_rgba(66,48,33,1)] hover:scale-105',
-  navHr: 'hidden h-[1.5px] w-1/2 border-none bg-gray-700', // Underline logic unchanged
+  navLink: 'flex flex-col gap-1 items-center transition-all duration-300 hover:text-light-choco hover:scale-105 relative group',
+  navHr: 'hidden h-[1.5px] w-1/2 border-none bg-gray-700 transition-all duration-300 group-hover:w-full',
   rightSection: 'flex items-center gap-4 sm:gap-8',
-  icon: 'w-5 h-5 sm:w-6 sm:h-6 cursor-pointer fill-dark-choco transition-all duration-300 hover:fill-dark-choco/80 hover:scale-110 active:fill-dark-choco/60 active:scale-95',
-  cartCount: 'absolute right-[-8px] bottom-[-10px] w-4 text-center leading-4 bg-dark-choco text-white aspect-square rounded-full text-[10px] border border-white',
+  icon: 'w-5 h-5 sm:w-6 sm:h-6 cursor-pointer fill-dark-choco transition-all duration-300 hover:fill-dark-choco/80 hover:scale-110 hover:rotate-12 active:fill-dark-choco/60 active:scale-95',
+  cartCount: 'absolute right-[-8px] bottom-[-10px] w-4 text-center leading-4 bg-dark-choco text-white aspect-square rounded-full text-[10px] border border-white animate-pulse',
   // Fullscreen sidebar with interactive elements - FIXED
   sidebar: 'fixed inset-0 h-screen w-screen z-50 transition-all duration-300 ease-out',
   sidebarContent: 'h-full w-full bg-gray-50 flex flex-col',
   sidebarBack: 'flex items-center gap-4 p-4 cursor-pointer transition-all duration-200 hover:bg-dark-choco/2',
   // Interactive sidebar link
-  sidebarLink: 'py-4 px-6 border-b border-gray-100 flex items-center gap-4 transition-all duration-200 relative overflow-hidden',
+  sidebarLink: 'py-4 px-6 border-b border-gray-100 flex items-center gap-4 transition-all duration-200 relative overflow-hidden hover:bg-gray-100 hover:translate-x-2',
 };
 function Navbar() {
   const [visible, setVisible] = useState(false);

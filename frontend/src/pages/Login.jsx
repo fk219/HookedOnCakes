@@ -293,7 +293,10 @@ const Login = () => {
         />
         {error && <p className={STYLES.error}>{error}</p>}
         <div className={STYLES.linksWrapper}>
-          <p className={STYLES.link}>
+          <p
+            className={STYLES.link}
+            onClick={() => navigate('/forgot-password')}
+          >
             Forgot Your Password?
           </p>
           {currentState === 'Login' ? (
