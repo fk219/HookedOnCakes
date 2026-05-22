@@ -8,11 +8,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Constants for styles
 const STYLES = {
-  container: 'px-4 sm:px-6 md:px-8 py-24 flex flex-col sm:flex-row justify-center gap-12 sm:gap-8 max-w-7xl mx-auto',
-  card: 'flex flex-col items-center text-center p-8 bg-white rounded-2xl border border-ink/5 shadow-sm transition-all flex-1 max-w-sm',
-  image: 'w-12 h-12 mb-6 object-contain opacity-80',
-  title: 'font-serif text-lg tracking-tight text-ink mb-2',
-  description: 'text-ink/60 font-light text-sm md:text-base leading-relaxed'
+  container: 'px-4 sm:px-6 md:px-8 py-16 flex flex-col sm:flex-row justify-center gap-10 max-w-7xl mx-auto',
+  card: 'flex flex-col items-center text-center p-10 bg-white rounded-[2.5rem] border border-ink/5 shadow-[0_6px_30px_rgba(0,0,0,0.01)] transition-all duration-500 flex-1 max-w-sm',
+  image: 'w-16 h-16 mb-8 object-contain opacity-95 transition-transform duration-500',
+  title: 'font-serif text-2xl tracking-tight text-ink mb-4',
+  description: 'text-ink/50 font-light text-sm sm:text-base leading-relaxed'
 };
 
 // Policy data

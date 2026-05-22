@@ -8,14 +8,22 @@ import WhyChooseUs from '../components/WhyChooseUs';
 
 function Home() {
   return (
-    <div className="flex flex-col gap-8 sm:gap-16 pb-20">
+    <div className="flex flex-col pb-28 bg-[#FAF8F5]">
+      {/* Cinematic Full-Bleed Hero */}
       <Hero />
+
+      {/* Seasonal & Best Seller Shelves */}
       <SeasonalSpecials />
       <BestSeller />
-      <div className="bg-mist/30 py-10 my-10 rounded-[3rem] mx-4 sm:mx-8">
+
+      {/* Unified Luxury Brand Grid Section */}
+      <div className="bg-mist/30 border-y border-ink/5 py-16 my-24 w-full">
         <WhyChooseUs />
+        <div className="max-w-6xl mx-auto border-t border-ink/5 my-8 opacity-60"></div>
         <OurPolicy />
       </div>
+
+      {/* Newsletter */}
       <NewsletterBox />
     </div>
   );

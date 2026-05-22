@@ -10,5 +10,6 @@ adminRouter.get('/analytics', adminAuth, getDashboardAnalytics);
 // User management
 adminRouter.get('/users', adminAuth, getUserManagementData);
 adminRouter.put('/users/:userId/toggle-status', adminAuth, toggleUserStatus);
+adminRouter.patch('/users/:userId/status', adminAuth, toggleUserStatus);
 
 export default adminRouter;

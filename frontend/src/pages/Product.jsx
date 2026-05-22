@@ -1,320 +1,37 @@
+// Original commented implementation preserved below
 // import React, { useContext, useEffect, useState } from 'react';
 // import { useParams } from 'react-router-dom';
 // import { ShopContext } from '../context/ShopContext';
 // import RelatedProducts from '../components/RelatedProducts';
+// ... (see git history for full original)
 
-// const Product = () => {
-//   const { productId } = useParams();
-//   const { products, currency } = useContext(ShopContext);
-//   const [productData, setProductData] = useState(null);
-//   const [image, setImage] = useState('');
-//   const [size, setSize] = useState('');
-//   const [shape, setShape] = useState('');
-//   const [crumbFlavor, setCrumbFlavor] = useState('');
-//   const [isEggless, setIsEggless] = useState(false);
-//   const [servingSize, setServingSize] = useState('');
-
-//   const getServingSize = (selectedSize) => {
-//     const servingSizes = {
-//       '1/2 Kg': '6-8 People',
-//       '01 Kg': '10-12 People',
-//       "02 Kg's": '18-20 People',
-//       "05 Kg's": '45-50 People'
-//     };
-//     return servingSizes[selectedSize] || 'Serving size varies';
-//   };
-
-//   const fetchProductData = async () => {
-//     products.map((item) => {
-//       if (item._id === productId) {
-//         setProductData(item);
-//         setIsEggless(item.isEggless);
-//         // setImage(item.image[0]);
-//         const defaultSize = item.sizes[0];
-//         setSize(defaultSize);
-//         setServingSize(getServingSize(defaultSize));
-//         setShape(item.Shape[0]);
-//         setCrumbFlavor(item.crumbFlavor[0]);
-//         console.log(item);
-//         return null;
-//       }
-//     });
-//   };
-
-//   useEffect(() => {
-//     if (size) {
-//       setServingSize(getServingSize(size));
-//     }
-//   }, [size]);
-
-//   const handleSizeSelect = (selectedSize) => {
-//     setSize(selectedSize);
-//     setServingSize(getServingSize(selectedSize));
-//   };
-
-//   const handleEgglessChange = () => {
-//     setIsEggless(!isEggless);
-//   };
-
-//   useEffect(() => {
-//     fetchProductData();
-//   }, [productId, products]);
-
-//   return productData ? (
-//     <div className="border-t-2 pt-10 transition-opacity ease-in duration-500 opacity-100 m-5">
-//       {/* Product Data  */}
-//       <div className="flex gap-12 sm:gap-12 flex-col sm:flex-row">
-//         {/*  Product IMAGES - ALL  */}
-//         <div className="flex-1 flex flex-col-reverse gap-3 sm:flex-row">
-//           {/* Product IMAGES - SMALL */}
-//           <div className="flex sm:flex-col overflow-x-auto sm:overflow-y-scroll justify-between sm:justify-normal sm:w-[18.7%] w-full">
-//             {/* {
-//               productData.image.map((item, index)=>(
-//                 <img onCLick={()=>setImgae(item)} src={item} key={index} className='w-[24%] sm:w-full sm:mb-3 flex-shrink-0 cursor-pointer rounded' alt='AltImages'/>
-//               ))
-//             } */}
-//           </div>
-
-//           {/* Product IMAGE - MAIN */}
-//           <div className="w-full sm:w-[80%] rounded">
-//             {/* <img className="w-full h-auto" src={image} alt="MainImage" /> */}
-//             <img className="w-full h-auto" src={image} alt="MainImage" />
-//           </div>
-//         </div>
-
-//         {/* Product INFO */}
-//         <div className="flex-1">
-//           {/* Product - NAME */}
-//           <h1 className="font-medium text-2xl mt-2">{productData.name}</h1>
-
-//           {/* STARS & Review COUNT */}
-//           <div className="flex item-center gap-1 mt-2">
-//             {/* STARS */}
-//             {/* <img src={assets.star_icon} alt="StarIcon" className="w-3" />
-//             <img src={assets.star_icon} alt="StarIcon" className="w-3" />
-//             <img src={assets.star_icon} alt="StarIcon" className="w-3" />
-//             <img src={assets.star_icon} alt="StarIcon" className="w-3" />
-//             <img src={assets.star_icon} alt="StarIcon" className="w-3" />
-//             <img src={assets.star_dull_icon} alt="DullStarIcon" className="w-3" /> */}
-
-//             {/* Review COUNT */}
-//             <p className="pl-2">(122)</p>
-//           </div>
-
-//           {/* Products - Currency & Price */}
-//           <p className="mt-5 text-3xl font-medium">
-//             {currency}
-//             {productData.price}
-//           </p>
-
-//           {/* Products - Description */}
-//           <p className="mt-t text-gray-500 md:w-4/5">
-//             {productData.description}
-//           </p>
-
-//           {/* Is Eggless */}
-//           <div className="mt-4 flex items-center gap-2">
-//             <input
-//               type="checkbox"
-//               id="eggless-option"
-//               checked={isEggless}
-//               onChange={handleEgglessChange}
-//               className="w-4 h-4"
-//             />
-//             <label htmlFor="eggless-option" className="text-gray-700">
-//               Eggless
-//             </label>
-//           </div>
-
-//           {/* Sizes */}
-//           <div className="flex flex-col gap-4 my-8">
-//             <p>Pick An Upgarde:</p>
-//             <div className="flex gap-2">
-//               {productData.sizes.map((item, index) => (
-//                 <button
-//                   onClick={() => setSize(item)}
-//                   className={`border py-2 px-4 bg-gray-100 rounded ${
-//                     item === size ? 'border-orange-500' : ''
-//                   }`}
-//                   key={index}
-//                 >
-//                   {item}
-//                 </button>
-//               ))}
-//             </div>
-//           </div>
-
-//           {/* Crumb Flavor */}
-//           <div className="flex flex-col gap-4 my-8">
-//             <p>Select Crumb Flavor:</p>
-//             <div className="flex gap-2 flex-wrap">
-//               {productData.crumbFlavor.map((item, index) => (
-//                 <button
-//                   onClick={() => setCrumbFlavor(item)}
-//                   className={`border py-2 px-4 bg-gray-100 rounded ${
-//                     item === crumbFlavor ? 'border-orange-500' : ''
-//                   }`}
-//                   key={index}
-//                 >
-//                   {item}
-//                 </button>
-//               ))}
-//             </div>
-//           </div>
-
-//           {/* Add to Cart - BUTTON */}
-//           <button className="bg-black text-white px-8 py-3 text-sm active:bg-gray-700 rounded">
-//             ADD TO CART
-//           </button>
-
-//           {/* POLICIES */}
-//           <hr className="mt-8 sm:w-4/5" />
-//           <div className="text-sm text-gray-500 mt-5 flex flex-col gap-1">
-//             <p>-Made with Fresh & High Quality Products</p>
-//             <p>-No Exchange/ No Refund Policy</p>
-//           </div>
-//         </div>
-//       </div>
-
-//       {/* Product Details & REVIEW */}
-//       <div className="mt-20">
-//         {/* Headings - Description & Reviews */}
-//         <div className="flex">
-//           <b className="border px-5 py-3 text-sm rounded mr-1">Product Details</b>
-//           <p className="border px-5 py-3 text-sm rounded"> Reviews (122)</p>
-//         </div>
-
-//         {/* Description Box */}
-//         <div className="flex flex-col gap-3 border px-5 py-5 text-xs text-gray-600 rounded mt-1">
-//           {/* Product Details */}
-//           <div>
-//             <h2 className="font-semibold text-gray-800 text-sm">
-//               Product Details:
-//             </h2>
-//             <hr />
-//             <ul className="list-disc list-inside space-y-1 mt-2">
-//               <li>
-//                 <span className="font-medium text-gray-700">Cake Flavour:</span>{' '}
-//                 {productData.flavor}
-//               </li>
-//               <li>
-//                 <span className="font-medium text-gray-700">Type of Cake:</span>{' '}
-//                 Cream
-//               </li>
-//               <li>
-//                 <span className="font-medium text-gray-700">Portion Qty:</span>{' '}
-//                 16
-//               </li>
-//               <li>
-//                 <span className="font-medium text-gray-700">Weight:</span> 2 Kg
-//               </li>
-//               <li>
-//                 <span className="font-medium text-gray-700">Shape:</span> Round
-//               </li>
-//               <li>
-//                 <span className="font-medium text-gray-700">Serves:</span> 18-20
-//                 People
-//               </li>
-//             </ul>
-//           </div>
-
-//           {/* Allergens */}
-//           <div>
-//             <h2 className="font-semibold text-gray-800 text-sm mt-3">
-//               Allergens:
-//             </h2>
-//             <hr />
-//             <p className="mt-2">{productData.Allergens}</p>
-//           </div>
-
-//           {/* Delivery Information */}
-//           <div>
-//             <h2 className="font-semibold text-gray-800 text-sm mt-3">
-//               Delivery Information:
-//             </h2>
-//             <hr />
-//             <ul className="list-disc list-inside space-y-1 mt-2">
-//               <li>
-//                 All orders are delivered via Ferns N Petals
-//                 temperature-controlled delivery vans.
-//               </li>
-//               <li>
-//                 Your cake will arrive beautifully fresh for your occasion. We
-//                 recommend storing it in the refrigerator before consumption.
-//               </li>
-//               <li>
-//                 We recommend opening the box upon handover and before our
-//                 delivery executive leaves.
-//               </li>
-//             </ul>
-//           </div>
-
-//           {/* Care Instructions */}
-//           <div>
-//             <h2 className="font-semibold text-gray-800 text-sm mt-3">
-//               Care Instructions:
-//             </h2>
-//             <hr />
-//             <ul className="list-disc list-inside space-y-1 mt-2">
-//               <li>Upon receiving the cake, refrigerate it immediately.</li>
-//               <li>
-//                 Cream cake should be kept at room temperature for some time to
-//                 develop the best flavour and texture before consumption.
-//               </li>
-//               <li>
-//                 Slice and serve the cake at room temperature and ensure it is
-//                 not exposed to heat.
-//               </li>
-//               <li>
-//                 Keep cakes away from direct sunlight, moisture, and heat, as
-//                 they may fade or melt.
-//               </li>
-//               <li>Avoid keeping the cake on top of any electronic items.</li>
-//               <li>Store leftover cake in the refrigerator if not in use.</li>
-//               <li>The cake should be consumed within 48 hours.</li>
-//             </ul>
-//           </div>
-
-//           <p className="font-semibold text-gray-700 text-center mt-3 text-sm">
-//             🎂 Enjoy your cake! 🎂
-//           </p>
-//         </div>
-//       </div>
-
-//       {/* RELATED Products */}
-//       <RelatedProducts
-//         category={productData.category}
-//         subCategory={productData.subCategory}
-//       />
-//     </div>
-//   ) : (
-//     <div className="opacity-0"> </div>
-//   );
-// };
-
-// export default Product;
-
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { ShopContext } from '../context/ShopContext';
 import RelatedProducts from '../components/RelatedProducts';
 import ProductReviews from '../components/ProductReviews';
-import { ProductSkeleton, ProductReviewsSkeleton, LoadingSpinner } from '../components/LoadingSkeletons';
+import { ProductSkeleton, ProductReviewsSkeleton } from '../components/LoadingSkeletons';
 import { assets } from '../assets/assets';
+import { gsap } from 'gsap';
 
 const Product = () => {
   const { products, currency, addToCart } = useContext(ShopContext);
   const { productId } = useParams();
   const [productData, setProductData] = useState(null);
   const [image, setImage] = useState('');
-  const [size, setSize] = useState(''); // no default selection
-  const [shape, setShape] = useState(''); // no default selection
-  const [crumbFlavor, setCrumbFlavor] = useState(''); // no default selection
+  const [size, setSize] = useState('');
+  const [shape, setShape] = useState('');
+  const [crumbFlavor, setCrumbFlavor] = useState('');
   const [isEggless, setIsEggless] = useState(false);
   const [servingSize, setServingSize] = useState('');
   const [averageRating, setAverageRating] = useState(0);
   const [numReviews, setNumReviews] = useState(0);
+  const [activeTab, setActiveTab] = useState('details');
   const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
+
+  const pageRef = useRef(null);
+  const imageRef = useRef(null);
+  const infoRef = useRef(null);
 
   const fetchProductData = async () => {
     const item = products.find((p) => p._id === productId);
@@ -333,25 +50,22 @@ const Product = () => {
   };
 
   useEffect(() => {
-    if (size && productData && productData.sizes && productData.sizes[size]) {
+    if (size && productData?.sizes?.[size]) {
       setServingSize(productData.sizes[size].serves);
     }
   }, [size, productData]);
 
   const handleSizeSelect = (selectedSize) => {
     setSize(selectedSize);
-    if (productData && productData.sizes && productData.sizes[selectedSize]) {
+    if (productData?.sizes?.[selectedSize]) {
       setServingSize(productData.sizes[selectedSize].serves);
     } else {
       setServingSize('');
     }
   };
 
-  const handleEgglessChange = () => {
-    setIsEggless(!isEggless);
-  };
+  const handleEgglessChange = () => setIsEggless(!isEggless);
 
-  // Fetch product reviews/rating
   const fetchProductRating = async () => {
     try {
       const response = await fetch(`${backendURL}/api/product/${productId}/reviews`);
@@ -370,71 +84,99 @@ const Product = () => {
     fetchProductRating();
   }, [productId, products]);
 
-  // Update allergens based on isEggless selection
+  // GSAP entrance animation
+  useEffect(() => {
+    if (productData && pageRef.current && imageRef.current && infoRef.current) {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.fromTo(imageRef.current,
+        { opacity: 0, x: -30 },
+        { opacity: 1, x: 0, duration: 0.7 }
+      ).fromTo(infoRef.current.children,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, stagger: 0.08, duration: 0.6 },
+        '-=0.4'
+      );
+    }
+  }, [productData]);
+
   const allergens = typeof productData?.Allergens === 'string' ? productData.Allergens : '';
   const updatedAllergens = isEggless ? allergens.replace(/Egg,?\s*/i, '') : allergens;
 
-  // Show skeleton while loading product data
   if (!productData) {
     return (
-      <div className="py-8">
-        <div className="flex gap-12 sm:gap-12 flex-col sm:flex-row">
-          <div className="flex-1 flex flex-col-reverse gap-3 sm:flex-row">
-            <div className="flex sm:flex-col overflow-x-auto sm:overflow-y-scroll justify-between sm:justify-normal sm:w-[18.7%] w-full">
-              <ProductSkeleton />
-            </div>
-            <div className="w-full sm:w-[80%] rounded">
-              <ProductSkeleton />
-            </div>
-          </div>
-          <div className="flex-1">
-            <ProductSkeleton />
-          </div>
-        </div>
-        <div className="mt-20">
-          <div className="border px-5 py-5 rounded">
-            <ProductReviewsSkeleton />
-          </div>
+      <div className="pt-32 pb-24 max-w-7xl mx-auto px-6 md:px-12">
+        <div className="flex gap-12 sm:gap-16 flex-col sm:flex-row">
+          <div className="flex-1"><ProductSkeleton /></div>
+          <div className="flex-1"><ProductSkeleton /></div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="py-8 transition-opacity ease-in duration-500 opacity-100">
-      {/* Product Data  */}
-      <div className="flex gap-12 sm:gap-12 flex-col sm:flex-row">
-        {/*  Product IMAGES - ALL  */}
-        <div className="flex-1 flex flex-col-reverse gap-3 sm:flex-row">
-          {/* Product IMAGES - SMALL */}
-          <div className="flex sm:flex-col overflow-x-auto sm:overflow-y-scroll justify-between sm:justify-normal sm:w-[18.7%] w-full">
-            {/* {
-              productData.image.map((item, index)=>( 
-                <img onCLick={()=>setImgae(item)} src={item} key={index} className='w-[24%] sm:w-full sm:mb-3 flex-shrink-0 cursor-pointer rounded' alt='AltImages'/>
-              ))
-            } */}
-          </div>
+    <div ref={pageRef} className="pt-32 pb-24 max-w-7xl mx-auto px-6 md:px-12 transition-opacity ease-in duration-500 opacity-100">
+      
+      {/* ── Breadcrumb ── */}
+      <nav className="flex items-center gap-2 text-xs text-ink/40 font-light mb-12 uppercase tracking-widest">
+        <a href="/" className="hover:text-ink transition-colors">Home</a>
+        <span>/</span>
+        <a href="/shop" className="hover:text-ink transition-colors">Shop</a>
+        <span>/</span>
+        <span className="text-ink/70">{productData.name}</span>
+      </nav>
 
-          {/* Product IMAGE - MAIN */}
-          <div className="w-full sm:w-[80%] rounded">
-            {/* <img className="w-full h-auto" src={image} alt="MainImage" /> */}
-            <img className="w-full h-auto" src={image} alt="MainImage" />
+      {/* ── Main Product Split ── */}
+      <div className="flex gap-12 lg:gap-20 flex-col lg:flex-row items-start">
+        
+        {/* LEFT — Image Frame */}
+        <div ref={imageRef} className="w-full lg:w-[48%] flex-shrink-0">
+          <div className="relative w-full aspect-[4/5] rounded-[2.5rem] bg-[#FAF8F5] border border-ink/5 overflow-hidden shadow-[0_20px_80px_rgba(38,28,20,0.07)] flex items-center justify-center p-6 group">
+            {/* Ambient glow */}
+            <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-warm-rose/5 rounded-[2.5rem] pointer-events-none" />
+            
+            <img
+              className="w-full h-full object-contain rounded-2xl transition-transform duration-700 ease-out group-hover:scale-[1.04] z-10 relative"
+              src={image}
+              alt={productData.name}
+            />
+
+            {/* Floating badge — Bestseller */}
+            {productData.bestseller && (
+              <div className="absolute top-6 left-6 bg-[#1c120a]/80 backdrop-blur-md text-accent text-[9px] font-bold uppercase tracking-[0.25em] px-4 py-2 rounded-full z-20">
+                ★ Signature Best
+              </div>
+            )}
+
+            {/* Floating badge — Eggless */}
+            {productData.isEggless && (
+              <div className="absolute top-6 right-6 bg-white/80 backdrop-blur-md text-green-700 border border-green-200 text-[9px] font-bold uppercase tracking-[0.2em] px-4 py-2 rounded-full flex items-center gap-1.5 z-20">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-600 animate-ping" />
+                Eggless
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Product INFO */}
-        <div className="flex-1 lg:pl-10">
-          {/* Product - NAME */}
-          <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-ink mt-2">{productData.name}</h1>
+        {/* RIGHT — Product Info */}
+        <div ref={infoRef} className="flex-1 flex flex-col gap-0">
+          
+          {/* Category tag */}
+          <span className="text-[10px] uppercase tracking-[0.35em] text-ink/40 font-semibold">
+            {productData.category} · Signature Collection
+          </span>
 
-          {/* STARS & Review COUNT */}
-          <div className="flex items-center gap-1 mt-4">
-            {/* STARS */}
+          {/* Product Name */}
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-light tracking-tight text-ink leading-[1.05] mt-3">
+            {productData.name}
+          </h1>
+
+          {/* Stars & Reviews */}
+          <div className="flex items-center gap-3 mt-5">
             <div className="flex gap-1">
               {[1, 2, 3, 4, 5].map((star) => (
                 <svg
                   key={star}
-                  className={`w-5 h-5 ${star <= Math.round(averageRating) ? 'text-ink' : 'text-gray-200'}`}
+                  className={`w-4 h-4 ${star <= Math.round(averageRating) ? 'text-accent' : 'text-ink/15'}`}
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >
@@ -442,73 +184,83 @@ const Product = () => {
                 </svg>
               ))}
             </div>
-
-            {/* Review COUNT */}
-            <p className="pl-3 text-sm font-medium text-ink/60">
-              {averageRating > 0 ? `${averageRating.toFixed(1)} ` : ''}({numReviews} {numReviews === 1 ? 'review' : 'reviews'})
-            </p>
+            <span className="text-sm font-light text-ink/50">
+              {averageRating > 0 ? `${averageRating.toFixed(1)} · ` : ''}{numReviews} {numReviews === 1 ? 'review' : 'reviews'}
+            </span>
           </div>
 
-          {/* Products - Currency & Price */}
-          <p className="mt-8 text-4xl font-serif text-ink">
-            {currency}
-            {productData.sizes[size]?.price || productData.price}
-          </p>
+          {/* Price */}
+          <div className="mt-8 flex items-baseline gap-3">
+            <p className="text-4xl sm:text-5xl font-serif font-light text-ink">
+              {currency}{(productData.sizes?.[size]?.price || productData.price || 0).toLocaleString()}
+            </p>
+            {size && productData.sizes?.[size]?.serves && (
+              <span className="text-sm text-ink/50 font-light">· Serves {productData.sizes[size].serves}</span>
+            )}
+          </div>
 
-          {/* Products - Description */}
-          <p className="mt-6 text-ink/70 leading-relaxed font-light md:w-4/5 text-lg">
+          {/* Description */}
+          <p className="mt-6 text-ink/60 leading-relaxed font-light text-base md:text-lg max-w-xl">
             {productData.description}
           </p>
 
-          {/* Is Eggless */}
-          <div className="mt-8 flex items-center gap-3">
-            <input
-              type="checkbox"
-              id="eggless-option"
-              checked={isEggless}
-              onChange={handleEgglessChange}
-              className="w-5 h-5 rounded border-gray-300 text-ink focus:ring-ink"
-            />
-            <label htmlFor="eggless-option" className="text-ink font-medium select-none cursor-pointer">
+          {/* Divider */}
+          <div className="w-full h-px bg-ink/8 my-8" />
+
+          {/* Eggless toggle */}
+          <div className="flex items-center gap-4">
+            <button
+              onClick={handleEgglessChange}
+              className={`relative w-12 h-6 rounded-full transition-all duration-300 ${isEggless ? 'bg-green-500' : 'bg-ink/15'}`}
+            >
+              <span className={`absolute top-1 w-4 h-4 rounded-full bg-white shadow transition-all duration-300 ${isEggless ? 'left-7' : 'left-1'}`} />
+            </button>
+            <label className="text-sm font-medium text-ink cursor-pointer select-none" onClick={handleEgglessChange}>
               Make it Eggless
             </label>
           </div>
 
           {/* Sizes */}
-          <div className="flex flex-col gap-4 my-8">
-            <p className="text-sm font-medium text-ink/70 uppercase tracking-widest">Pick An Upgrade</p>
-            <div className="flex gap-3 flex-wrap">
-              {productData.sizes &&
-                Object.keys(productData.sizes).map((key, index) => (
+          {productData.sizes && Object.keys(productData.sizes).length > 0 && (
+            <div className="flex flex-col gap-4 mt-8">
+              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-ink/50">Select Weight</p>
+              <div className="flex gap-3 flex-wrap">
+                {Object.keys(productData.sizes).map((key, index) => (
                   <button
-                    onClick={() => handleSizeSelect(key)}
-                    className={`px-6 py-2.5 rounded-xl border text-sm font-medium transition-all ${
-                      key === size 
-                        ? 'border-ink bg-ink text-white shadow-md' 
-                        : 'border-ink/10 bg-white text-ink hover:border-ink/30 hover:bg-ink/5'
-                    }`}
                     key={index}
+                    onClick={() => handleSizeSelect(key)}
+                    className={`px-6 py-3 rounded-2xl border text-sm font-medium transition-all duration-300 ${
+                      key === size
+                        ? 'border-accent bg-accent/10 text-ink shadow-sm shadow-accent/10'
+                        : 'border-ink/10 bg-white/60 text-ink/70 hover:border-ink/25 hover:bg-white hover:text-ink'
+                    }`}
                   >
                     {key}
+                    {productData.sizes[key]?.price && (
+                      <span className="ml-2 text-xs text-ink/50 font-light">
+                        {currency}{Number(productData.sizes[key].price).toLocaleString()}
+                      </span>
+                    )}
                   </button>
                 ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Crumb Flavor */}
           {productData.crumbFlavor && productData.crumbFlavor.length > 0 && (
-            <div className="flex flex-col gap-4 my-8">
-              <p className="text-sm font-medium text-ink/70 uppercase tracking-widest">Select Crumb Flavor</p>
+            <div className="flex flex-col gap-4 mt-6">
+              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-ink/50">Crumb Flavour</p>
               <div className="flex gap-3 flex-wrap">
                 {productData.crumbFlavor.map((item, index) => (
                   <button
-                    onClick={() => setCrumbFlavor(item)}
-                    className={`px-6 py-2.5 rounded-xl border text-sm font-medium transition-all ${
-                      item === crumbFlavor 
-                        ? 'border-ink bg-ink text-white shadow-md' 
-                        : 'border-ink/10 bg-white text-ink hover:border-ink/30 hover:bg-ink/5'
-                    }`}
                     key={index}
+                    onClick={() => setCrumbFlavor(item)}
+                    className={`px-6 py-3 rounded-2xl border text-sm font-medium transition-all duration-300 ${
+                      item === crumbFlavor
+                        ? 'border-accent bg-accent/10 text-ink shadow-sm'
+                        : 'border-ink/10 bg-white/60 text-ink/70 hover:border-ink/25 hover:bg-white hover:text-ink'
+                    }`}
                   >
                     {item}
                   </button>
@@ -517,20 +269,20 @@ const Product = () => {
             </div>
           )}
 
-          {/* Select Shape */}
+          {/* Shape */}
           {productData.shape && productData.shape.length > 0 && (
-            <div className="flex flex-col gap-4 my-8">
-              <p className="text-sm font-medium text-ink/70 uppercase tracking-widest">Select Shape</p>
+            <div className="flex flex-col gap-4 mt-6">
+              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-ink/50">Shape</p>
               <div className="flex gap-3 flex-wrap">
                 {productData.shape.map((item, index) => (
                   <button
-                    onClick={() => setShape(item)}
-                    className={`px-6 py-2.5 rounded-xl border text-sm font-medium transition-all ${
-                      item === shape 
-                        ? 'border-ink bg-ink text-white shadow-md' 
-                        : 'border-ink/10 bg-white text-ink hover:border-ink/30 hover:bg-ink/5'
-                    }`}
                     key={index}
+                    onClick={() => setShape(item)}
+                    className={`px-6 py-3 rounded-2xl border text-sm font-medium transition-all duration-300 ${
+                      item === shape
+                        ? 'border-accent bg-accent/10 text-ink shadow-sm'
+                        : 'border-ink/10 bg-white/60 text-ink/70 hover:border-ink/25 hover:bg-white hover:text-ink'
+                    }`}
                   >
                     {item}
                   </button>
@@ -539,136 +291,140 @@ const Product = () => {
             </div>
           )}
 
-          {/* Add to Cart - BUTTON */}
-          <button
-            onClick={() =>
-              addToCart(productData._id, isEggless, size, crumbFlavor, shape)
-            }
-            className="w-full sm:w-auto mt-6 bg-ink text-white px-10 py-4 text-base font-medium rounded-full shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all"
-          >
-            Add to Cart
-          </button>
+          {/* Add to Cart */}
+          <div className="flex flex-col sm:flex-row gap-4 mt-10">
+            <button
+              onClick={() => addToCart(productData._id, isEggless, size, crumbFlavor, shape)}
+              className="flex-1 sm:flex-none bg-[#1c120a] text-[#FAF8F5] hover:bg-accent hover:text-[#1c120a] px-12 py-4.5 text-[11px] font-bold rounded-full shadow-lg shadow-ink/10 hover:shadow-accent/20 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 uppercase tracking-widest"
+            >
+              Add to Cart
+            </button>
+            <button
+              onClick={() => window.location.href = '/contact'}
+              className="flex-1 sm:flex-none border border-ink/15 text-ink hover:bg-ink/5 px-10 py-4.5 text-[11px] font-bold rounded-full transition-all duration-300 uppercase tracking-widest"
+            >
+              Custom Order
+            </button>
+          </div>
 
-          {/* POLICIES */}
-          <hr className="mt-8 sm:w-4/5" />
-          <div className="text-sm text-gray-500 mt-5 flex flex-col gap-1">
-            <p>-Made with Fresh & High Quality Products</p>
-            <p>-No Exchange/ No Refund Policy</p>
+          {/* Fine policies note */}
+          <div className="mt-8 flex flex-col gap-2 text-sm text-ink/40 font-light border-t border-ink/5 pt-6">
+            <span className="flex items-center gap-2">
+              <span className="text-green-500">✓</span> Made with fresh & premium ingredients
+            </span>
+            <span className="flex items-center gap-2">
+              <span className="text-amber-500">◆</span> No exchange / no refund policy
+            </span>
           </div>
         </div>
       </div>
 
-      {/* Product Details & REVIEW */}
-      <div className="mt-24 max-w-5xl mx-auto">
-        {/* Headings - Description & Reviews */}
-        <div className="flex flex-wrap gap-4 mb-8 border-b border-ink/10 pb-4">
-          <b className="text-xl font-serif tracking-tight text-ink pb-2 border-b-2 border-ink cursor-pointer">
-            Product Details
-          </b>
-          <b className="text-xl font-serif tracking-tight text-ink/40 pb-2 cursor-pointer hover:text-ink/70 transition-colors">
-            Reviews
-          </b>
-        </div>
-
-        {/* Reviews Section */}
-        <div className="border border-ink/5 bg-mist/20 px-8 py-8 rounded-2xl mt-1 mb-10 shadow-sm">
-          <ProductReviews productId={productId} />
-        </div>
-
-        {/* Description Box */}
-        <div className="flex flex-col gap-8 border border-ink/5 bg-white px-8 py-10 rounded-2xl shadow-sm">
-          {/* Product Details */}
-          <div>
-            <h2 className="font-serif text-xl text-ink tracking-tight mb-4">
-              Overview
-            </h2>
-            <ul className="space-y-3 text-ink/70 font-light">
-              <li className="flex items-center">
-                <span className="font-medium text-ink w-32">Type:</span>{' '}
-                {productData.category}
-              </li>
-              <li className="flex items-center">
-                <span className="font-medium text-ink w-32">Flavour:</span>{' '}
-                {productData.flavour}
-              </li>
-              <li className="flex items-center">
-                <span className="font-medium text-ink w-32">Portion Qty:</span>{' '}
-                {productData.sizes[size]?.portion || '-'}
-              </li>
-              <li className="flex items-center">
-                <span className="font-medium text-ink w-32">Weight:</span>{' '}
-                {productData.sizes[size]?.weight || '-'}
-              </li>
-              {shape && (
-                <li className="flex items-center">
-                  <span className="font-medium text-ink w-32">Shape:</span>{' '}
-                  {shape}
-                </li>
+      {/* ── Product Details & Reviews Tabs ── */}
+      <div className="mt-24 max-w-5xl">
+        
+        {/* Tab navigation */}
+        <div className="flex gap-8 border-b border-ink/8 mb-10">
+          {['details', 'reviews'].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`pb-4 text-sm font-semibold uppercase tracking-widest transition-all duration-300 relative ${
+                activeTab === tab ? 'text-ink' : 'text-ink/40 hover:text-ink/70'
+              }`}
+            >
+              {tab === 'details' ? 'Product Details' : `Reviews (${numReviews})`}
+              {activeTab === tab && (
+                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-ink rounded-full" />
               )}
-              <li className="flex items-center">
-                <span className="font-medium text-ink w-32">Serves:</span>{' '}
-                {servingSize || '-'}
-              </li>
-            </ul>
-          </div>
-
-          {/* Allergens */}
-          <div>
-            <h2 className="font-serif text-xl text-ink tracking-tight mb-4">
-              Allergens
-            </h2>
-            <p className="text-ink/70 font-light leading-relaxed">{updatedAllergens || 'None specified'}</p>
-          </div>
-
-          {/* Delivery Information */}
-          <div>
-            <h2 className="font-serif text-xl text-ink tracking-tight mb-4">
-              Delivery Information
-            </h2>
-            <ul className="list-disc list-inside space-y-2 text-ink/70 font-light leading-relaxed">
-              <li>
-                Your cake will arrive beautifully fresh for your occasion. We
-                recommend storing it in the refrigerator before consumption.
-              </li>
-              <li>
-                We recommend opening the box upon handover and before our
-                delivery executive leaves.
-              </li>
-            </ul>
-          </div>
-
-          {/* Care Instructions */}
-          <div>
-            <h2 className="font-serif text-xl text-ink tracking-tight mb-4">
-              Care Instructions
-            </h2>
-            <ul className="list-disc list-inside space-y-2 text-ink/70 font-light leading-relaxed">
-              <li>Upon receiving the cake, refrigerate it immediately.</li>
-              <li>
-                Cream cake should be kept at room temperature for some time to
-                develop the best flavour and texture before consumption.
-              </li>
-              <li>
-                Slice and serve the cake at room temperature and ensure it is
-                not exposed to heat.
-              </li>
-              <li>
-                Keep cakes away from direct sunlight, moisture, and heat, as
-                they may fade or melt.
-              </li>
-              <li>Avoid keeping the cake on top of any electronic items.</li>
-              <li>Store leftover cake in the refrigerator if not in use.</li>
-              <li>The cake should be consumed within 48 hours.</li>
-            </ul>
-          </div>
-
-          <p className="font-serif text-ink text-center mt-6 text-xl tracking-tight">
-            Enjoy your cake!
-          </p>
+            </button>
+          ))}
         </div>
+
+        {/* Reviews panel */}
+        {activeTab === 'reviews' && (
+          <div className="border border-ink/5 bg-[#FAF8F5] px-8 py-8 rounded-3xl shadow-sm mb-10">
+            <ProductReviews productId={productId} />
+          </div>
+        )}
+
+        {/* Details panel */}
+        {activeTab === 'details' && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            
+            {/* Overview card */}
+            <div className="bg-white border border-ink/5 rounded-3xl p-8 shadow-sm">
+              <h2 className="font-serif text-2xl text-ink tracking-tight mb-6 flex items-center gap-3">
+                <span className="w-1 h-6 bg-accent rounded-full" />
+                Overview
+              </h2>
+              <ul className="space-y-4">
+                {[
+                  { label: 'Type', value: productData.category },
+                  { label: 'Flavour', value: productData.flavour || productData.subCategory },
+                  { label: 'Portions', value: productData.sizes?.[size]?.portion || '—' },
+                  { label: 'Weight', value: productData.sizes?.[size]?.weight || size || '—' },
+                  { label: 'Shape', value: shape || '—' },
+                  { label: 'Serves', value: servingSize || '—' },
+                ].map(({ label, value }) => (
+                  <li key={label} className="flex items-center gap-0">
+                    <span className="font-medium text-ink w-28 text-sm shrink-0">{label}</span>
+                    <span className="w-px h-4 bg-ink/10 mx-4" />
+                    <span className="text-ink/60 text-sm font-light">{value}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Allergens card */}
+            <div className="bg-white border border-ink/5 rounded-3xl p-8 shadow-sm">
+              <h2 className="font-serif text-2xl text-ink tracking-tight mb-6 flex items-center gap-3">
+                <span className="w-1 h-6 bg-warm-rose rounded-full" />
+                Allergens
+              </h2>
+              <p className="text-ink/60 font-light leading-relaxed text-sm">
+                {updatedAllergens || 'None specified'}
+              </p>
+
+              <h2 className="font-serif text-2xl text-ink tracking-tight mt-8 mb-6 flex items-center gap-3">
+                <span className="w-1 h-6 bg-green-400 rounded-full" />
+                Delivery
+              </h2>
+              <ul className="space-y-3 text-ink/60 font-light text-sm">
+                <li>Your cake arrives beautifully fresh for your occasion.</li>
+                <li>Store in the refrigerator. Open box upon handover.</li>
+              </ul>
+            </div>
+
+            {/* Care Instructions — full width */}
+            <div className="bg-white border border-ink/5 rounded-3xl p-8 shadow-sm sm:col-span-2">
+              <h2 className="font-serif text-2xl text-ink tracking-tight mb-6 flex items-center gap-3">
+                <span className="w-1 h-6 bg-blue-300 rounded-full" />
+                Care Instructions
+              </h2>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-ink/60 font-light text-sm list-none">
+                {[
+                  'Refrigerate immediately upon receiving.',
+                  'Serve at room temperature for best flavor.',
+                  'Keep away from direct sunlight and heat.',
+                  'Avoid placing on electronic items.',
+                  'Consume within 48 hours of delivery.',
+                  'Store leftovers in refrigerator.'
+                ].map((tip, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="mt-1 w-4 h-4 rounded-full border border-ink/15 flex-shrink-0 flex items-center justify-center text-[9px] font-bold text-ink/40">{i + 1}</span>
+                    {tip}
+                  </li>
+                ))}
+              </ul>
+              <p className="font-serif text-ink/60 text-center mt-8 text-lg tracking-tight">
+                Enjoy your cake ✨
+              </p>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* RELATED Products */}
+      {/* ── Related Products ── */}
       <RelatedProducts
         category={productData.category}
         subCategory={productData.subCategory}

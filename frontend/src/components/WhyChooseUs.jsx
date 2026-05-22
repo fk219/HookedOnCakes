@@ -9,13 +9,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Constants for styles
 const STYLES = {
-  container: 'py-24 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto',
-  titleWrapper: 'flex justify-center mb-12',
-  grid: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto',
-  card: 'flex flex-col items-center text-center p-8 bg-white rounded-2xl border border-ink/5 shadow-sm transition-all',
-  image: 'w-14 h-14 mb-6 object-contain opacity-80',
-  cardTitle: 'font-serif text-xl tracking-tight text-ink mb-3',
-  cardDescription: 'text-ink/60 font-light text-sm md:text-base leading-relaxed',
+  container: 'py-16 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto',
+  titleWrapper: 'flex justify-center mb-16',
+  grid: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto',
+  card: 'flex flex-col items-center text-center p-10 bg-white rounded-[2.5rem] border border-ink/5 shadow-[0_6px_30px_rgba(0,0,0,0.01)] transition-all duration-500',
+  image: 'w-16 h-16 mb-8 object-contain opacity-95 transition-transform duration-500',
+  cardTitle: 'font-serif text-2xl tracking-tight text-ink mb-4',
+  cardDescription: 'text-ink/50 font-light text-sm sm:text-base leading-relaxed',
 };
 
 // Data for the section

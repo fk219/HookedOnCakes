@@ -17,7 +17,7 @@ import { ProductGridSkeleton } from '../components/LoadingSkeletons';
 
 // Centralized styles with Tailwind and custom colors
 const STYLES = {
-  container: 'py-12 max-w-7xl mx-auto px-4 sm:px-6 md:px-8',
+  container: 'pt-32 pb-24 max-w-7xl mx-auto px-6 md:px-12',
   filterToggleBtn: 'flex items-center gap-2 px-6 py-2.5 rounded-full border border-ink/10 bg-white hover:bg-ink/5 transition shadow-sm font-light text-sm sm:text-base text-ink',
   
   // Drawer styles
@@ -35,7 +35,7 @@ const STYLES = {
   sortDropdown: 'absolute top-full right-0 mt-2 w-48 rounded-xl border border-ink/10 bg-white shadow-lg z-10 overflow-hidden',
   sortOption: 'flex items-center gap-2 px-4 py-3 hover:bg-ink/5 cursor-pointer transition font-light text-sm',
   
-  productGrid: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8',
+  productGrid: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-16',
   noProductsMessage: 'text-center text-ink/50 py-20 text-lg font-light',
   checkbox: 'form-checkbox text-ink border-ink/20 focus:ring-ink h-4 w-4 rounded transition-colors'
 };
@@ -392,14 +392,14 @@ const Shop = () => {
     if (productGridRef.current && filteredProducts.length > 0) {
       gsap.fromTo(
         productGridRef.current.children,
-        { opacity: 0, y: 20, scale: 0.95 },
+        { opacity: 0, y: 15, scale: 0.97 },
         { 
           opacity: 1, 
           y: 0, 
           scale: 1, 
-          duration: 0.8, 
-          stagger: 0.15, 
-          ease: 'elastic.out(1, 0.75)' 
+          duration: 0.4, 
+          stagger: 0.04, 
+          ease: 'power3.out' 
         }
       );
     }
@@ -454,6 +454,8 @@ const Shop = () => {
                 name={item.name}
                 image={item.image}
                 price={item.price}
+                isEggless={item.isEggless}
+                bestseller={item.bestseller}
               />
             ))}
           </div>

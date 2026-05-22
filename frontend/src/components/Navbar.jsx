@@ -5,7 +5,7 @@ import { FaSearch, FaUser, FaShoppingCart, FaBars, FaHome, FaShoppingBag, FaInfo
 import { assets } from '../assets/assets';
 // Constants for styles (kept simple)
 const STYLES = {
-  container: 'fixed left-1/2 top-4 -translate-x-1/2 z-40 w-[92%] max-w-6xl rounded-2xl border border-ink/5 bg-white/80 px-6 py-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-md transition-all hover:bg-white/90 flex items-center justify-between',
+  container: 'fixed left-1/2 top-6 -translate-x-1/2 z-40 w-[95%] max-w-[1400px] rounded-full border border-white/20 bg-white/60 px-8 py-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.03)] backdrop-blur-xl transition-all duration-300 hover:bg-white/80 flex items-center justify-between',
   logo: 'h-8 w-auto transition-transform duration-300 hover:scale-[1.02]',
   navList: 'hidden sm:flex items-center gap-1 text-sm font-medium text-ink/70',
   navLinkBase: 'px-4 py-2 rounded-full transition-all duration-300',

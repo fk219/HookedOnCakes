@@ -115,49 +115,49 @@ const OrderManagement = () => {
   const getStatusColor = (status) => {
     switch (status) {
       case 'Order Placed':
-        return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200';
+        return 'bg-[#EAF2EE] text-[#15803D] border border-[#D1E7DD] font-semibold rounded-full';
       case 'Packing':
-        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200';
+        return 'bg-[#FDF6ED] text-[#B45309] border border-[#FBE3CC] font-semibold rounded-full';
       case 'Shipped':
-        return 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200';
+        return 'bg-indigo-50 text-indigo-700 border border-indigo-100 font-semibold rounded-full';
       case 'Out for delivery':
-        return 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200';
+        return 'bg-orange-50 text-orange-700 border border-orange-100 font-semibold rounded-full';
       case 'Delivered':
-        return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200';
+        return 'bg-emerald-50 text-emerald-700 border border-emerald-100 font-semibold rounded-full';
       default:
-        return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200';
+        return 'bg-mist/50 text-ink/60 border border-ink/5 font-semibold rounded-full';
     }
   };
 
   const getPaymentStatusColor = (status) => {
     switch (status) {
       case 'Paid':
-        return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200';
+        return 'bg-[#EAF2EE] text-[#15803D] border border-[#D1E7DD] font-semibold rounded-full';
       case 'Pending':
-        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200';
+        return 'bg-[#FDF6ED] text-[#B45309] border border-[#FBE3CC] font-semibold rounded-full';
       case 'Failed':
-        return 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200';
+        return 'bg-red-50 text-red-700 border border-red-200/50 font-semibold rounded-full';
       case 'Refunded':
-        return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200';
+        return 'bg-mist text-ink/60 border border-ink/5 font-semibold rounded-full';
       default:
-        return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200';
+        return 'bg-mist text-ink/60 border border-ink/5 font-semibold rounded-full';
     }
   };
 
   const getStatusIcon = (status) => {
     switch (status) {
       case 'Order Placed':
-        return <FiClock className="w-4 h-4" />;
+        return <FiClock className="w-3.5 h-3.5" />;
       case 'Packing':
-        return <FiPackage className="w-4 h-4" />;
+        return <FiPackage className="w-3.5 h-3.5" />;
       case 'Shipped':
-        return <FiTruck className="w-4 h-4" />;
+        return <FiTruck className="w-3.5 h-3.5" />;
       case 'Out for delivery':
-        return <FiTruck className="w-4 h-4" />;
+        return <FiTruck className="w-3.5 h-3.5" />;
       case 'Delivered':
-        return <FiCheck className="w-4 h-4" />;
+        return <FiCheck className="w-3.5 h-3.5" />;
       default:
-        return <FiClock className="w-4 h-4" />;
+        return <FiClock className="w-3.5 h-3.5" />;
     }
   };
 
@@ -169,101 +169,101 @@ const OrderManagement = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="order-management-card">
-        <h1 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
+      <div className="order-management-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
+        <h1 className="text-2xl font-bold text-ink mb-2">
           Order Management
         </h1>
-        <p className="text-gray-600 dark:text-gray-400">
+        <p className="text-ink/60">
           Manage and track all customer orders
         </p>
       </div>
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="order-management-card bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
+        <div className="order-management-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Orders</p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">{orders.length}</p>
+              <p className="text-sm font-semibold text-ink/60">Total Orders</p>
+              <p className="text-2xl font-bold text-ink mt-1">{orders.length}</p>
             </div>
-            <div className="p-3 rounded-full bg-blue-500">
-              <FiPackage className="text-white" size={24} />
+            <div className="p-3 rounded-xl bg-accent/10 text-accent">
+              <FiPackage size={24} />
             </div>
           </div>
         </div>
 
-        <div className="order-management-card bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
+        <div className="order-management-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Pending Orders</p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">
+              <p className="text-sm font-semibold text-ink/60">Pending Orders</p>
+              <p className="text-2xl font-bold text-ink mt-1 font-serif text-dark-choco">
                 {orders.filter(o => o.orderStatus !== 'Delivered').length}
               </p>
             </div>
-            <div className="p-3 rounded-full bg-yellow-500">
-              <FiClock className="text-white" size={24} />
+            <div className="p-3 rounded-xl bg-[#FDF6ED] text-[#B45309]">
+              <FiClock size={24} />
             </div>
           </div>
         </div>
 
-        <div className="order-management-card bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
+        <div className="order-management-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Delivered</p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">
+              <p className="text-sm font-semibold text-ink/60">Delivered</p>
+              <p className="text-2xl font-bold text-ink mt-1">
                 {orders.filter(o => o.orderStatus === 'Delivered').length}
               </p>
             </div>
-            <div className="p-3 rounded-full bg-green-500">
-              <FiCheck className="text-white" size={24} />
+            <div className="p-3 rounded-xl bg-[#EAF2EE] text-[#15803D]">
+              <FiCheck size={24} />
             </div>
           </div>
         </div>
 
-        <div className="order-management-card bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
+        <div className="order-management-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Revenue</p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                ${orders.reduce((sum, order) => sum + order.totalAmount, 0).toFixed(2)}
+              <p className="text-sm font-semibold text-ink/60">Total Revenue</p>
+              <p className="text-2xl font-bold text-ink mt-1 font-serif text-dark-choco">
+                ₹{orders.reduce((sum, order) => sum + order.totalAmount, 0).toFixed(2)}
               </p>
             </div>
-            <div className="p-3 rounded-full bg-purple-500">
-              <FiDollarSign className="text-white" size={24} />
+            <div className="p-3 rounded-xl bg-warm-rose/10 text-warm-rose">
+              <FiDollarSign size={24} />
             </div>
           </div>
         </div>
       </div>
 
       {/* Search and Filters */}
-      <div className="order-management-card bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
+      <div className="order-management-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
         <div className="flex flex-col lg:flex-row gap-4">
           <div className="relative flex-1">
-            <FiSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+            <FiSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink/40" />
             <input
               type="text"
               placeholder="Search orders by ID, customer name, or email..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="w-full pl-10 pr-4 py-2.5 border border-ink/10 rounded-xl bg-white text-ink placeholder-ink/40 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
             />
           </div>
           
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center"
+            className="px-4 py-2.5 border border-ink/10 rounded-xl bg-white text-ink hover:bg-mist/30 transition-all duration-300 flex items-center shadow-sm font-medium"
           >
-            <FiFilter className="mr-2" size={16} />
+            <FiFilter className="mr-2 text-accent" size={16} />
             Filters
           </button>
         </div>
 
         {showFilters && (
-          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-ink/5">
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="px-3 py-2.5 border border-ink/10 rounded-xl bg-white text-ink focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
             >
               <option value="">All Order Status</option>
               {orderStatuses.map(status => (
@@ -274,7 +274,7 @@ const OrderManagement = () => {
             <select
               value={filterPayment}
               onChange={(e) => setFilterPayment(e.target.value)}
-              className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="px-3 py-2.5 border border-ink/10 rounded-xl bg-white text-ink focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
             >
               <option value="">All Payment Status</option>
               {paymentStatuses.map(status => (
@@ -288,49 +288,49 @@ const OrderManagement = () => {
       {/* Orders List */}
       <div className="space-y-4">
         {filteredOrders.map((order) => (
-          <div key={order.id} className="order-management-card bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
+          <div key={order.id} className="order-management-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5 overflow-hidden transition-all duration-300 hover:shadow-md">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
               {/* Order Info */}
               <div className="flex items-start space-x-4">
-                <div className="p-3 bg-gray-100 dark:bg-gray-700 rounded-lg">
-                  <FiPackage className="text-gray-600 dark:text-gray-400" size={24} />
+                <div className="p-3 bg-mist/30 text-accent rounded-xl">
+                  <FiPackage size={24} />
                 </div>
                 
                 <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-2">
-                    <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
+                  <div className="flex flex-wrap items-center gap-3 mb-2">
+                    <h3 className="text-lg font-bold text-ink font-serif">
                       {order.id}
                     </h3>
-                    <span className={`px-2 py-1 text-xs font-medium rounded-full flex items-center gap-1 ${getStatusColor(order.orderStatus)}`}>
+                    <span className={`px-3 py-1 text-xs font-semibold rounded-full border shadow-sm flex items-center gap-1.5 ${getStatusColor(order.orderStatus)}`}>
                       {getStatusIcon(order.orderStatus)}
                       {order.orderStatus}
                     </span>
                   </div>
                   
-                  <div className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
-                    <p><strong>Customer:</strong> {order.customerName}</p>
-                    <p><strong>Email:</strong> {order.customerEmail}</p>
-                    <p><strong>Address:</strong> {order.customerAddress}</p>
-                    <p><strong>Items:</strong> {order.items.length} item(s)</p>
+                  <div className="space-y-1 text-sm text-ink/75 font-medium">
+                    <p><strong className="text-ink">Customer:</strong> {order.customerName}</p>
+                    <p><strong className="text-ink">Email:</strong> {order.customerEmail}</p>
+                    <p><strong className="text-ink">Address:</strong> {order.customerAddress}</p>
+                    <p><strong className="text-ink">Items:</strong> {order.items.length} item(s)</p>
                   </div>
                 </div>
               </div>
 
               {/* Order Details */}
               <div className="lg:text-right space-y-2">
-                <div className="flex lg:flex-col gap-2 lg:gap-1">
-                  <span className="text-2xl font-bold text-gray-900 dark:text-white">
-                    ${order.totalAmount.toFixed(2)}
+                <div className="flex lg:flex-col items-center lg:items-end gap-2 lg:gap-1">
+                  <span className="text-2xl font-bold text-dark-choco font-serif">
+                    ₹{order.totalAmount.toFixed(2)}
                   </span>
-                  <span className={`px-2 py-1 text-xs font-medium rounded-full ${getPaymentStatusColor(order.paymentStatus)}`}>
+                  <span className={`px-3 py-1 text-xs font-bold border shadow-sm ${getPaymentStatusColor(order.paymentStatus)}`}>
                     {order.paymentStatus}
                   </span>
                 </div>
                 
-                <div className="text-sm text-gray-600 dark:text-gray-400">
-                  <p><strong>Method:</strong> {order.paymentMethod}</p>
-                  <p><strong>Date:</strong> {order.orderDate}</p>
-                  <p><strong>Delivery:</strong> {order.deliveryDate}</p>
+                <div className="text-sm text-ink/70">
+                  <p><strong className="text-ink font-semibold">Method:</strong> {order.paymentMethod}</p>
+                  <p><strong className="text-ink font-semibold">Date:</strong> {order.orderDate}</p>
+                  <p><strong className="text-ink font-semibold">Delivery:</strong> {order.deliveryDate}</p>
                 </div>
               </div>
 
@@ -339,7 +339,7 @@ const OrderManagement = () => {
                 <select
                   value={order.orderStatus}
                   onChange={(e) => updateOrderStatus(order.id, e.target.value)}
-                  className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                  className="px-3 py-2 border border-ink/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent bg-white text-ink text-sm transition-all duration-300 shadow-sm font-semibold"
                 >
                   {orderStatuses.map(status => (
                     <option key={status} value={status}>{status}</option>
@@ -348,9 +348,9 @@ const OrderManagement = () => {
                 
                 <button
                   onClick={() => viewOrderDetails(order)}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center justify-center text-sm"
+                  className="px-4 py-2 bg-dark-choco hover:bg-accent text-white font-semibold rounded-xl flex items-center justify-center text-sm transition-all duration-300 shadow-sm shadow-dark-choco/10 hover:shadow-accent/20"
                 >
-                  <FiEye className="mr-1" size={14} />
+                  <FiEye className="mr-1.5" size={14} />
                   View Details
                 </button>
               </div>
@@ -360,8 +360,8 @@ const OrderManagement = () => {
       </div>
 
       {filteredOrders.length === 0 && (
-        <div className="order-management-card text-center py-12">
-          <p className="text-gray-500 dark:text-gray-400 text-lg">
+        <div className="order-management-card text-center py-12 bg-white rounded-[2rem] border border-ink/5 shadow-sm">
+          <p className="text-ink/60 text-lg">
             No orders found matching your criteria.
           </p>
         </div>
@@ -369,16 +369,16 @@ const OrderManagement = () => {
 
       {/* Order Details Modal */}
       {showOrderDetails && selectedOrder && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="p-6 border-b border-gray-200 dark:border-gray-700">
+        <div className="fixed inset-0 bg-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-[2.5rem] max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-ink/5 shadow-2xl product-list-card">
+            <div className="p-6 border-b border-ink/5">
               <div className="flex items-center justify-between">
-                <h3 className="text-xl font-semibold text-gray-800 dark:text-white">
+                <h3 className="text-xl font-bold text-ink font-serif">
                   Order Details - {selectedOrder.id}
                 </h3>
                 <button
                   onClick={() => setShowOrderDetails(false)}
-                  className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+                  className="text-ink/50 hover:text-ink w-8 h-8 rounded-full hover:bg-mist/30 transition-all duration-300 flex items-center justify-center text-lg font-bold"
                 >
                   ✕
                 </button>
@@ -388,20 +388,20 @@ const OrderManagement = () => {
             <div className="p-6 space-y-6">
               {/* Customer Information */}
               <div>
-                <h4 className="text-lg font-medium text-gray-800 dark:text-white mb-3">Customer Information</h4>
-                <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                <h4 className="text-lg font-bold text-ink font-serif mb-3">Customer Information</h4>
+                <div className="bg-mist/20 p-5 rounded-[1.5rem] border border-ink/5">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">Name</p>
-                      <p className="font-medium text-gray-900 dark:text-white">{selectedOrder.customerName}</p>
+                      <p className="text-sm text-ink/50">Name</p>
+                      <p className="font-bold text-ink">{selectedOrder.customerName}</p>
                     </div>
                     <div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">Email</p>
-                      <p className="font-medium text-gray-900 dark:text-white">{selectedOrder.customerEmail}</p>
+                      <p className="text-sm text-ink/50">Email</p>
+                      <p className="font-bold text-ink">{selectedOrder.customerEmail}</p>
                     </div>
                     <div className="md:col-span-2">
-                      <p className="text-sm text-gray-600 dark:text-gray-400">Address</p>
-                      <p className="font-medium text-gray-900 dark:text-white">{selectedOrder.customerAddress}</p>
+                      <p className="text-sm text-ink/50">Address</p>
+                      <p className="font-bold text-ink">{selectedOrder.customerAddress}</p>
                     </div>
                   </div>
                 </div>
@@ -409,27 +409,27 @@ const OrderManagement = () => {
 
               {/* Order Items */}
               <div>
-                <h4 className="text-lg font-medium text-gray-800 dark:text-white mb-3">Order Items</h4>
+                <h4 className="text-lg font-bold text-ink font-serif mb-3">Order Items</h4>
                 <div className="space-y-3">
                   {selectedOrder.items.map((item, index) => (
-                    <div key={index} className="flex items-center space-x-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                    <div key={index} className="flex items-center space-x-4 p-4 bg-mist/20 rounded-[1.5rem] border border-ink/5">
                       <img
                         src={item.image}
                         alt={item.name}
-                        className="w-16 h-16 object-cover rounded-lg"
+                        className="w-16 h-16 object-cover rounded-xl border border-ink/5"
                         loading="lazy"
                         onError={(e) => {
                           e.currentTarget.src = PLACEHOLDER_IMAGE;
                         }}
                       />
                       <div className="flex-1">
-                        <h5 className="font-medium text-gray-900 dark:text-white">{item.name}</h5>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                        <h5 className="font-bold text-ink">{item.name}</h5>
+                        <p className="text-sm text-ink/60 font-semibold">
                           Size: {item.size} • Quantity: {item.quantity}
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="font-medium text-gray-900 dark:text-white">${item.price.toFixed(2)}</p>
+                        <p className="font-bold text-dark-choco">₹{item.price.toFixed(2)}</p>
                       </div>
                     </div>
                   ))}
@@ -438,27 +438,27 @@ const OrderManagement = () => {
 
               {/* Order Summary */}
               <div>
-                <h4 className="text-lg font-medium text-gray-800 dark:text-white mb-3">Order Summary</h4>
-                <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                <h4 className="text-lg font-bold text-ink font-serif mb-3">Order Summary</h4>
+                <div className="bg-mist/20 p-5 rounded-[1.5rem] border border-ink/5">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">Order Date</p>
-                      <p className="font-medium text-gray-900 dark:text-white">{selectedOrder.orderDate}</p>
+                      <p className="text-sm text-ink/50">Order Date</p>
+                      <p className="font-bold text-ink">{selectedOrder.orderDate}</p>
                     </div>
                     <div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">Delivery Date</p>
-                      <p className="font-medium text-gray-900 dark:text-white">{selectedOrder.deliveryDate}</p>
+                      <p className="text-sm text-ink/50">Delivery Date</p>
+                      <p className="font-bold text-ink">{selectedOrder.deliveryDate || 'N/A'}</p>
                     </div>
                     <div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">Payment Method</p>
-                      <p className="font-medium text-gray-900 dark:text-white">{selectedOrder.paymentMethod}</p>
+                      <p className="text-sm text-ink/50">Payment Method</p>
+                      <p className="font-bold text-ink">{selectedOrder.paymentMethod}</p>
                     </div>
                   </div>
                   
-                  <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-600">
+                  <div className="mt-4 pt-4 border-t border-ink/10">
                     <div className="flex justify-between items-center">
-                      <span className="text-lg font-medium text-gray-900 dark:text-white">Total Amount</span>
-                      <span className="text-2xl font-bold text-gray-900 dark:text-white">${selectedOrder.totalAmount.toFixed(2)}</span>
+                      <span className="text-lg font-bold text-ink">Total Amount</span>
+                      <span className="text-2xl font-bold text-dark-choco font-serif">₹{selectedOrder.totalAmount.toFixed(2)}</span>
                     </div>
                   </div>
                 </div>

@@ -2,6 +2,14 @@ import nodemailer from 'nodemailer';
 
 // Create transporter for sending emails
 const createTransporter = () => {
+  if (process.env.NODE_ENV === 'test') {
+    return {
+      sendMail: async (options) => {
+        return { messageId: 'mock-email-id-' + Date.now() };
+      }
+    };
+  }
+
   const transporter = nodemailer.createTransport({
     host: process.env.EMAIL_HOST || 'smtp.gmail.com',
     port: process.env.EMAIL_PORT || 587,

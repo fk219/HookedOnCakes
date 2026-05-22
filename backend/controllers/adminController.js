@@ -151,11 +151,28 @@ const getUserManagementData = async (req, res) => {
 
     const count = await userModel.countDocuments(query);
 
+    // Format users for the frontend dashboard
+    const formattedUsers = await Promise.all(users.map(async (user) => {
+      const userObj = user.toObject();
+      const userOrdersCount = await orderModel.countDocuments({ userId: user._id });
+      const joinDate = user.createdAt 
+        ? new Date(user.createdAt).toISOString().split('T')[0]
+        : new Date().toISOString().split('T')[0];
+
+      return {
+        ...userObj,
+        id: user._id.toString(),
+        joinDate,
+        status: user.isActive === false ? 'inactive' : 'active',
+        totalOrders: userOrdersCount
+      };
+    }));
+
     res.json({
       success: true,
-      users,
+      users: formattedUsers,
       totalPages: Math.ceil(count / limit),
-      currentPage: page,
+      currentPage: Number(page),
       totalUsers: count
     });
   } catch (error) {
@@ -172,13 +189,23 @@ const getUserManagementData = async (req, res) => {
 const toggleUserStatus = async (req, res) => {
   try {
     const { userId } = req.params;
-    const { isActive } = req.body;
+    const { status, isActive } = req.body;
+
+    let targetActiveState;
+    if (isActive !== undefined) {
+      targetActiveState = isActive;
+    } else if (status !== undefined) {
+      targetActiveState = status === 'active';
+    } else {
+      const currentUser = await userModel.findById(userId);
+      targetActiveState = currentUser ? !currentUser.isActive : false;
+    }
 
     const user = await userModel.findByIdAndUpdate(
       userId,
-      { isActive: !isActive },
+      { isActive: targetActiveState },
       { new: true }
-    ).select('-password');
+    ).select('-password -resetToken -resetTokenExpiry');
 
     if (!user) {
       return res.status(404).json({
@@ -187,10 +214,14 @@ const toggleUserStatus = async (req, res) => {
       });
     }
 
+    const formattedUser = user.toObject();
+    formattedUser.id = user._id.toString();
+    formattedUser.status = user.isActive === false ? 'inactive' : 'active';
+
     res.json({
       success: true,
-      message: `User ${!isActive ? 'activated' : 'deactivated'} successfully`,
-      user
+      message: `User ${targetActiveState ? 'activated' : 'deactivated'} successfully`,
+      user: formattedUser
     });
   } catch (error) {
     console.error('Error toggling user status:', error);

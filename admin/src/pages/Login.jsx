@@ -45,33 +45,33 @@ const Login = ({ setToken }) => {
   //08:05:33
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-cream via-mist to-accent/15 px-4">
       <div className="login-form max-w-md w-full space-y-8">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8">
+        <div className="bg-white border border-ink/5 rounded-[2.5rem] shadow-[0_15px_40px_rgba(38,28,20,0.06)] p-8 sm:p-10">
           <div className="text-center mb-8">
-            <div className="h-[7rem] w-[7rem] mx-auto mb-3 shadow-lg rounded-full border border-gray-200 dark:border-gray-700 bg-gradient-to-br from-indigo-600 to-blue-500 flex items-center justify-center text-white text-2xl font-bold">
+            <div className="h-24 w-24 mx-auto mb-4 shadow-inner rounded-full border border-ink bg-ink flex items-center justify-center text-cream text-3xl font-serif font-extrabold tracking-tight">
               HOC
             </div>
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-white">
-              Admin Login
+            <h2 className="text-3xl font-serif font-bold text-ink tracking-tight">
+              Owner Dashboard
             </h2>
-            <p className="text-gray-600 dark:text-gray-400">
-              Access Your Store Dashboard
+            <p className="text-ink/60 font-light mt-1 text-sm">
+              Enter credentials to access admin panel
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-semibold text-ink/80 mb-2">
                 Email Address
               </label>
               <div className="relative">
-                <FiUser className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                <FiUser className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink/40" />
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="w-full pl-10 pr-4 py-3 border border-ink/10 rounded-xl focus:ring-2 focus:ring-accent/25 focus:border-accent bg-cream/40 text-ink placeholder-ink/30 focus:outline-none transition-all text-sm"
                   placeholder="Enter your email"
                   required
                 />
@@ -79,23 +79,23 @@ const Login = ({ setToken }) => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-semibold text-ink/80 mb-2">
                 Password
               </label>
               <div className="relative">
-                <FiLock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                <FiLock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink/40" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-12 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="w-full pl-10 pr-12 py-3 border border-ink/10 rounded-xl focus:ring-2 focus:ring-accent/25 focus:border-accent bg-cream/40 text-ink placeholder-ink/30 focus:outline-none transition-all text-sm"
                   placeholder="Enter your password"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-ink/40 hover:text-ink transition-colors"
                 >
                   {showPassword ? <FiEyeOff /> : <FiEye />}
                 </button>
@@ -105,7 +105,7 @@ const Login = ({ setToken }) => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-ink hover:bg-accent text-cream hover:text-ink font-semibold py-3.5 px-4 rounded-full shadow-sm hover:shadow-md transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider text-xs mt-4"
             >
               {loading ? 'Signing in...' : 'Sign In'}
             </button>

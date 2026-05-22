@@ -93,70 +93,70 @@ const ProductList = () => {
   const getBadgeColor = (type, value) => {
     if (type === 'status') {
       return value === 'active'
-        ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
-        : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200';
+        ? 'bg-[#EAF2EE] text-[#15803D] border border-[#D1E7DD] rounded-full'
+        : 'bg-[#FDF2F2] text-[#9B1C1C] border border-[#FDE8E8] rounded-full';
     }
     if (type === 'bestseller') {
       return value
-        ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
-        : 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200';
+        ? 'bg-[#FDF6ED] text-[#B45309] border border-[#FBE3CC] rounded-full'
+        : 'bg-mist/30 text-ink/60 border border-ink/5 rounded-full';
     }
     if (type === 'eggless') {
       return value
-        ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
-        : 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200';
+        ? 'bg-[#EAF2EE] text-[#15803D] border border-[#D1E7DD] rounded-full'
+        : 'bg-mist/30 text-ink/60 border border-ink/5 rounded-full';
     }
   };
 
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="product-list-card flex flex-col sm:flex-row sm:items-center sm:justify-between">
+      <div className="product-list-card flex flex-col sm:flex-row sm:items-center sm:justify-between bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
+          <h1 className="text-2xl font-bold text-ink mb-2">
             Product Management
           </h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-ink/60">
             Manage all your products and their information
           </p>
         </div>
         <button
           onClick={() => navigate('/products/add')}
-          className="mt-4 sm:mt-0 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+          className="mt-4 sm:mt-0 px-6 py-2.5 bg-dark-choco hover:bg-accent text-white font-semibold rounded-xl transition-all duration-300 shadow-md shadow-dark-choco/10 hover:shadow-accent/20"
         >
           Add New Product
         </button>
       </div>
 
       {/* Search and Filters */}
-      <div className="product-list-card bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
+      <div className="product-list-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
         <div className="flex flex-col lg:flex-row gap-4">
           <div className="relative flex-1">
-            <FiSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+            <FiSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink/40" />
             <input
               type="text"
               placeholder="Search products..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="w-full pl-10 pr-4 py-2.5 border border-ink/10 rounded-xl bg-white text-ink focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm placeholder-ink/40"
             />
           </div>
           
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center"
+            className="px-4 py-2.5 border border-ink/10 rounded-xl bg-white text-ink hover:bg-mist/30 transition-all duration-300 flex items-center shadow-sm font-medium"
           >
-            <FiFilter className="mr-2" size={16} />
+            <FiFilter className="mr-2 text-accent" size={16} />
             Filters
           </button>
         </div>
 
         {showFilters && (
-          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-ink/5">
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="px-3 py-2.5 border border-ink/10 rounded-xl bg-white text-ink focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
             >
               <option value="">All Categories</option>
               {categories.map(cat => (
@@ -167,7 +167,7 @@ const ProductList = () => {
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="px-3 py-2.5 border border-ink/10 rounded-xl bg-white text-ink focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
             >
               <option value="">All Status</option>
               <option value="active">Active</option>
@@ -180,7 +180,7 @@ const ProductList = () => {
       {/* Products Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredProducts.map((product) => (
-          <div key={product.id} className="product-list-card bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+          <div key={product.id} className="product-list-card bg-white rounded-[2rem] shadow-sm border border-ink/5 overflow-hidden transition-all duration-300 hover:shadow-md hover:border-ink/10">
             <div className="relative">
               <img
                 src={product.image}
@@ -193,33 +193,33 @@ const ProductList = () => {
               />
               <div className="absolute top-2 right-2 flex gap-2">
                 {product.bestseller && (
-                  <span className="px-2 py-1 bg-yellow-500 text-white text-xs font-medium rounded">
+                  <span className="px-3 py-1 bg-[#FDF6ED] text-[#B45309] text-xs font-bold border border-[#FBE3CC] rounded-full shadow-sm">
                     Bestseller
                   </span>
                 )}
                 {product.isEggless && (
-                  <span className="px-2 py-1 bg-green-500 text-white text-xs font-medium rounded">
+                  <span className="px-3 py-1 bg-[#EAF2EE] text-[#15803D] text-xs font-bold border border-[#D1E7DD] rounded-full shadow-sm">
                     Eggless
                   </span>
                 )}
               </div>
               <div className="absolute top-2 left-2">
-                <span className={`px-2 py-1 text-xs font-medium rounded ${getBadgeColor('status', product.status)}`}>
+                <span className={`px-3 py-1 text-xs font-bold border shadow-sm ${getBadgeColor('status', product.status)}`}>
                   {product.status}
                 </span>
               </div>
             </div>
             
-            <div className="p-4">
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-2">
+            <div className="p-5">
+              <h3 className="text-lg font-bold text-ink mb-1 font-serif">
                 {product.name}
               </h3>
               
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-sm text-gray-600 dark:text-gray-400">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-sm text-ink/60">
                   {product.category} • {product.subCategory}
                 </span>
-                <span className="text-lg font-bold text-gray-900 dark:text-white">
+                <span className="text-lg font-bold text-dark-choco">
                   {(() => {
                     const sizes = product.sizes || {}
                     const prices = Object.values(sizes).map(s => s.price)
@@ -234,7 +234,7 @@ const ProductList = () => {
                 <div className="flex items-center space-x-2">
                   <button
                     onClick={() => handleEditProduct(product.id)}
-                    className="p-2 text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded"
+                    className="p-2 text-accent hover:text-dark-choco hover:bg-accent/10 rounded-xl transition-all duration-300"
                     title="Edit Product"
                   >
                     <FiEdit size={16} />
@@ -242,7 +242,7 @@ const ProductList = () => {
                   
                   <button
                     onClick={() => toggleProductStatus(product.id)}
-                    className="p-2 text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded"
+                    className="p-2 text-ink/60 hover:text-ink hover:bg-mist/50 rounded-xl transition-all duration-300"
                     title="View Product"
                   >
                     <FiEye size={16} />
@@ -250,7 +250,7 @@ const ProductList = () => {
                   
                   <button
                     onClick={() => handleDeleteProduct(product.id)}
-                    className="p-2 text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/20 rounded"
+                    className="p-2 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-xl transition-all duration-300"
                     title="Delete Product"
                   >
                     <FiTrash2 size={16} />
@@ -259,10 +259,10 @@ const ProductList = () => {
                 
                 <button
                   onClick={() => toggleProductStatus(product.id)}
-                  className={`px-3 py-1 text-xs font-medium rounded transition-colors ${
+                  className={`px-3.5 py-1.5 text-xs font-semibold rounded-full border transition-all duration-300 ${
                     product.status === 'active'
-                      ? 'bg-red-100 text-red-700 hover:bg-red-200 dark:bg-red-900 dark:text-red-200'
-                      : 'bg-green-100 text-green-700 hover:bg-green-200 dark:bg-green-900 dark:text-green-200'
+                      ? 'bg-red-50 text-red-700 border-red-200/50 hover:bg-red-100'
+                      : 'bg-[#EAF2EE] text-[#15803D] border-[#D1E7DD] hover:bg-[#D1E7DD]/30'
                   }`}
                 >
                   {product.status === 'active' ? 'Deactivate' : 'Activate'}
@@ -274,8 +274,8 @@ const ProductList = () => {
       </div>
 
       {filteredProducts.length === 0 && (
-        <div className="product-list-card text-center py-12">
-          <p className="text-gray-500 dark:text-gray-400 text-lg">
+        <div className="product-list-card text-center py-12 bg-white rounded-[2rem] border border-ink/5 shadow-sm">
+          <p className="text-ink/60 text-lg">
             No products found matching your criteria.
           </p>
         </div>

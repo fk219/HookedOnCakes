@@ -105,16 +105,16 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 p-6 max-w-7xl mx-auto">
       {/* Header */}
-      <div className="dashboard-card">
-        <h1 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
-          Dashboard Overview
+      <div className="dashboard-card bg-[#FAF8F5]/80 backdrop-blur-md rounded-2xl p-6 border border-[#EEDCC6]/50 shadow-[0_4px_20px_rgba(217,160,91,0.03)]">
+        <h1 className="text-3xl font-extrabold text-stone-900 font-serif mb-2 tracking-tight">
+          Bakery Operations Dashboard
         </h1>
-        <p className="text-gray-600 dark:text-gray-400">
-          Welcome back! Here's what's happening with your cake store.
+        <p className="text-stone-600 font-light">
+          Welcome back! Manage orders, monitor sales, and refine your artisan product selections.
         </p>
-        {error && <p className="text-red-500 mt-2">{error}</p>}
+        {error && <p className="text-red-500 mt-2 font-medium">{error}</p>}
       </div>
 
       {/* Stats Grid */}

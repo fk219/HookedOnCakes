@@ -25,7 +25,9 @@ const userSchema = new mongoose.Schema({
     // Profile image
     profileImage: { type: String },
     // Email preferences
-    emailNotifications: { type: Boolean, default: true }
+    emailNotifications: { type: Boolean, default: true },
+    // Active status
+    isActive: { type: Boolean, default: true }
 }, {minimize: false})
 
 const userModel = mongoose.models.user || mongoose.model('User', userSchema);

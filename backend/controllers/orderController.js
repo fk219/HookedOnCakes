@@ -1,3 +1,4 @@
+import mongoose from 'mongoose'
 import orderModel from '../models/orderModel.js'
 import productModel from '../models/productModel.js'
 import userModel from '../models/userModel.js'
@@ -53,6 +54,9 @@ const myOrders = async (req, res) => {
 
 const getOrder = async (req, res) => {
   try{
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(404).json({ success: false, message: 'Not found' })
+    }
     const order = await orderModel.findOne({ _id: req.params.id, userId: req.userId })
     if(!order) return res.status(404).json({ success: false, message: 'Not found' })
     res.json({ success: true, order })

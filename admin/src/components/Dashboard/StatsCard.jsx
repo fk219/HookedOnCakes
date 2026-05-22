@@ -3,40 +3,40 @@ import { FiTrendingUp, FiTrendingDown } from 'react-icons/fi';
 
 const StatsCard = ({ title, value, change, changeType, icon: Icon, color }) => {
   const colorClasses = {
-    blue: 'bg-blue-500',
-    green: 'bg-green-500',
-    purple: 'bg-purple-500',
-    yellow: 'bg-yellow-500'
+    blue: 'bg-amber-500', // Amber
+    green: 'bg-emerald-600', // Premium Mint
+    purple: 'bg-stone-700', // Deep Cocoa
+    yellow: 'bg-amber-600' // Golden Caramel
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
+    <div className="bg-[#FAF8F5]/80 backdrop-blur-md rounded-2xl p-6 shadow-[0_4px_20px_rgba(217,160,91,0.05)] border border-[#EEDCC6]/50 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(217,160,91,0.1)] hover:-translate-y-1">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
+          <p className="text-xs font-semibold text-stone-500 uppercase tracking-wider">
             {title}
           </p>
-          <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
+          <p className="text-3xl font-extrabold text-stone-900 mt-1 font-serif">
             {value}
           </p>
         </div>
-        <div className={`p-3 rounded-full ${colorClasses[color]}`}>
-          <Icon className="text-white" size={24} />
+        <div className={`p-3.5 rounded-2xl shadow-inner ${colorClasses[color]} text-white`}>
+          <Icon size={22} />
         </div>
       </div>
       
       <div className="flex items-center mt-4">
         {changeType === 'increase' ? (
-          <FiTrendingUp className="text-green-500 mr-1\" size={16} />
+          <FiTrendingUp className="text-emerald-600 mr-1" size={16} />
         ) : (
-          <FiTrendingDown className="text-red-500 mr-1" size={16} />
+          <FiTrendingDown className="text-rose-500 mr-1" size={16} />
         )}
-        <span className={`text-sm font-medium ${
-          changeType === 'increase' ? 'text-green-500' : 'text-red-500'
+        <span className={`text-xs font-bold ${
+          changeType === 'increase' ? 'text-emerald-600' : 'text-rose-500'
         }`}>
           {change}
         </span>
-        <span className="text-sm text-gray-500 dark:text-gray-400 ml-1">
+        <span className="text-xs text-stone-500 ml-1.5 font-light">
           from last month
         </span>
       </div>

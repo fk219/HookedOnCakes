@@ -10,8 +10,8 @@ body {
 }
 
 body {
-  background-color: #fafafa;
-  color: #171717;
+  background-color: #FAF8F5;
+  color: #261C14;
   font-family: 'Inter', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -46,16 +46,16 @@ a.active hr {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d4;
+  background: #EEDCC6;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a3a3a3;
+  background: #D9A05B;
 }
 
 ::selection {
-  background: rgba(23, 23, 23, 0.1);
+  background: rgba(217, 160, 91, 0.2);
 }
 
 

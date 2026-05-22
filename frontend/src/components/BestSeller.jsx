@@ -10,10 +10,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Constants for styles to improve maintainability
 const STYLES = {
-  container: 'my-20 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto', 
-  titleSection: 'text-center py-8',
-  description: 'max-w-2xl m-auto text-sm sm:text-base text-ink/60 font-light',
-  grid: 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 gap-y-10 place-items-center',
+  container: 'py-28 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto border-t border-ink/5', 
+  titleSection: 'text-center py-12',
+  description: 'max-w-2xl m-auto text-base text-ink/50 font-light mt-4',
+  grid: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-16 justify-center max-w-7xl mx-auto px-4 sm:px-6',
   emptyMessage: 'text-center text-ink/50 py-10 text-lg font-light'
 };
 
@@ -37,7 +37,7 @@ const BestSeller = () => {
         throw new Error('Products data is not available or invalid.');
       }
       const bestProduct = products.filter((item) => item.bestseller);
-      setBestSeller(bestProduct.slice(0, 5));
+      setBestSeller(bestProduct.slice(0, 6));
     } catch (err) {
       console.error('Error in BestSeller:', err.message);
       setError(err.message);
@@ -51,28 +51,28 @@ const BestSeller = () => {
     // Container fade-in
     gsap.fromTo(
       containerRef.current,
-      { opacity: 0, y: 30 },
+      { opacity: 0, y: 20 },
       { 
         opacity: 1, 
         y: 0, 
-        duration: 1, 
+        duration: 0.5, 
         ease: 'power3.out',
         scrollTrigger: {
           trigger: containerRef.current,
-          start: 'top 80%'
+          start: 'top 85%'
         }
       }
     );
 
-    // Title animation with a slight bounce
+    // Title animation
     gsap.fromTo(
       titleRef.current,
-      { scale: 0.95, opacity: 0 },
+      { scale: 0.97, opacity: 0 },
       { 
         scale: 1, 
         opacity: 1, 
-        duration: 1, 
-        ease: 'back.out(1.7)',
+        duration: 0.5, 
+        ease: 'power3.out',
         scrollTrigger: {
           trigger: titleRef.current,
           start: 'top 90%'
@@ -84,17 +84,17 @@ const BestSeller = () => {
     if (bestSeller.length > 0) {
       gsap.fromTo(
         gridRef.current.children,
-        { opacity: 0, y: 20, scale: 0.95 },
+        { opacity: 0, y: 15, scale: 0.97 },
         { 
           opacity: 1, 
           y: 0, 
           scale: 1, 
-          duration: 0.8, 
-          stagger: 0.15, 
-          ease: 'elastic.out(1, 0.75)',
+          duration: 0.5, 
+          stagger: 0.05, 
+          ease: 'power3.out',
           scrollTrigger: {
             trigger: gridRef.current,
-            start: 'top 80%'
+            start: 'top 85%'
           }
         }
       );
@@ -141,7 +141,9 @@ const BestSeller = () => {
               id={item._id}
               name={item.name}
               price={item.price}
-              image={item.image || ''} // Pass image prop with fallback
+              image={item.image || ''}
+              isEggless={item.isEggless}
+              bestseller={item.bestseller}
             />
           ))}
         </div>

@@ -1,105 +1,145 @@
 import React, { useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom'; // Added for navigation
+import { useNavigate } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 // Register ScrollTrigger with GSAP
 gsap.registerPlugin(ScrollTrigger);
 
-// Define constants for reused styles
-const STYLES = {
-  container: 'relative w-full min-h-[85vh] overflow-hidden flex flex-col md:flex-row items-center justify-between px-6 md:px-20 py-16 rounded-[2.5rem] bg-mist/40 border border-ink/5 shadow-sm',
-  leftSection: 'w-full md:w-1/2 flex flex-col items-start z-20 space-y-8',
-  line: 'w-16 h-[1px] bg-ink/40',
-  brand: 'text-6xl md:text-8xl font-medium text-ink leading-[1.1] font-serif tracking-tight',
-  button: 'mt-8 px-12 py-4 bg-ink text-white rounded-full text-sm font-medium tracking-widest uppercase transition-all duration-300 hover:shadow-xl hover:-translate-y-1 active:translate-y-0',
-};
-
-// Constants for content
-const CONTENT = {
-  topSlogan: 'Freshly Baked Cakes for Every Occasion!',
-  brandName: 'HOOKED ON CAKES',
-  bottomSlogan: 'Turning Sweet Moments into Masterpieces!'
-};
-
 const Hero = () => {
   const navigate = useNavigate();
   const containerRef = useRef(null);
-  const contentRef = useRef(null);
-  const imageRef = useRef(null);
-  const buttonRef = useRef(null);
+  const leftContentRef = useRef(null);
+  const imageWrapperRef = useRef(null);
+  const scrollIndicatorRef = useRef(null);
 
   useEffect(() => {
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
+    // Entrance animations
     tl.fromTo(containerRef.current, 
       { opacity: 0 }, 
       { opacity: 1, duration: 0.8 }
     )
-    .fromTo(contentRef.current.children, 
-      { y: 30, opacity: 0 }, 
-      { y: 0, opacity: 1, stagger: 0.15, duration: 0.8 }, 
+    .fromTo(leftContentRef.current.children, 
+      { y: 40, opacity: 0 }, 
+      { y: 0, opacity: 1, stagger: 0.1, duration: 0.7 }, 
       "-=0.4"
     )
-    .fromTo(imageRef.current,
+    .fromTo(imageWrapperRef.current,
       { scale: 1.05, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 1.2 },
-      "-=0.8"
+      { scale: 1, opacity: 1, duration: 0.9 },
+      "-=0.6"
+    )
+    .fromTo(scrollIndicatorRef.current,
+      { y: 20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.5 },
+      "-=0.3"
     );
+
+    // Subtle continuous floating animation for the cake image
+    gsap.to(imageWrapperRef.current.querySelector('.main-cake-image'), {
+      y: -15,
+      rotation: 0.5,
+      duration: 4,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
   }, []);
 
-  return (
-    <div ref={containerRef} className={STYLES.container}>
-      {/* Background Decorative Elements */}
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-bl from-mist via-white to-transparent rounded-full blur-3xl opacity-60 -translate-y-1/4 translate-x-1/4 z-0 pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-cream via-white to-transparent rounded-full blur-3xl opacity-40 translate-y-1/4 -translate-x-1/4 z-0 pointer-events-none"></div>
+  const handleScrollDown = () => {
+    window.scrollTo({
+      top: window.innerHeight,
+      behavior: 'smooth'
+    });
+  };
 
-      {/* Content Section */}
-      <div ref={contentRef} className={STYLES.leftSection}>
-        <div className="flex items-center space-x-6">
-          <div className={STYLES.line}></div>
-          <p className="text-ink/50 font-medium tracking-[0.3em] uppercase text-xs">Artisanal Bakery</p>
+  return (
+    <div 
+      ref={containerRef} 
+      className="relative w-full h-screen bg-[#1c120a] text-[#FAF8F5] overflow-hidden flex flex-col lg:flex-row items-center justify-between px-6 sm:px-12 md:px-24 py-20 z-20"
+    >
+      {/* Cinematic Ambient Glow Backdrops */}
+      <div className="absolute top-0 right-0 w-[900px] h-[900px] bg-gradient-to-bl from-accent/20 via-warm-rose/5 to-transparent rounded-full blur-3xl opacity-70 -translate-y-1/3 translate-x-1/3 z-0 pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 w-[700px] h-[700px] bg-gradient-to-tr from-accent/10 via-cream/5 to-transparent rounded-full blur-3xl opacity-40 translate-y-1/3 -translate-x-1/3 z-0 pointer-events-none"></div>
+ 
+      {/* Left Text Column */}
+      <div ref={leftContentRef} className="w-full lg:w-[55%] flex flex-col items-start z-20 space-y-6 mt-12 lg:mt-0">
+        <div className="flex items-center space-x-4">
+          <div className="w-12 h-[1px] bg-accent/60"></div>
+          <p className="text-accent font-semibold tracking-[0.35em] uppercase text-[10px] sm:text-xs">
+            Artisan Patisserie & Couture Cakes
+          </p>
         </div>
         
-        <h1 className={STYLES.brand}>
-          Hooked <span className="font-light italic text-ink/80">On</span><br />
+        <h1 className="text-[3.2rem] sm:text-6xl md:text-[5.5rem] lg:text-[6.8rem] font-serif font-light leading-[0.9] tracking-tight text-white">
+          Bespoke <span className="font-serif italic text-accent font-normal">Couture</span><br />
           Cakes.
         </h1>
         
-        <p className="text-ink/60 text-lg md:text-xl max-w-md leading-relaxed font-light mt-4">
-          Turning sweet moments into masterpieces with our freshly baked, handcrafted delights.
+        <p className="text-[#FAF8F5]/70 text-base sm:text-lg md:text-xl max-w-lg leading-relaxed font-light pt-2">
+          Handcrafted masterpieces designed to elevate life’s most exquisite celebrations. Indulge in sweet creations tailored exclusively for you.
         </p>
         
-        <button 
-          ref={buttonRef}
-          onClick={() => navigate('/shop')}
-          className={STYLES.button}
-        >
-          Explore Menu
-        </button>
+        <div className="flex flex-wrap gap-4 pt-4">
+          <button 
+            onClick={() => navigate('/shop')}
+            className="px-10 py-4.5 bg-accent text-[#261C14] hover:bg-[#FAF8F5] hover:text-[#261C14] transition-all duration-300 rounded-full tracking-widest text-[11px] font-bold uppercase shadow-lg shadow-accent/10 hover:shadow-white/10 hover:-translate-y-0.5"
+          >
+            Explore the Menu
+          </button>
+          <button 
+            onClick={() => navigate('/contact')}
+            className="px-10 py-4.5 border border-white/20 text-[#FAF8F5] hover:bg-white/10 transition-all duration-300 rounded-full tracking-widest text-[11px] font-bold uppercase"
+          >
+            Consultation Request
+          </button>
+        </div>
       </div>
 
-      {/* Image Section */}
-      <div className="w-full md:w-1/2 relative mt-16 md:mt-0 flex justify-end items-center z-10">
-        <div className="relative w-full max-w-[600px] aspect-square flex items-center justify-center">
-          {/* Subtle glow behind cake */}
-          <div className="absolute inset-0 bg-white/40 rounded-full blur-2xl scale-75"></div>
+      {/* Right Column with Floating Cake and 3D effects */}
+      <div ref={imageWrapperRef} className="w-full lg:w-[45%] relative flex justify-center lg:justify-end items-center z-10 h-full">
+        <div className="relative w-full max-w-[520px] lg:max-w-[620px] aspect-square flex items-center justify-center">
+          {/* Subtle warm halo backdrop */}
+          <div className="absolute inset-0 bg-white/5 rounded-full blur-3xl scale-75"></div>
           
           <img 
-            ref={imageRef}
             src="https://res.cloudinary.com/djbqlocu0/image/upload/v1763578012/hooked-on-cakes/fvrjnggvzqadtpz5uy1e.png" 
-            alt="Royal Chocolate Truffle Cake" 
-            className="relative w-[110%] h-auto object-contain drop-shadow-[0_30px_50px_rgba(0,0,0,0.15)] z-20"
+            alt="Signature Chocolate Truffle Cake" 
+            className="relative w-[105%] h-auto object-contain drop-shadow-[0_45px_70px_rgba(0,0,0,0.5)] z-20 main-cake-image transition-transform duration-700 ease-out hover:scale-105"
           />
 
-          {/* Floating badge */}
-          <div className="absolute top-1/4 -left-8 md:-left-12 bg-white/80 backdrop-blur-md border border-ink/5 shadow-xl rounded-2xl p-4 flex items-center gap-4 z-30 animate-bounce" style={{ animationDuration: '3s' }}>
-            <div className="w-10 h-10 rounded-full bg-ink/5 flex items-center justify-center text-xl">✨</div>
+          {/* Floating Premium Badges */}
+          <div className="absolute top-1/4 -left-6 md:-left-12 bg-white/10 backdrop-blur-xl border border-white/10 shadow-2xl rounded-2xl p-4 flex items-center gap-4.5 z-30 animate-pulse" style={{ animationDuration: '4s' }}>
+            <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center text-accent text-lg">✨</div>
             <div>
-              <p className="text-xs text-ink/50 font-medium uppercase tracking-wider">Bestseller</p>
-              <p className="text-sm font-serif font-medium text-ink">Royal Truffle</p>
+              <p className="text-[9px] text-accent font-bold uppercase tracking-widest">Patisserie</p>
+              <p className="text-xs font-serif font-medium text-white">100% Handmade</p>
             </div>
           </div>
+
+          <div className="absolute bottom-1/4 right-0 lg:-right-6 bg-white/10 backdrop-blur-xl border border-white/10 shadow-2xl rounded-2xl p-4 flex items-center gap-4.5 z-30 animate-pulse" style={{ animationDuration: '6s' }}>
+            <div className="w-10 h-10 rounded-full bg-warm-rose/20 flex items-center justify-center text-warm-rose text-lg">👑</div>
+            <div>
+              <p className="text-[9px] text-warm-rose font-bold uppercase tracking-widest">Award Winning</p>
+              <p className="text-xs font-serif font-medium text-white">Royal Chocolate</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Elegant Scroll Indicator */}
+      <div 
+        ref={scrollIndicatorRef}
+        onClick={handleScrollDown}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2.5 cursor-pointer z-30 group"
+      >
+        <span className="text-[9px] font-semibold tracking-[0.35em] uppercase text-[#FAF8F5]/30 group-hover:text-accent transition-colors duration-300">
+          Scroll Down
+        </span>
+        <div className="w-[1px] h-10 bg-gradient-to-b from-[#FAF8F5]/30 to-transparent relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-1/2 bg-accent rounded-full animate-bounce" style={{ animationDuration: '2.5s' }}></div>
         </div>
       </div>
     </div>

@@ -145,44 +145,44 @@ const ProductAdd = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="product-add-card">
-        <h1 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
+      <div className="product-add-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
+        <h1 className="text-2xl font-bold text-ink mb-2">
           Add New Product
         </h1>
-        <p className="text-gray-600 dark:text-gray-400">
+        <p className="text-ink/60">
           Create a new product for your cake store
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Basic Information */}
-        <div className="product-add-card bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+        <div className="product-add-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
+          <h3 className="text-lg font-bold text-ink mb-4 font-serif">
             Basic Information
           </h3>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-ink/80 mb-2">
                 Product Name *
               </label>
               <input
                 type="text"
                 value={formData.name}
                 onChange={(e) => setFormData({...formData, name: e.target.value})}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                className="w-full px-4 py-2.5 border border-ink/10 rounded-xl bg-white text-ink placeholder-ink/40 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
                 required
               />
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-ink/80 mb-2">
                 Category *
               </label>
               <select
                 value={formData.category}
                 onChange={(e) => setFormData({...formData, category: e.target.value})}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                className="w-full px-4 py-2.5 border border-ink/10 rounded-xl bg-white text-ink placeholder-ink/40 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
                 required
               >
                 <option value="">Select Category</option>
@@ -193,13 +193,13 @@ const ProductAdd = () => {
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-ink/80 mb-2">
                 Sub Category
               </label>
               <select
                 value={formData.subCategory}
                 onChange={(e) => setFormData({...formData, subCategory: e.target.value})}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                className="w-full px-4 py-2.5 border border-ink/10 rounded-xl bg-white text-ink placeholder-ink/40 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
               >
                 <option value="">Select Sub Category</option>
                 {subCategories.map(subCat => (
@@ -209,7 +209,7 @@ const ProductAdd = () => {
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-ink/80 mb-2">
                 Allergens
               </label>
               <input
@@ -217,35 +217,35 @@ const ProductAdd = () => {
                 value={formData.allergens}
                 onChange={(e) => setFormData({...formData, allergens: e.target.value})}
                 placeholder="e.g., Contains nuts, dairy"
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                className="w-full px-4 py-2.5 border border-ink/10 rounded-xl bg-white text-ink placeholder-ink/40 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
               />
             </div>
           </div>
           
           <div className="mt-6">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-ink/80 mb-2">
               Description *
             </label>
             <textarea
               value={formData.description}
               onChange={(e) => setFormData({...formData, description: e.target.value})}
               rows={4}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="w-full px-4 py-2.5 border border-ink/10 rounded-xl bg-white text-ink placeholder-ink/40 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
               required
             />
           </div>
         </div>
 
         {/* Images */}
-        <div className="product-add-card bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+        <div className="product-add-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
+          <h3 className="text-lg font-bold text-ink mb-4 font-serif">
             Product Images *
           </h3>
           
           <div className="space-y-4">
-            <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-6 text-center">
-              <FiUpload className="mx-auto text-gray-400" size={48} />
-              <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+            <div className="border-2 border-dashed border-ink/10 rounded-[1.5rem] p-6 text-center bg-mist/10">
+              <FiUpload className="mx-auto text-accent" size={48} />
+              <p className="mt-2 text-sm text-ink/60">
                 Click to upload or drag and drop images
               </p>
               <input
@@ -258,7 +258,7 @@ const ProductAdd = () => {
               />
               <label
                 htmlFor="image-upload"
-                className="mt-2 inline-block px-4 py-2 bg-blue-600 text-white rounded-lg cursor-pointer hover:bg-blue-700"
+                className="mt-2 inline-block px-5 py-2.5 bg-dark-choco hover:bg-accent text-white font-semibold rounded-xl cursor-pointer transition-colors duration-300 shadow-sm"
               >
                 Upload Images
               </label>
@@ -271,14 +271,14 @@ const ProductAdd = () => {
                     <img
                       src={image}
                       alt={`Product ${index + 1}`}
-                      className="w-full h-32 object-cover rounded-lg"
+                      className="w-full h-32 object-cover rounded-xl border border-ink/5"
                     />
                     <button
                       type="button"
                       onClick={() => removeImage(index)}
-                      className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
+                      className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1.5 hover:bg-red-600 shadow-md"
                     >
-                      <FiX size={16} />
+                      <FiX size={14} />
                     </button>
                   </div>
                 ))}
@@ -288,8 +288,8 @@ const ProductAdd = () => {
         </div>
 
         {/* Sizes and Pricing */}
-        <div className="product-add-card bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+        <div className="product-add-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
+          <h3 className="text-lg font-bold text-ink mb-4 font-serif">
             Sizes & Pricing *
           </h3>
           
@@ -298,7 +298,7 @@ const ProductAdd = () => {
               <select
                 value={newSize.weight}
                 onChange={(e) => setNewSize({...newSize, weight: e.target.value})}
-                className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                className="px-3 py-2.5 border border-ink/10 rounded-xl bg-white text-ink focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
               >
                 <option value="">Select Weight</option>
                 {allowedSizes.map(size => (
@@ -311,7 +311,7 @@ const ProductAdd = () => {
                 placeholder="Price"
                 value={newSize.price}
                 onChange={(e) => setNewSize({...newSize, price: e.target.value})}
-                className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                className="px-3 py-2.5 border border-ink/10 rounded-xl bg-white text-ink focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
               />
               
               <input
@@ -319,7 +319,7 @@ const ProductAdd = () => {
                 placeholder="Portion"
                 value={newSize.portion}
                 onChange={(e) => setNewSize({...newSize, portion: e.target.value})}
-                className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                className="px-3 py-2.5 border border-ink/10 rounded-xl bg-white text-ink focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
               />
               
               <input
@@ -327,13 +327,13 @@ const ProductAdd = () => {
                 placeholder="Serves (e.g., 4-6 people)"
                 value={newSize.serves}
                 onChange={(e) => setNewSize({...newSize, serves: e.target.value})}
-                className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                className="px-3 py-2.5 border border-ink/10 rounded-xl bg-white text-ink focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
               />
               
               <button
                 type="button"
                 onClick={addSize}
-                className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center justify-center"
+                className="px-4 py-2.5 bg-accent hover:bg-dark-choco text-white font-semibold rounded-xl flex items-center justify-center transition-all duration-300 shadow-sm"
               >
                 <FiPlus size={16} />
               </button>
@@ -341,16 +341,16 @@ const ProductAdd = () => {
             
             {Object.entries(formData.sizes).length > 0 && (
               <div className="space-y-2">
-                <h4 className="font-medium text-gray-700 dark:text-gray-300">Added Sizes:</h4>
+                <h4 className="font-semibold text-ink/80">Added Sizes:</h4>
                 {Object.entries(formData.sizes).map(([weight, sizeData]) => (
-                  <div key={weight} className="flex items-center justify-between bg-gray-50 dark:bg-gray-700 p-3 rounded-lg">
-                    <span className="text-sm text-gray-700 dark:text-gray-300">
-                      {weight} - ${sizeData.price} - {sizeData.portion} portions - Serves {sizeData.serves}
+                  <div key={weight} className="flex items-center justify-between bg-mist/20 p-3 rounded-xl border border-ink/5">
+                    <span className="text-sm text-ink/80 font-medium">
+                      {weight} - ₹{sizeData.price} - {sizeData.portion} portions - Serves {sizeData.serves}
                     </span>
                     <button
                       type="button"
                       onClick={() => removeSize(weight)}
-                      className="text-red-500 hover:text-red-700"
+                      className="text-red-500 hover:text-red-700 p-1"
                     >
                       <FiX size={16} />
                     </button>
@@ -362,27 +362,27 @@ const ProductAdd = () => {
         </div>
 
         {/* Product Properties */}
-        <div className="product-add-card bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+        <div className="product-add-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
+          <h3 className="text-lg font-bold text-ink mb-4 font-serif">
             Product Properties
           </h3>
           
           <div className="space-y-6">
             {/* Shape */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-semibold text-ink/80 mb-3">
                 Available Shapes
               </label>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 {shapes.map(shape => (
-                  <label key={shape} className="flex items-center">
+                  <label key={shape} className="flex items-center cursor-pointer">
                     <input
                       type="checkbox"
                       checked={formData.shape.includes(shape)}
                       onChange={() => handleArrayFieldToggle('shape', shape)}
-                      className="mr-2 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                      className="mr-2 rounded border-ink/20 text-accent focus:ring-accent accent-accent w-4 h-4"
                     />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">{shape}</span>
+                    <span className="text-sm font-medium text-ink/80">{shape}</span>
                   </label>
                 ))}
               </div>
@@ -390,44 +390,44 @@ const ProductAdd = () => {
             
             {/* Crumb Flavor */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-semibold text-ink/80 mb-3">
                 Crumb Flavors
               </label>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                 {crumbFlavors.map(flavor => (
-                  <label key={flavor} className="flex items-center">
+                  <label key={flavor} className="flex items-center cursor-pointer">
                     <input
                       type="checkbox"
                       checked={formData.crumbFlavor.includes(flavor)}
                       onChange={() => handleArrayFieldToggle('crumbFlavor', flavor)}
-                      className="mr-2 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                      className="mr-2 rounded border-ink/20 text-accent focus:ring-accent accent-accent w-4 h-4"
                     />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">{flavor}</span>
+                    <span className="text-sm font-medium text-ink/80">{flavor}</span>
                   </label>
                 ))}
               </div>
             </div>
             
             {/* Checkboxes */}
-            <div className="flex flex-wrap gap-6">
-              <label className="flex items-center">
+            <div className="flex flex-wrap gap-6 pt-2">
+              <label className="flex items-center cursor-pointer">
                 <input
                   type="checkbox"
                   checked={formData.isEggless}
                   onChange={(e) => setFormData({...formData, isEggless: e.target.checked})}
-                  className="mr-2 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="mr-2 rounded border-ink/20 text-accent focus:ring-accent accent-accent w-4 h-4"
                 />
-                <span className="text-sm text-gray-700 dark:text-gray-300">Eggless</span>
+                <span className="text-sm font-semibold text-ink/80">Eggless</span>
               </label>
               
-              <label className="flex items-center">
+              <label className="flex items-center cursor-pointer">
                 <input
                   type="checkbox"
                   checked={formData.bestseller}
                   onChange={(e) => setFormData({...formData, bestseller: e.target.checked})}
-                  className="mr-2 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="mr-2 rounded border-ink/20 text-accent focus:ring-accent accent-accent w-4 h-4"
                 />
-                <span className="text-sm text-gray-700 dark:text-gray-300">Bestseller</span>
+                <span className="text-sm font-semibold text-ink/80">Bestseller</span>
               </label>
             </div>
           </div>
@@ -437,7 +437,7 @@ const ProductAdd = () => {
         <div className="product-add-card flex justify-end">
           <button
             type="submit"
-            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium"
+            className="px-8 py-3.5 bg-dark-choco hover:bg-accent text-white font-semibold rounded-xl transition-all duration-300 shadow-md shadow-dark-choco/10 hover:shadow-accent/20"
           >
             Add Product
           </button>

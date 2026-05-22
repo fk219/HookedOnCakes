@@ -22,26 +22,31 @@ const RelatedProducts = ({ category, subCategory }) => {
     }
   }, [products, category, subCategory]);
 
-  // If no related products, return null or a placeholder
   if (related.length === 0) {
     return null;
   }
 
   return (
-    <div className="my-20">
-      {/* Related Products - TITLE */}
-      <div className="text-center text-2xl py-3">
-        <Title text1={'RELATED'} text2={'Products'} />
+    <div className="mt-28 border-t border-ink/5 pt-16">
+      {/* Title */}
+      <div className="text-center mb-12">
+        <Title text1={'You May'} text2={'Also Like'} />
+        <p className="text-sm font-light text-ink/40 mt-3 tracking-wide">
+          Selected from our bespoke collection
+        </p>
       </div>
 
-      {/* Related Products - GRID */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 gap-y-5 place-items-center">
+      {/* Grid — max 3 columns bespoke */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-16 max-w-7xl mx-auto">
         {related.map((item) => (
           <ProductItem
             key={item._id}
-            index={item._id}
+            id={item._id}
             name={item.name}
             price={item.price}
+            image={item.image || ''}
+            isEggless={item.isEggless}
+            bestseller={item.bestseller}
           />
         ))}
       </div>

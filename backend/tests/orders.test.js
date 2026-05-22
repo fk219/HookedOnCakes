@@ -42,7 +42,7 @@ describeIfMongo('Order API Tests', () => {
     it('should create an order with valid data', async () => {
       const orderData = {
         items: [{
-          productId: '65f1a2b3c4d5e6f7g8h9i0j1', // Mock product ID
+          productId: '65f1a2b3c4d5e6f7a8b90123', // Mock product ID
           size: '1/2 Kg',
           qty: 1,
           isEggless: false,
@@ -127,7 +127,7 @@ describeIfMongo('Order API Tests', () => {
   describe('GET /api/order/single/:id', () => {
     it('should return 404 for non-existent order', async () => {
       const response = await request(app)
-        .get('/api/order/single/65f1a2b3c4d5e6f7g8h9i0j1')
+        .get('/api/order/single/65f1a2b3c4d5e6f7a8b90123')
         .set('Authorization', `Bearer ${authToken}`);
 
       expect(response.status).toBe(404);

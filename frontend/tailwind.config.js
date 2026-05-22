@@ -4,12 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        'dark-choco': '#171717',
-        'light-choco': '#a3a3a3',
-        cream: '#fafafa',
-        mist: '#f5f5f5',
-        ink: '#0a0a0a',
-        accent: '#525252',
+        'dark-choco': '#422D16', // Rich deep roasted cocoa
+        'light-choco': '#8D6E63', // Soft cinnamon chocolate
+        cream: '#FAF8F5', // Luxurious warm vanilla cream
+        mist: '#F3EFE9', // Velvet pastry cream
+        ink: '#261C14', // Ultra dark roasted cocoa beans
+        accent: '#D9A05B', // Sweet warm golden honey amber
+        'warm-rose': '#E0A39A', // Delicate strawberry/raspberry blush
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],

@@ -1,4 +1,5 @@
 import { v2 as cloudinary } from 'cloudinary';
+import mongoose from 'mongoose';
 import productModel from '../models/productModel.js';
 import crypto from 'crypto';
 
@@ -77,6 +78,7 @@ const addProduct = async (req, res) => {
       shape,
       crumbFlavor,
       bestseller: bestseller === 'true' ? true : false,
+      isEggless: isEggless === 'true' || isEggless === true,
       allergens,
       images: imagesUrl,
       date: Date.now(),
@@ -314,6 +316,12 @@ const addReview = async (req, res) => {
 const getProductReviews = async (req, res) => {
   try {
     const productId = req.params.id;
+    if (!mongoose.Types.ObjectId.isValid(productId)) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found"
+      });
+    }
     
     const product = await productModel.findById(productId).select('reviews averageRating numReviews');
     
@@ -340,4 +348,116 @@ const getProductReviews = async (req, res) => {
   }
 };
 
-export { addProduct, listProducts, removeProduct, singleProduct, addReview, getProductReviews };
+// Function to edit an existing product
+const editProduct = async (req, res) => {
+  try {
+    const productId = req.params.id || req.body.id;
+    if (!productId) {
+      return res.status(400).json({ success: false, message: 'Product ID is required' });
+    }
+
+    const product = await productModel.findById(productId);
+    if (!product) {
+      return res.status(404).json({ success: false, message: 'Product not found' });
+    }
+
+    // Extract product data from the request body
+    const {
+      name,
+      description,
+      category,
+      subCategory,
+      sizes, // JSON string
+      isEggless,
+      crumbFlavor, // Can be array or string
+      shape, // Can be array or string
+      bestseller,
+      allergens,
+      existingImages, // Optional parameter to keep track of existing images to keep
+    } = req.body;
+
+    // Validate and parse sizes if provided
+    let parsedSizes = product.sizes;
+    if (sizes) {
+      try {
+        parsedSizes = JSON.parse(sizes);
+      } catch (error) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid sizes format. Must be a valid JSON string"
+        });
+      }
+    }
+
+    // Handle image uploads
+    // We can have up to 4 images
+    const image1 = req.files && req.files.image1 && req.files.image1[0];
+    const image2 = req.files && req.files.image2 && req.files.image2[0];
+    const image3 = req.files && req.files.image3 && req.files.image3[0];
+    const image4 = req.files && req.files.image4 && req.files.image4[0];
+
+    // Upload new images to Cloudinary
+    const newImages = [image1, image2, image3, image4].filter(item => item !== undefined);
+    let newImagesUrls = [];
+    if (newImages.length > 0) {
+      newImagesUrls = await Promise.all(
+        newImages.map(async (item) => {
+          let result = await cloudinary.uploader.upload(item.path, { resource_type: 'image' });
+          return result.secure_url;
+        })
+      );
+    }
+
+    // Reconstruct images list:
+    let parsedExistingImages = [];
+    if (existingImages) {
+      try {
+        parsedExistingImages = JSON.parse(existingImages);
+      } catch (error) {
+        if (Array.isArray(existingImages)) {
+          parsedExistingImages = existingImages;
+        } else if (typeof existingImages === 'string') {
+          parsedExistingImages = [existingImages];
+        }
+      }
+    } else {
+      parsedExistingImages = product.images || [];
+    }
+
+    const finalImages = [...parsedExistingImages, ...newImagesUrls];
+
+    // Update product fields
+    if (name !== undefined) product.name = name;
+    if (description !== undefined) product.description = description;
+    if (category !== undefined) product.category = category;
+    if (subCategory !== undefined) product.subCategory = subCategory;
+    if (sizes !== undefined) product.sizes = parsedSizes;
+    if (isEggless !== undefined) product.isEggless = isEggless === 'true' || isEggless === true;
+    if (bestseller !== undefined) product.bestseller = bestseller === 'true' || bestseller === true;
+    if (allergens !== undefined) product.allergens = allergens;
+
+    // Handle array fields
+    if (shape !== undefined) {
+      product.shape = Array.isArray(shape) ? shape : [shape];
+    }
+    if (crumbFlavor !== undefined) {
+      product.crumbFlavor = Array.isArray(crumbFlavor) ? crumbFlavor : [crumbFlavor];
+    }
+
+    // Update images list
+    product.images = finalImages.slice(0, 4);
+
+    await product.save();
+
+    res.json({
+      success: true,
+      message: "Product Updated Successfully",
+      product
+    });
+  } catch (error) {
+    console.error("Error editing product:", error);
+    res.status(500).json({ success: false, message: "Error editing product", error: error.message });
+  }
+};
+
+export { addProduct, listProducts, removeProduct, singleProduct, addReview, getProductReviews, editProduct };

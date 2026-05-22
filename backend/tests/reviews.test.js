@@ -1,5 +1,6 @@
 import request from 'supertest';
 import app from '../server.js';
+import productModel from '../models/productModel.js';
 
 const mongoUri = process.env.MONGO_URI;
 const hasMongo =
@@ -10,9 +11,29 @@ const describeIfMongo = hasMongo ? describe : describe.skip;
 
 describeIfMongo('Product Reviews API Tests', () => {
   let authToken;
-  let testProductId = '65f1a2b3c4d5e6f7g8h9i0j1'; // Mock product ID
+  let testProductId;
 
   beforeAll(async () => {
+    // Create a test product
+    const product = await productModel.create({
+      name: 'Test Chocolate Cake',
+      description: 'A delicious test chocolate cake',
+      images: ['image1.jpg'],
+      category: 'Cakes',
+      subCategory: 'Chocolate',
+      sizes: {
+        '1/2 Kg': {
+          price: 500,
+          portion: 1,
+          weight: '0.5 kg',
+          serves: '4-6'
+        }
+      },
+      shape: ['Round'],
+      crumbFlavor: ['Chocolate']
+    });
+    testProductId = product._id.toString();
+
     // Register and login a test user
     const email = `review-test-${Date.now()}@example.com`;
     const registerRes = await request(app)
@@ -34,7 +55,7 @@ describeIfMongo('Product Reviews API Tests', () => {
         });
       authToken = loginRes.body.token;
     }
-  });
+  }, 10000);
 
   describe('GET /api/product/:id/reviews', () => {
     it('should return reviews for a product', async () => {
@@ -93,5 +114,11 @@ describeIfMongo('Product Reviews API Tests', () => {
       expect(response.status).toBe(400);
       expect(response.body.success).toBe(false);
     });
+  });
+
+  afterAll(async () => {
+    if (testProductId) {
+      await productModel.findByIdAndDelete(testProductId);
+    }
   });
 });

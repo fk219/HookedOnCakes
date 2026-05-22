@@ -24,29 +24,35 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import SearchBar from './components/SearchBar';
 
+const StandardPage = ({ children }) => (
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
+    {children}
+  </div>
+);
+
 const App = () => {
   return (
-    <div className="min-h-screen text-ink">
+    <div className="min-h-screen text-ink bg-cream">
       <ToastContainer />
       <Navbar />
       <SearchBar />
-      <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-20">
+      <main className="w-full">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/shop" element={<Shop />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
+          <Route path="/about" element={<StandardPage><About /></StandardPage>} />
+          <Route path="/contact" element={<StandardPage><Contact /></StandardPage>} />
           <Route path="/product/:productId" element={<Product />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
-          <Route path="/reset-password/:token" element={<ResetPassword />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/profile/addresses" element={<Addresses />} />
-          <Route path="/place-order" element={<PlaceOrder />} />
-          <Route path="/order/success" element={<PaymentSuccess />} />
-          <Route path="/order/failed" element={<PaymentFailure />} />
-          <Route path="/orders" element={<Orders />} />
+          <Route path="/cart" element={<StandardPage><Cart /></StandardPage>} />
+          <Route path="/login" element={<StandardPage><Login /></StandardPage>} />
+          <Route path="/forgot-password" element={<StandardPage><ForgotPassword /></StandardPage>} />
+          <Route path="/reset-password/:token" element={<StandardPage><ResetPassword /></StandardPage>} />
+          <Route path="/profile" element={<StandardPage><Profile /></StandardPage>} />
+          <Route path="/profile/addresses" element={<StandardPage><Addresses /></StandardPage>} />
+          <Route path="/place-order" element={<StandardPage><PlaceOrder /></StandardPage>} />
+          <Route path="/order/success" element={<StandardPage><PaymentSuccess /></StandardPage>} />
+          <Route path="/order/failed" element={<StandardPage><PaymentFailure /></StandardPage>} />
+          <Route path="/orders" element={<StandardPage><Orders /></StandardPage>} />
         </Routes>
       </main>
       <Footer />
