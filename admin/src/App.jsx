@@ -27,7 +27,8 @@ function App() {
 
   return (
     // BrowserRouter (aliased as Router) provides routing context for the app
-    <Router>
+    // basename="/admin" tells React Router all routes are prefixed with /admin on the server
+    <Router basename="/admin">
       {/* Root div with minimum screen height, light gray background, and smooth color transitions */}
       <div className="min-h-screen bg-gray-50 transition-colors duration-300">
         {/* Suspense wraps lazy-loaded components and shows a fallback UI while loading */}

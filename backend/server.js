@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import connectDB from './config/mongodb.js';
@@ -14,6 +15,11 @@ import paymentRouter from './routes/paymentRoute.js';
 import adminRouter from './routes/adminRoute.js';
 import { apiLimiter } from './middleware/rateLimiter.js';
 
+// ESM-compatible __dirname
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Load environment variables from the first matching file
 const envCandidateFiles = ['.env', '.env.local', 'env.txt', '.env.example'];
 for (const file of envCandidateFiles) {
   const fullPath = path.resolve(process.cwd(), file);
@@ -23,7 +29,7 @@ for (const file of envCandidateFiles) {
   }
 }
 
-//App Config
+// App Config
 const app = express();
 const port = process.env.PORT || 5000;
 const isTest = process.env.NODE_ENV === 'test' || Boolean(process.env.JEST_WORKER_ID);
@@ -33,80 +39,120 @@ if (!isTest) {
   connectCloudinary();
 }
 
-//Middleware
-app.use(helmet()); // Security headers
+// ─── Middleware ────────────────────────────────────────────────────────────────
+app.use(helmet({
+  // Allow inline scripts/styles needed by the React apps
+  contentSecurityPolicy: false,
+}));
 app.use(express.json());
-app.use(cors({ origin: process.env.CORS_ORIGINS ? process.env.CORS_ORIGINS.split(',') : true }));
+app.use(cors({
+  origin: process.env.CORS_ORIGINS
+    ? process.env.CORS_ORIGINS.split(',')
+    : true,
+}));
 
-// Apply rate limiting to all API routes
+// Rate limiting on all API routes
 app.use('/api', apiLimiter);
 
+// DB readiness guard on all API routes
 app.use('/api', (req, res, next) => {
   if (mongoose.connection.readyState !== 1) {
     return res.status(503).json({
       success: false,
-      message: 'Database not connected. Configure MONGO_URI in backend/.env and restart the server.'
+      message: 'Database not connected. Configure MONGO_URI in backend/.env and restart the server.',
     });
   }
   next();
 });
 
-//API Endpoints
+// ─── API Endpoints ─────────────────────────────────────────────────────────────
 app.use('/api/user', userRouter);
 app.use('/api/product', productRouter);
 app.use('/api/order', orderRouter);
 app.use('/api/payment', paymentRouter);
 app.use('/api/admin', adminRouter);
 
-app.get('/', (req, res) => {
-  res.send('Hooked On Cakes API is working!');
+// ─── Static File Serving ───────────────────────────────────────────────────────
+// Paths to compiled frontend build outputs inside backend/public/
+const storePublicDir = path.join(__dirname, 'public');
+const adminPublicDir = path.join(__dirname, 'public', 'admin');
+
+// Serve static assets for BOTH apps
+// Admin's assets are under /admin/assets/... — this serves them automatically
+// since adminPublicDir IS inside storePublicDir
+app.use(express.static(storePublicDir));
+
+// ─── SPA Wildcard Routes ───────────────────────────────────────────────────────
+// IMPORTANT: Admin wildcard MUST come before the storefront wildcard
+
+// Admin panel — serves admin/index.html for any /admin/* path
+// This lets React Router handle client-side navigation inside the admin
+app.get('/admin', (req, res) => {
+  const adminIndex = path.join(adminPublicDir, 'index.html');
+  if (fs.existsSync(adminIndex)) {
+    return res.sendFile(adminIndex);
+  }
+  res.status(404).send('Admin panel not built yet. Run: npm run build:admin');
 });
 
-// 404 handler for unmatched routes
-app.use((req, res) => {
-  res.status(404).json({
-    success: false,
-    message: 'Route not found'
-  });
+app.get('/admin/*', (req, res) => {
+  const adminIndex = path.join(adminPublicDir, 'index.html');
+  if (fs.existsSync(adminIndex)) {
+    return res.sendFile(adminIndex);
+  }
+  res.status(404).send('Admin panel not built yet. Run: npm run build:admin');
 });
 
-// Error handling middleware
+// Storefront — serves public/index.html for every other route
+// This lets React Router handle all storefront client-side navigation
+app.get('*', (req, res) => {
+  const storeIndex = path.join(storePublicDir, 'index.html');
+  if (fs.existsSync(storeIndex)) {
+    return res.sendFile(storeIndex);
+  }
+  // Fallback if frontend hasn't been built yet (dev mode)
+  res.status(200).json({ success: true, message: 'Hooked On Cakes API is running.' });
+});
+
+// ─── Error Handling Middleware ─────────────────────────────────────────────────
 app.use((err, req, res, next) => {
   console.error('Error:', err.stack);
-  
-  // Handle specific error types
+
   if (err.name === 'ValidationError') {
     return res.status(400).json({
       success: false,
       message: 'Validation Error',
-      errors: Object.values(err.errors).map(e => e.message)
+      errors: Object.values(err.errors).map((e) => e.message),
     });
   }
-  
+
   if (err.name === 'CastError') {
     return res.status(400).json({
       success: false,
-      message: 'Invalid ID format'
+      message: 'Invalid ID format',
     });
   }
-  
+
   if (err.code === 11000) {
     return res.status(400).json({
       success: false,
-      message: 'Duplicate field value entered'
+      message: 'Duplicate field value entered',
     });
   }
-  
-  // Default error
+
   res.status(err.statusCode || 500).json({
     success: false,
-    message: err.message || 'Internal Server Error'
+    message: err.message || 'Internal Server Error',
   });
 });
 
+// ─── Start Server ──────────────────────────────────────────────────────────────
 if (!isTest) {
   app.listen(port, () => {
-    console.log(`Your server is running at http://localhost:${port}`);
+    console.log(`✅ Server running at http://localhost:${port}`);
+    console.log(`   Storefront → http://localhost:${port}/`);
+    console.log(`   Admin Panel → http://localhost:${port}/admin`);
+    console.log(`   API        → http://localhost:${port}/api`);
   });
 }
 
