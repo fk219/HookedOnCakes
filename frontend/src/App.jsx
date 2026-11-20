@@ -2,7 +2,6 @@ import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import 'tailwindcss/tailwind.css';
 import './styles/animations.css';
 
 import Home from './pages/Home';
@@ -25,14 +24,14 @@ import Footer from './components/Footer';
 import SearchBar from './components/SearchBar';
 
 const StandardPage = ({ children }) => (
-  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
+  <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14 lg:px-8">
     {children}
   </div>
 );
 
 const App = () => {
   return (
-    <div className="min-h-screen text-ink bg-cream">
+    <div className="min-h-screen bg-paper text-ink">
       <ToastContainer />
       <Navbar />
       <SearchBar />

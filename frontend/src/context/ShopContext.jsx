@@ -115,10 +115,9 @@ const ShopContextProvider = (props) => {
           return;
         }
         throw new Error('Invalid product payload');
-      } catch (err) {
+      } catch {
         setBackendStatus('offline');
         setProducts(fallbackProducts.map((p) => normalizeProduct(p)));
-        toast.warn('Backend unavailable. Showing sample products.');
       }
     };
 

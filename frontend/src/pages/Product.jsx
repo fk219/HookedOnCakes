@@ -6,11 +6,11 @@
 // ... (see git history for full original)
 
 import React, { useContext, useEffect, useState, useRef } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { ShopContext } from '../context/ShopContext';
 import RelatedProducts from '../components/RelatedProducts';
 import ProductReviews from '../components/ProductReviews';
-import { ProductSkeleton, ProductReviewsSkeleton } from '../components/LoadingSkeletons';
+import { ProductSkeleton } from '../components/LoadingSkeletons';
 import { assets } from '../assets/assets';
 import { gsap } from 'gsap';
 
@@ -99,12 +99,17 @@ const Product = () => {
     }
   }, [productData]);
 
-  const allergens = typeof productData?.Allergens === 'string' ? productData.Allergens : '';
+  const allergens =
+    typeof productData?.Allergens === 'string'
+      ? productData.Allergens
+      : typeof productData?.allergens === 'string'
+        ? productData.allergens
+        : '';
   const updatedAllergens = isEggless ? allergens.replace(/Egg,?\s*/i, '') : allergens;
 
   if (!productData) {
     return (
-      <div className="pt-32 pb-24 max-w-7xl mx-auto px-6 md:px-12">
+      <div className="container-editorial py-10 lg:py-16">
         <div className="flex gap-12 sm:gap-16 flex-col sm:flex-row">
           <div className="flex-1"><ProductSkeleton /></div>
           <div className="flex-1"><ProductSkeleton /></div>
@@ -114,15 +119,15 @@ const Product = () => {
   }
 
   return (
-    <div ref={pageRef} className="pt-32 pb-24 max-w-7xl mx-auto px-6 md:px-12 transition-opacity ease-in duration-500 opacity-100">
+    <div ref={pageRef} className="container-editorial py-10 lg:py-16">
       
       {/* ── Breadcrumb ── */}
-      <nav className="flex items-center gap-2 text-xs text-ink/40 font-light mb-12 uppercase tracking-widest">
-        <a href="/" className="hover:text-ink transition-colors">Home</a>
+      <nav className="mb-10 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+        <Link to="/" className="transition-colors hover:text-ink">Home</Link>
         <span>/</span>
-        <a href="/shop" className="hover:text-ink transition-colors">Shop</a>
+        <Link to="/shop" className="transition-colors hover:text-ink">Shop</Link>
         <span>/</span>
-        <span className="text-ink/70">{productData.name}</span>
+        <span className="text-ink">{productData.name}</span>
       </nav>
 
       {/* ── Main Product Split ── */}
@@ -130,27 +135,25 @@ const Product = () => {
         
         {/* LEFT — Image Frame */}
         <div ref={imageRef} className="w-full lg:w-[48%] flex-shrink-0">
-          <div className="relative w-full aspect-[4/5] rounded-[2.5rem] bg-[#FAF8F5] border border-ink/5 overflow-hidden shadow-[0_20px_80px_rgba(38,28,20,0.07)] flex items-center justify-center p-6 group">
-            {/* Ambient glow */}
-            <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-warm-rose/5 rounded-[2.5rem] pointer-events-none" />
-            
+          <div className="group relative aspect-[4/5] w-full overflow-hidden border border-line bg-paper-deep">
             <img
-              className="w-full h-full object-contain rounded-2xl transition-transform duration-700 ease-out group-hover:scale-[1.04] z-10 relative"
+              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               src={image}
               alt={productData.name}
+              width="1200"
+              height="1500"
+              loading="eager"
+              fetchPriority="high"
             />
 
-            {/* Floating badge — Bestseller */}
             {productData.bestseller && (
-              <div className="absolute top-6 left-6 bg-[#1c120a]/80 backdrop-blur-md text-accent text-[9px] font-bold uppercase tracking-[0.25em] px-4 py-2 rounded-full z-20">
-                ★ Signature Best
+              <div className="absolute left-3 top-3 z-20 bg-paper/95 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-ink">
+                Signature best
               </div>
             )}
 
-            {/* Floating badge — Eggless */}
             {productData.isEggless && (
-              <div className="absolute top-6 right-6 bg-white/80 backdrop-blur-md text-green-700 border border-green-200 text-[9px] font-bold uppercase tracking-[0.2em] px-4 py-2 rounded-full flex items-center gap-1.5 z-20">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-600 animate-ping" />
+              <div className="absolute right-3 top-3 z-20 bg-paper/95 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-pistachio">
                 Eggless
               </div>
             )}
@@ -161,12 +164,12 @@ const Product = () => {
         <div ref={infoRef} className="flex-1 flex flex-col gap-0">
           
           {/* Category tag */}
-          <span className="text-[10px] uppercase tracking-[0.35em] text-ink/40 font-semibold">
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
             {productData.category} · Signature Collection
           </span>
 
           {/* Product Name */}
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-light tracking-tight text-ink leading-[1.05] mt-3">
+          <h1 className="mt-4 font-serif text-4xl leading-[0.95] tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl">
             {productData.name}
           </h1>
 
@@ -184,55 +187,70 @@ const Product = () => {
                 </svg>
               ))}
             </div>
-            <span className="text-sm font-light text-ink/50">
-              {averageRating > 0 ? `${averageRating.toFixed(1)} · ` : ''}{numReviews} {numReviews === 1 ? 'review' : 'reviews'}
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              {numReviews > 0
+                ? `${averageRating.toFixed(1)} · ${numReviews} ${numReviews === 1 ? 'review' : 'reviews'}`
+                : 'No reviews yet'}
             </span>
           </div>
 
           {/* Price */}
           <div className="mt-8 flex items-baseline gap-3">
-            <p className="text-4xl sm:text-5xl font-serif font-light text-ink">
+            <p className="font-serif text-4xl text-ink sm:text-5xl">
               {currency}{(productData.sizes?.[size]?.price || productData.price || 0).toLocaleString()}
             </p>
             {size && productData.sizes?.[size]?.serves && (
-              <span className="text-sm text-ink/50 font-light">· Serves {productData.sizes[size].serves}</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                Serves {productData.sizes[size].serves}
+              </span>
             )}
           </div>
 
           {/* Description */}
-          <p className="mt-6 text-ink/60 leading-relaxed font-light text-base md:text-lg max-w-xl">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted">
             {productData.description}
           </p>
 
           {/* Divider */}
-          <div className="w-full h-px bg-ink/8 my-8" />
+          <div className="my-8 h-px w-full bg-line" />
 
           {/* Eggless toggle */}
           <div className="flex items-center gap-4">
             <button
+              type="button"
               onClick={handleEgglessChange}
-              className={`relative w-12 h-6 rounded-full transition-all duration-300 ${isEggless ? 'bg-green-500' : 'bg-ink/15'}`}
+              role="switch"
+              aria-checked={isEggless}
+              aria-label="Make it eggless"
+              className={`relative h-6 w-12 rounded-full transition-colors duration-200 ${
+                isEggless ? 'bg-pistachio' : 'bg-ink/15'
+              }`}
             >
-              <span className={`absolute top-1 w-4 h-4 rounded-full bg-white shadow transition-all duration-300 ${isEggless ? 'left-7' : 'left-1'}`} />
+              <span
+                className={`absolute top-1 h-4 w-4 rounded-full bg-paper transition-[left] duration-200 ${
+                  isEggless ? 'left-7' : 'left-1'
+                }`}
+              />
             </button>
-            <label className="text-sm font-medium text-ink cursor-pointer select-none" onClick={handleEgglessChange}>
-              Make it Eggless
+            <label className="cursor-pointer select-none text-sm text-ink" onClick={handleEgglessChange}>
+              Make it eggless
             </label>
           </div>
 
           {/* Sizes */}
           {productData.sizes && Object.keys(productData.sizes).length > 0 && (
             <div className="flex flex-col gap-4 mt-8">
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-ink/50">Select Weight</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Select Weight</p>
               <div className="flex gap-3 flex-wrap">
                 {Object.keys(productData.sizes).map((key, index) => (
                   <button
                     key={index}
                     onClick={() => handleSizeSelect(key)}
-                    className={`px-6 py-3 rounded-2xl border text-sm font-medium transition-all duration-300 ${
+                    aria-pressed={key === size}
+                    className={`border px-4 py-3 text-sm transition-colors duration-200 ${
                       key === size
-                        ? 'border-accent bg-accent/10 text-ink shadow-sm shadow-accent/10'
-                        : 'border-ink/10 bg-white/60 text-ink/70 hover:border-ink/25 hover:bg-white hover:text-ink'
+                        ? 'border-ink bg-paper-deep text-ink'
+                        : 'border-line bg-transparent text-muted hover:border-ink hover:text-ink'
                     }`}
                   >
                     {key}
@@ -250,16 +268,17 @@ const Product = () => {
           {/* Crumb Flavor */}
           {productData.crumbFlavor && productData.crumbFlavor.length > 0 && (
             <div className="flex flex-col gap-4 mt-6">
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-ink/50">Crumb Flavour</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Crumb Flavour</p>
               <div className="flex gap-3 flex-wrap">
                 {productData.crumbFlavor.map((item, index) => (
                   <button
                     key={index}
                     onClick={() => setCrumbFlavor(item)}
-                    className={`px-6 py-3 rounded-2xl border text-sm font-medium transition-all duration-300 ${
+                    aria-pressed={item === crumbFlavor}
+                    className={`border px-4 py-3 text-sm transition-colors duration-200 ${
                       item === crumbFlavor
-                        ? 'border-accent bg-accent/10 text-ink shadow-sm'
-                        : 'border-ink/10 bg-white/60 text-ink/70 hover:border-ink/25 hover:bg-white hover:text-ink'
+                        ? 'border-ink bg-paper-deep text-ink'
+                        : 'border-line bg-transparent text-muted hover:border-ink hover:text-ink'
                     }`}
                   >
                     {item}
@@ -272,16 +291,17 @@ const Product = () => {
           {/* Shape */}
           {productData.shape && productData.shape.length > 0 && (
             <div className="flex flex-col gap-4 mt-6">
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-ink/50">Shape</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Shape</p>
               <div className="flex gap-3 flex-wrap">
                 {productData.shape.map((item, index) => (
                   <button
                     key={index}
                     onClick={() => setShape(item)}
-                    className={`px-6 py-3 rounded-2xl border text-sm font-medium transition-all duration-300 ${
+                    aria-pressed={item === shape}
+                    className={`border px-4 py-3 text-sm transition-colors duration-200 ${
                       item === shape
-                        ? 'border-accent bg-accent/10 text-ink shadow-sm'
-                        : 'border-ink/10 bg-white/60 text-ink/70 hover:border-ink/25 hover:bg-white hover:text-ink'
+                        ? 'border-ink bg-paper-deep text-ink'
+                        : 'border-line bg-transparent text-muted hover:border-ink hover:text-ink'
                     }`}
                   >
                     {item}
@@ -295,26 +315,19 @@ const Product = () => {
           <div className="flex flex-col sm:flex-row gap-4 mt-10">
             <button
               onClick={() => addToCart(productData._id, isEggless, size, crumbFlavor, shape)}
-              className="flex-1 sm:flex-none bg-[#1c120a] text-[#FAF8F5] hover:bg-accent hover:text-[#1c120a] px-12 py-4.5 text-[11px] font-bold rounded-full shadow-lg shadow-ink/10 hover:shadow-accent/20 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 uppercase tracking-widest"
+              className="btn btn-primary flex-1 sm:flex-none"
             >
-              Add to Cart
+              Add to cart
             </button>
-            <button
-              onClick={() => window.location.href = '/contact'}
-              className="flex-1 sm:flex-none border border-ink/15 text-ink hover:bg-ink/5 px-10 py-4.5 text-[11px] font-bold rounded-full transition-all duration-300 uppercase tracking-widest"
-            >
-              Custom Order
-            </button>
+            <Link to="/contact" className="btn btn-outline flex-1 sm:flex-none">
+              Custom order
+            </Link>
           </div>
 
           {/* Fine policies note */}
-          <div className="mt-8 flex flex-col gap-2 text-sm text-ink/40 font-light border-t border-ink/5 pt-6">
-            <span className="flex items-center gap-2">
-              <span className="text-green-500">✓</span> Made with fresh & premium ingredients
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="text-amber-500">◆</span> No exchange / no refund policy
-            </span>
+          <div className="mt-8 space-y-2 border-t border-line pt-6 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            <p>Made to order · Fresh ingredients</p>
+            <p>No exchange or refund on custom cakes</p>
           </div>
         </div>
       </div>
@@ -342,7 +355,7 @@ const Product = () => {
 
         {/* Reviews panel */}
         {activeTab === 'reviews' && (
-          <div className="border border-ink/5 bg-[#FAF8F5] px-8 py-8 rounded-3xl shadow-sm mb-10">
+          <div className="mb-10 border border-line bg-paper p-6">
             <ProductReviews productId={productId} />
           </div>
         )}
@@ -352,9 +365,9 @@ const Product = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             
             {/* Overview card */}
-            <div className="bg-white border border-ink/5 rounded-3xl p-8 shadow-sm">
+            <div className="border border-line bg-paper p-6">
               <h2 className="font-serif text-2xl text-ink tracking-tight mb-6 flex items-center gap-3">
-                <span className="w-1 h-6 bg-accent rounded-full" />
+                <span className="h-px w-6 bg-honey" />
                 Overview
               </h2>
               <ul className="space-y-4">
@@ -376,9 +389,9 @@ const Product = () => {
             </div>
 
             {/* Allergens card */}
-            <div className="bg-white border border-ink/5 rounded-3xl p-8 shadow-sm">
+            <div className="border border-line bg-paper p-6">
               <h2 className="font-serif text-2xl text-ink tracking-tight mb-6 flex items-center gap-3">
-                <span className="w-1 h-6 bg-warm-rose rounded-full" />
+                <span className="h-px w-6 bg-berry" />
                 Allergens
               </h2>
               <p className="text-ink/60 font-light leading-relaxed text-sm">
@@ -386,7 +399,7 @@ const Product = () => {
               </p>
 
               <h2 className="font-serif text-2xl text-ink tracking-tight mt-8 mb-6 flex items-center gap-3">
-                <span className="w-1 h-6 bg-green-400 rounded-full" />
+                <span className="h-px w-6 bg-pistachio" />
                 Delivery
               </h2>
               <ul className="space-y-3 text-ink/60 font-light text-sm">
@@ -396,9 +409,9 @@ const Product = () => {
             </div>
 
             {/* Care Instructions — full width */}
-            <div className="bg-white border border-ink/5 rounded-3xl p-8 shadow-sm sm:col-span-2">
+            <div className="border border-line bg-paper p-6 sm:col-span-2">
               <h2 className="font-serif text-2xl text-ink tracking-tight mb-6 flex items-center gap-3">
-                <span className="w-1 h-6 bg-blue-300 rounded-full" />
+                <span className="h-px w-6 bg-honey" />
                 Care Instructions
               </h2>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-ink/60 font-light text-sm list-none">
@@ -416,9 +429,7 @@ const Product = () => {
                   </li>
                 ))}
               </ul>
-              <p className="font-serif text-ink/60 text-center mt-8 text-lg tracking-tight">
-                Enjoy your cake ✨
-              </p>
+
             </div>
           </div>
         )}

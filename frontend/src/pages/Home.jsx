@@ -1,32 +1,36 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import Hero from '../components/Hero';
-import SeasonalSpecials from '../components/SeasonalSpecials';
-import BestSeller from '../components/BestSeller';
-import OurPolicy from '../components/OurPolicy';
-import NewsletterBox from '../components/NewsletterBox';
-import WhyChooseUs from '../components/WhyChooseUs';
+import Atelier from '../components/atelier/Atelier';
+import Collection from '../components/Collection';
+import HouseStory from '../components/HouseStory';
+import FinalCta from '../components/FinalCta';
 
-function Home() {
+const Home = () => {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash !== '#atelier') return undefined;
+
+    const frame = window.requestAnimationFrame(() => {
+      const target = document.getElementById('atelier');
+      if (!target) return;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [hash]);
+
   return (
-    <div className="flex flex-col pb-28 bg-[#FAF8F5]">
-      {/* Cinematic Full-Bleed Hero */}
+    <div className="bg-paper">
       <Hero />
-
-      {/* Seasonal & Best Seller Shelves */}
-      <SeasonalSpecials />
-      <BestSeller />
-
-      {/* Unified Luxury Brand Grid Section */}
-      <div className="bg-mist/30 border-y border-ink/5 py-16 my-24 w-full">
-        <WhyChooseUs />
-        <div className="max-w-6xl mx-auto border-t border-ink/5 my-8 opacity-60"></div>
-        <OurPolicy />
-      </div>
-
-      {/* Newsletter */}
-      <NewsletterBox />
+      <Atelier />
+      <Collection />
+      <HouseStory />
+      <FinalCta />
     </div>
   );
-}
+};
 
 export default Home;

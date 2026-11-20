@@ -31,6 +31,7 @@ for (const file of envCandidateFiles) {
 
 // App Config
 const app = express();
+app.set('trust proxy', 1);
 const port = process.env.PORT || 5000;
 const isTest = process.env.NODE_ENV === 'test' || Boolean(process.env.JEST_WORKER_ID);
 

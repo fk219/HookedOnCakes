@@ -17,8 +17,8 @@ import { ProductGridSkeleton } from '../components/LoadingSkeletons';
 
 // Centralized styles with Tailwind and custom colors
 const STYLES = {
-  container: 'pt-32 pb-24 max-w-7xl mx-auto px-6 md:px-12',
-  filterToggleBtn: 'flex items-center gap-2 px-6 py-2.5 rounded-full border border-ink/10 bg-white hover:bg-ink/5 transition shadow-sm font-light text-sm sm:text-base text-ink',
+  container: 'container-editorial py-10 lg:py-16',
+  filterToggleBtn: 'flex items-center gap-2 border border-line bg-transparent px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ink transition-colors hover:border-ink',
   
   // Drawer styles
   drawerOverlay: 'fixed inset-0 bg-ink/20 backdrop-blur-sm z-40 transition-opacity duration-300',
@@ -30,13 +30,13 @@ const STYLES = {
   filterTitle: 'mb-4 text-xs font-bold uppercase tracking-widest text-ink/70 flex items-center gap-2',
   filterLabel: 'flex items-center gap-3 cursor-pointer rounded-lg px-2 py-2 text-ink/80 hover:bg-ink/5 hover:text-ink transition font-light',
   
-  sortContainer: 'relative text-sm sm:text-base text-ink',
-  sortButton: 'rounded-full border border-ink/10 bg-white px-6 py-2.5 flex items-center gap-3 cursor-pointer hover:border-ink/30 transition shadow-sm font-light',
-  sortDropdown: 'absolute top-full right-0 mt-2 w-48 rounded-xl border border-ink/10 bg-white shadow-lg z-10 overflow-hidden',
-  sortOption: 'flex items-center gap-2 px-4 py-3 hover:bg-ink/5 cursor-pointer transition font-light text-sm',
+  sortContainer: 'relative text-sm text-ink',
+  sortButton: 'flex cursor-pointer items-center gap-3 border border-line bg-transparent px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors hover:border-ink',
+  sortDropdown: 'absolute right-0 top-full z-10 mt-2 w-52 overflow-hidden border border-line bg-paper',
+  sortOption: 'flex cursor-pointer items-center gap-2 px-4 py-3 text-sm transition-colors hover:bg-paper-deep',
   
-  productGrid: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-16',
-  noProductsMessage: 'text-center text-ink/50 py-20 text-lg font-light',
+  productGrid: 'grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3',
+  noProductsMessage: 'py-20 text-center text-muted',
   checkbox: 'form-checkbox text-ink border-ink/20 focus:ring-ink h-4 w-4 rounded transition-colors'
 };
 
@@ -408,9 +408,9 @@ const Shop = () => {
   return (
     <div className={STYLES.container}>
       {/* Top Header - Filters Toggle & Sort */}
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-10 border-b border-ink/5 pb-6">
+      <div className="mb-10 flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-6">
-          <Title text1={'Sweet'} text2={'Selection'} />
+          <Title text1={'The'} text2={'Collection'} />
           <button 
             onClick={() => setShowFilter(true)}
             className={STYLES.filterToggleBtn}

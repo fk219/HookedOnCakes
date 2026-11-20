@@ -1,62 +1,77 @@
-import React, { useContext } from 'react';
-import { ShopContext } from '../context/ShopContext';
+import React, { useContext, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ShopContext } from '../context/ShopContext';
 import { assets } from '../assets/assets';
+import { optimizeImage } from '../utils/images';
 
-const ProductItem = ({ id, image, name, price, isEggless, bestseller }) => {
+const ProductItem = ({
+  id,
+  image,
+  name,
+  price,
+  category,
+  isEggless,
+  bestseller,
+  large = false,
+  priority = false,
+}) => {
   const { currency } = useContext(ShopContext);
-  const imageUrl = Array.isArray(image) ? image[0] : image || assets.product_placeholder;
+  const initialImage = Array.isArray(image) ? image[0] : image;
+  const [imageSrc, setImageSrc] = useState(initialImage || assets.product_placeholder);
+
+  const imageUrl = optimizeImage(imageSrc, large ? 1200 : 800);
 
   return (
-    <Link className="group block text-ink cursor-pointer w-full" to={`/product/${id}`}>
-      {/* Immersive Image Frame */}
-      <div className="relative overflow-hidden rounded-[2.5rem] border border-ink/5 bg-[#FAF8F5] shadow-[0_4px_20px_rgba(0,0,0,0.01)] transition-all duration-500 group-hover:shadow-[0_24px_50px_rgba(38,28,20,0.06)] group-hover:-translate-y-3">
-        
-        {/* Floating Luxury Patisserie Ribbon Badges */}
-        <div className="absolute top-4 left-4 right-4 flex flex-wrap gap-2 z-20 pointer-events-none">
-          {bestseller && (
-            <span className="bg-[#FAF8F5]/90 backdrop-blur-md text-accent border border-accent/20 text-[9px] font-bold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full shadow-sm">
-              ★ Signature Best
-            </span>
-          )}
-          {isEggless && (
-            <span className="bg-[#FAF8F5]/90 backdrop-blur-md text-[#15803D] border border-[#15803D]/20 text-[9px] font-bold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#15803D] animate-ping"></span> Eggless
-            </span>
-          )}
-        </div>
+    <Link className="group block" to={`/product/${id}`}>
+      <div
+        className={`relative overflow-hidden border border-line bg-paper-deep ${
+          large ? 'aspect-[4/5]' : 'aspect-[3/4]'
+        }`}
+      >
+        <img
+          src={imageUrl}
+          alt={name}
+          width={large ? 1200 : 800}
+          height={large ? 1500 : 1000}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
+          decoding="async"
+          onError={() => setImageSrc(assets.product_placeholder)}
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        />
 
-        {/* Ambient Dark Curtain Overlay on Hover */}
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
-        
-        {/* The Product Artwork (Image) */}
-        <div className="w-full aspect-[4/5] bg-mist/10 flex items-center justify-center overflow-hidden">
-          <img
-            src={imageUrl}
-            alt={name}
-            className="w-full h-full object-cover transition-transform duration-[1.2s] cubic-bezier(0.25, 1, 0.5, 1) group-hover:scale-[1.05]"
-            loading="lazy"
-          />
-        </div>
-        
-        {/* Fine Floating CTA indicator */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 z-20">
-          <span className="bg-[#261C14] text-[#FAF8F5] text-[10px] font-bold uppercase tracking-[0.25em] px-8 py-3 rounded-full shadow-lg">
-            View Creation
-          </span>
-        </div>
+        {(bestseller || isEggless) && (
+          <div className="absolute left-3 top-3 flex flex-col items-start gap-1">
+            {bestseller && (
+              <span className="bg-paper/95 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-ink">
+                Best seller
+              </span>
+            )}
+            {isEggless && (
+              <span className="bg-paper/95 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-pistachio">
+                Eggless
+              </span>
+            )}
+          </div>
+        )}
       </div>
-      
-      {/* Large Bespoke Typographic Labels */}
-      <div className="pt-6 pb-2 px-2 text-center sm:text-left flex flex-col items-center sm:items-start">
-        <span className="text-[10px] uppercase tracking-[0.3em] text-ink/40 font-semibold mb-1.5">
-          Signature Collection
-        </span>
-        <h3 className="text-xl sm:text-2xl md:text-3xl font-serif font-light tracking-tight text-ink leading-tight mb-2 group-hover:text-accent transition-colors duration-300">
-          {name}
-        </h3>
-        <p className="text-lg md:text-xl font-medium text-accent">
-          {currency} {price.toLocaleString()}
+
+      <div className="mt-4 flex items-start justify-between gap-4 border-b border-line pb-4">
+        <div className="min-w-0">
+          <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+            {category || 'Patisserie'}
+          </p>
+          <h3
+            className={`mt-1 leading-tight text-ink transition-colors group-hover:text-honey ${
+              large ? 'font-serif text-3xl sm:text-4xl' : 'font-serif text-2xl'
+            }`}
+          >
+            {name}
+          </h3>
+        </div>
+        <p className="shrink-0 pt-4 font-mono text-xs text-muted">
+          {currency}
+          {Number(price).toLocaleString('en-IN')}
         </p>
       </div>
     </Link>

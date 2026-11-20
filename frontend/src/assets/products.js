@@ -1,575 +1,215 @@
 export const products = [
-  // Cakes Category
   {
     _id: 'cake001',
-    name: 'Dark Chocolate Truffle Cake',
-    description: 'A rich and decadent dark chocolate cake layered with chocolate ganache and decorated with chocolate shavings.',
-    price: 280,
+    name: 'Royal Chocolate Truffle',
+    description:
+      'A rich chocolate truffle cake with glossy ganache, chocolate shavings, and gold leaf accents. Luxurious and decadent.',
     category: 'Cakes',
     subCategory: 'Chocolate',
+    image: [
+      'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=800',
+    ],
+    price: 650,
     sizes: {
-      '1/2 Kg': {
-        price: 280,
-        portion: 16,
-        weight: '1/2 Kg',
-        serves: '4-6 People'
-      },
-      '01 Kg': {
-        price: 500,
-        portion: 24,
-        weight: '1 Kg',
-        serves: '6-8 People'
-      },
-      "02 Kg's": {
-        price: 900,
-        portion: 32,
-        weight: '2 Kg',
-        serves: '10-12 People'
-      },
-      "05 Kg's": {
-        price: 2000,
-        portion: 50,
-        weight: '5 Kg',
-        serves: '12-25 People'
-      }
+      '1/2 Kg': { price: 650, portion: 4, weight: '0.5 Kg', serves: '4-6 people' },
+      '1 Kg': { price: 1200, portion: 8, weight: '1 Kg', serves: '8-10 people' },
     },
     date: 1716634345448,
-    isEggless: false,
+    isEggless: true,
     flavour: 'Chocolate',
-    Shape: ['Round', 'Heart', 'Square'],
-    crumbFlavor: ['Chocolate', 'Vanilla'],
+    shape: ['Round', 'Heart'],
+    crumbFlavor: ['Chocolate'],
     bestseller: true,
-    Allergens: 'Egg, Wheat, Milk',
-    Serves: []
+    allergens: 'Gluten, Milk, Soy',
+    Allergens: 'Gluten, Milk, Soy',
   },
   {
     _id: 'cake002',
-    name: 'Classic Vanilla Bean Cake',
-    description: 'Light and fluffy vanilla cake with real vanilla bean, layered with vanilla buttercream frosting.',
-    price: 250,
+    name: 'Red Velvet Romance',
+    description:
+      'A crimson cake with layers of velvety cocoa crumb and smooth cream cheese frosting, finished with elegant cake crumbs.',
     category: 'Cakes',
     subCategory: 'Vanilla',
+    image: [
+      'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&q=80&w=800',
+    ],
+    price: 700,
     sizes: {
-      '1/2 Kg': {
-        price: 250,
-        portion: 16,
-        weight: '1/2 Kg',
-        serves: '4-6 People'
-      },
-      '01 Kg': {
-        price: 450,
-        portion: 24,
-        weight: '1 Kg',
-        serves: '6-8 People'
-      },
-      "02 Kg's": {
-        price: 850,
-        portion: 32,
-        weight: '2 Kg',
-        serves: '10-12 People'
-      },
-      "05 Kg's": {
-        price: 1800,
-        portion: 50,
-        weight: '5 Kg',
-        serves: '12-25 People'
-      }
+      '1/2 Kg': { price: 700, portion: 4, weight: '0.5 Kg', serves: '4-6 people' },
+      '1 Kg': { price: 1300, portion: 8, weight: '1 Kg', serves: '8-10 people' },
     },
     date: 1716634345449,
     isEggless: false,
     flavour: 'Vanilla',
-    Shape: ['Round', 'Square'],
-    crumbFlavor: ['Vanilla'],
-    bestseller: false,
-    Allergens: 'Egg, Wheat, Milk',
-    Serves: []
+    shape: ['Heart', 'Round'],
+    crumbFlavor: ['Vanilla', 'Chocolate'],
+    bestseller: true,
+    allergens: 'Gluten, Milk, Eggs',
+    Allergens: 'Gluten, Milk, Eggs',
   },
   {
     _id: 'cake003',
-    name: 'Fresh Strawberry Delight',
-    description: 'Fresh strawberry cake with real fruit pieces, topped with strawberry compote and whipped cream.',
-    price: 300,
+    name: 'Exotic Mango Paradise',
+    description:
+      'Light vanilla sponge filled with fresh mango compote and frosted with whipped mango cream. A summertime cake.',
     category: 'Cakes',
     subCategory: 'Fruit',
+    image: [
+      'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&q=80&w=800',
+    ],
+    price: 680,
     sizes: {
-      '1/2 Kg': {
-        price: 300,
-        portion: 16,
-        weight: '1/2 Kg',
-        serves: '4-6 People'
-      },
-      '01 Kg': {
-        price: 550,
-        portion: 24,
-        weight: '1 Kg',
-        serves: '6-8 People'
-      },
-      "02 Kg's": {
-        price: 1000,
-        portion: 32,
-        weight: '2 Kg',
-        serves: '10-12 People'
-      },
-      "05 Kg's": {
-        price: 2200,
-        portion: 50,
-        weight: '5 Kg',
-        serves: '12-25 People'
-      }
+      '1/2 Kg': { price: 680, portion: 4, weight: '0.5 Kg', serves: '4-6 people' },
+      '1 Kg': { price: 1250, portion: 8, weight: '1 Kg', serves: '8-10 people' },
     },
     date: 1716634345450,
     isEggless: true,
-    flavour: 'Strawberry',
-    Shape: ['Round', 'Heart'],
-    crumbFlavor: ['Vanilla', 'Strawberry'],
-    bestseller: true,
-    Allergens: 'Wheat, Milk',
-    Serves: []
-  },
-  {
-    _id: 'cake004',
-    name: 'Triple Chocolate Mousse',
-    description: 'Three layers of chocolate mousse - dark, milk, and white chocolate - on a chocolate sponge base.',
-    price: 320,
-    category: 'Cakes',
-    subCategory: 'Chocolate',
-    sizes: {
-      '1/2 Kg': {
-        price: 320,
-        portion: 16,
-        weight: '1/2 Kg',
-        serves: '4-6 People'
-      },
-      '01 Kg': {
-        price: 580,
-        portion: 24,
-        weight: '1 Kg',
-        serves: '6-8 People'
-      },
-      "02 Kg's": {
-        price: 1100,
-        portion: 32,
-        weight: '2 Kg',
-        serves: '10-12 People'
-      },
-      "05 Kg's": {
-        price: 2500,
-        portion: 50,
-        weight: '5 Kg',
-        serves: '12-25 People'
-      }
-    },
-    date: 1716634345451,
-    isEggless: false,
-    flavour: 'Chocolate',
-    Shape: ['Round'],
-    crumbFlavor: ['Chocolate'],
-    bestseller: true,
-    Allergens: 'Egg, Wheat, Milk',
-    Serves: []
-  },
-  {
-    _id: 'cake005',
-    name: 'French Vanilla Raspberry',
-    description: 'Delicate vanilla cake filled with raspberry preserve and topped with fresh raspberries.',
-    price: 290,
-    category: 'Cakes',
-    subCategory: 'Vanilla',
-    sizes: {
-      '1/2 Kg': {
-        price: 290,
-        portion: 16,
-        weight: '1/2 Kg',
-        serves: '4-6 People'
-      },
-      '01 Kg': {
-        price: 520,
-        portion: 24,
-        weight: '1 Kg',
-        serves: '6-8 People'
-      },
-      "02 Kg's": {
-        price: 950,
-        portion: 32,
-        weight: '2 Kg',
-        serves: '10-12 People'
-      },
-      "05 Kg's": {
-        price: 2100,
-        portion: 50,
-        weight: '5 Kg',
-        serves: '12-25 People'
-      }
-    },
-    date: 1716634345452,
-    isEggless: false,
-    flavour: 'Vanilla',
-    Shape: ['Round', 'Square'],
+    flavour: 'Mango',
+    shape: ['Round'],
     crumbFlavor: ['Vanilla'],
     bestseller: false,
-    Allergens: 'Egg, Wheat, Milk',
-    Serves: []
+    allergens: 'Gluten, Milk',
+    Allergens: 'Gluten, Milk',
   },
-
-  // Donuts Category
   {
     _id: 'donut001',
-    name: 'Classic Chocolate Glazed',
-    description: 'Traditional ring donut with rich chocolate glaze and chocolate sprinkles.',
-    price: 60,
+    name: 'Golden Glazed Classic',
+    description:
+      'Soft donut rings dipped in a warm vanilla bean glaze. Simple, sweet, and made for sharing.',
     category: 'Donuts',
-    subCategory: 'Chocolate',
+    subCategory: 'Vanilla',
+    image: [
+      'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&q=80&w=800',
+    ],
+    price: 350,
     sizes: {
-      'Single': {
-        price: 60,
-        portion: 1,
-        weight: '80g',
-        serves: '1 Person'
-      },
-      'Box of 6': {
-        price: 330,
-        portion: 6,
-        weight: '480g',
-        serves: '6 People'
-      },
-      'Box of 12': {
-        price: 600,
-        portion: 12,
-        weight: '960g',
-        serves: '12 People'
-      }
+      '1/2 Kg': { price: 350, portion: 6, weight: '0.5 Kg', serves: 'Pack of 6' },
     },
-    date: 1716634345453,
-    isEggless: false,
-    flavour: 'Chocolate',
-    Shape: ['Ring'],
+    date: 1716634345451,
+    isEggless: true,
+    flavour: 'Vanilla',
+    shape: ['Ring'],
     crumbFlavor: ['Vanilla'],
     bestseller: true,
-    Allergens: 'Egg, Wheat, Milk',
-    Serves: []
+    allergens: 'Gluten, Milk',
+    Allergens: 'Gluten, Milk',
   },
   {
     _id: 'donut002',
-    name: 'Vanilla Bean Filled',
-    description: 'Soft donut filled with vanilla bean custard and dusted with powdered sugar.',
-    price: 65,
+    name: 'Double Chocolate Oreo Crush',
+    description:
+      'Dark chocolate glazed donuts topped with crushed Oreo biscuits and a white chocolate drizzle.',
     category: 'Donuts',
-    subCategory: 'Vanilla',
+    subCategory: 'Chocolate',
+    image: [
+      'https://images.unsplash.com/photo-1612240498936-65f5101365d2?auto=format&fit=crop&q=80&w=800',
+    ],
+    price: 400,
     sizes: {
-      'Single': {
-        price: 65,
-        portion: 1,
-        weight: '90g',
-        serves: '1 Person'
-      },
-      'Box of 6': {
-        price: 360,
-        portion: 6,
-        weight: '540g',
-        serves: '6 People'
-      },
-      'Box of 12': {
-        price: 650,
-        portion: 12,
-        weight: '1080g',
-        serves: '12 People'
-      }
+      '1/2 Kg': { price: 400, portion: 6, weight: '0.5 Kg', serves: 'Pack of 6' },
+      '1 Kg': { price: 750, portion: 12, weight: '1 Kg', serves: 'Pack of 12' },
     },
-    date: 1716634345454,
-    isEggless: false,
-    flavour: 'Vanilla',
-    Shape: ['Round'],
-    crumbFlavor: ['Vanilla'],
+    date: 1716634345452,
+    isEggless: true,
+    flavour: 'Chocolate',
+    shape: ['Ring'],
+    crumbFlavor: ['Chocolate'],
     bestseller: false,
-    Allergens: 'Egg, Wheat, Milk',
-    Serves: []
+    allergens: 'Gluten, Milk, Soy',
+    Allergens: 'Gluten, Milk, Soy',
   },
   {
     _id: 'donut003',
-    name: 'Mixed Berry Filled',
-    description: 'Fresh donut filled with mixed berry compote and topped with berry glaze.',
-    price: 70,
+    name: 'Pink Sprinkles & Cream',
+    description:
+      'Classic donuts dipped in strawberry glaze and covered with rainbow sprinkles. Joy in every bite.',
     category: 'Donuts',
     subCategory: 'Fruit',
+    image: [
+      'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&q=80&w=800',
+    ],
+    price: 380,
     sizes: {
-      'Single': {
-        price: 70,
-        portion: 1,
-        weight: '90g',
-        serves: '1 Person'
-      },
-      'Box of 6': {
-        price: 390,
-        portion: 6,
-        weight: '540g',
-        serves: '6 People'
-      },
-      'Box of 12': {
-        price: 700,
-        portion: 12,
-        weight: '1080g',
-        serves: '12 People'
-      }
+      '1/2 Kg': { price: 380, portion: 6, weight: '0.5 Kg', serves: 'Pack of 6' },
     },
-    date: 1716634345455,
+    date: 1716634345453,
     isEggless: true,
-    flavour: 'Mixed Berry',
-    Shape: ['Round'],
-    crumbFlavor: ['Vanilla'],
+    flavour: 'Strawberry',
+    shape: ['Ring'],
+    crumbFlavor: ['Strawberry'],
     bestseller: true,
-    Allergens: 'Wheat, Milk',
-    Serves: []
+    allergens: 'Gluten, Milk',
+    Allergens: 'Gluten, Milk',
   },
-  {
-    _id: 'donut004',
-    name: 'Triple Chocolate',
-    description: 'Chocolate donut with chocolate filling and chocolate ganache topping.',
-    price: 75,
-    category: 'Donuts',
-    subCategory: 'Chocolate',
-    sizes: {
-      'Single': {
-        price: 75,
-        portion: 1,
-        weight: '100g',
-        serves: '1 Person'
-      },
-      'Box of 6': {
-        price: 420,
-        portion: 6,
-        weight: '600g',
-        serves: '6 People'
-      },
-      'Box of 12': {
-        price: 750,
-        portion: 12,
-        weight: '1200g',
-        serves: '12 People'
-      }
-    },
-    date: 1716634345456,
-    isEggless: false,
-    flavour: 'Chocolate',
-    Shape: ['Round'],
-    crumbFlavor: ['Chocolate'],
-    bestseller: true,
-    Allergens: 'Egg, Wheat, Milk',
-    Serves: []
-  },
-  {
-    _id: 'donut005',
-    name: 'Vanilla Sprinkle',
-    description: 'Classic vanilla glazed donut covered in rainbow sprinkles.',
-    price: 60,
-    category: 'Donuts',
-    subCategory: 'Vanilla',
-    sizes: {
-      'Single': {
-        price: 60,
-        portion: 1,
-        weight: '80g',
-        serves: '1 Person'
-      },
-      'Box of 6': {
-        price: 330,
-        portion: 6,
-        weight: '480g',
-        serves: '6 People'
-      },
-      'Box of 12': {
-        price: 600,
-        portion: 12,
-        weight: '960g',
-        serves: '12 People'
-      }
-    },
-    date: 1716634345457,
-    isEggless: false,
-    flavour: 'Vanilla',
-    Shape: ['Ring'],
-    crumbFlavor: ['Vanilla'],
-    bestseller: false,
-    Allergens: 'Egg, Wheat, Milk',
-    Serves: []
-  },
-
-  // Brownies Category
   {
     _id: 'brownie001',
-    name: 'Classic Fudge Brownie',
-    description: 'Rich, dense chocolate brownie with a fudgy center.',
-    price: 50,
+    name: 'Salted Caramel Fudge Brownie',
+    description:
+      'Dense chocolate brownies marbled with house-made salted caramel and a pinch of flaky sea salt.',
     category: 'Brownies',
     subCategory: 'Chocolate',
+    image: [
+      'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&q=80&w=800',
+    ],
+    price: 450,
     sizes: {
-      'Single': {
-        price: 50,
-        portion: 1,
-        weight: '70g',
-        serves: '1 Person'
-      },
-      'Box of 6': {
-        price: 270,
-        portion: 6,
-        weight: '420g',
-        serves: '6 People'
-      },
-      'Box of 12': {
-        price: 500,
-        portion: 12,
-        weight: '840g',
-        serves: '12 People'
-      }
+      '1/2 Kg': { price: 450, portion: 6, weight: '0.5 Kg', serves: 'Pack of 6' },
+      '1 Kg': { price: 850, portion: 12, weight: '1 Kg', serves: 'Pack of 12' },
     },
-    date: 1716634345458,
-    isEggless: false,
+    date: 1716634345454,
+    isEggless: true,
     flavour: 'Chocolate',
-    Shape: ['Square'],
+    shape: ['Square'],
     crumbFlavor: ['Chocolate'],
     bestseller: true,
-    Allergens: 'Egg, Wheat, Milk',
-    Serves: []
+    allergens: 'Gluten, Milk',
+    Allergens: 'Gluten, Milk',
   },
   {
     _id: 'brownie002',
-    name: 'Vanilla Blondie',
-    description: 'Buttery vanilla brownie with white chocolate chips.',
-    price: 55,
+    name: 'Double Chocolate Walnut Brownie',
+    description:
+      'Gooey chocolate brownies loaded with dark chocolate chunks and toasted walnuts.',
     category: 'Brownies',
-    subCategory: 'Vanilla',
+    subCategory: 'Chocolate',
+    image: [
+      'https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&q=80&w=800',
+    ],
+    price: 420,
     sizes: {
-      'Single': {
-        price: 55,
-        portion: 1,
-        weight: '70g',
-        serves: '1 Person'
-      },
-      'Box of 6': {
-        price: 300,
-        portion: 6,
-        weight: '420g',
-        serves: '6 People'
-      },
-      'Box of 12': {
-        price: 550,
-        portion: 12,
-        weight: '840g',
-        serves: '12 People'
-      }
+      '1/2 Kg': { price: 420, portion: 6, weight: '0.5 Kg', serves: 'Pack of 6' },
+      '1 Kg': { price: 800, portion: 12, weight: '1 Kg', serves: 'Pack of 12' },
     },
-    date: 1716634345459,
+    date: 1716634345455,
     isEggless: false,
-    flavour: 'Vanilla',
-    Shape: ['Square'],
-    crumbFlavor: ['Vanilla'],
+    flavour: 'Chocolate',
+    shape: ['Square'],
+    crumbFlavor: ['Chocolate'],
     bestseller: false,
-    Allergens: 'Egg, Wheat, Milk',
-    Serves: []
+    allergens: 'Gluten, Milk, Eggs, Nuts',
+    Allergens: 'Gluten, Milk, Eggs, Nuts',
   },
   {
     _id: 'brownie003',
-    name: 'Raspberry Swirl Brownie',
-    description: 'Dark chocolate brownie with fresh raspberry swirl and white chocolate chunks.',
-    price: 60,
-    category: 'Brownies',
-    subCategory: 'Fruit',
-    sizes: {
-      'Single': {
-        price: 60,
-        portion: 1,
-        weight: '70g',
-        serves: '1 Person'
-      },
-      'Box of 6': {
-        price: 330,
-        portion: 6,
-        weight: '420g',
-        serves: '6 People'
-      },
-      'Box of 12': {
-        price: 600,
-        portion: 12,
-        weight: '840g',
-        serves: '12 People'
-      }
-    },
-    date: 1716634345460,
-    isEggless: true,
-    flavour: 'Raspberry',
-    Shape: ['Square'],
-    crumbFlavor: ['Chocolate'],
-    bestseller: true,
-    Allergens: 'Wheat, Milk',
-    Serves: []
-  },
-  {
-    _id: 'brownie004',
-    name: 'Triple Chocolate Chunk',
-    description: 'Decadent brownie with dark, milk, and white chocolate chunks throughout.',
-    price: 65,
-    category: 'Brownies',
-    subCategory: 'Chocolate',
-    sizes: {
-      'Single': {
-        price: 65,
-        portion: 1,
-        weight: '75g',
-        serves: '1 Person'
-      },
-      'Box of 6': {
-        price: 360,
-        portion: 6,
-        weight: '450g',
-        serves: '6 People'
-      },
-      'Box of 12': {
-        price: 650,
-        portion: 12,
-        weight: '900g',
-        serves: '12 People'
-      }
-    },
-    date: 1716634345461,
-    isEggless: false,
-    flavour: 'Chocolate',
-    Shape: ['Square'],
-    crumbFlavor: ['Chocolate'],
-    bestseller: true,
-    Allergens: 'Egg, Wheat, Milk',
-    Serves: []
-  },
-  {
-    _id: 'brownie005',
-    name: 'Vanilla Cream Cheese Brownie',
-    description: 'Classic chocolate brownie swirled with vanilla cream cheese for a marbled effect.',
-    price: 70,
+    name: 'Red Velvet Cream Cheese Swirl',
+    description:
+      'Chewy red velvet brownie squares swirled with a sweet cream cheese layer. A dessert-table centrepiece.',
     category: 'Brownies',
     subCategory: 'Vanilla',
+    image: [
+      'https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&q=80&w=800',
+    ],
+    price: 480,
     sizes: {
-      'Single': {
-        price: 70,
-        portion: 1,
-        weight: '80g',
-        serves: '1 Person'
-      },
-      'Box of 6': {
-        price: 390,
-        portion: 6,
-        weight: '480g',
-        serves: '6 People'
-      },
-      'Box of 12': {
-        price: 700,
-        portion: 12,
-        weight: '960g',
-        serves: '12 People'
-      }
+      '1/2 Kg': { price: 480, portion: 6, weight: '0.5 Kg', serves: 'Pack of 6' },
     },
-    date: 1716634345462,
-    isEggless: false,
+    date: 1716634345456,
+    isEggless: true,
     flavour: 'Vanilla',
-    bestseller: false,
-    Allergens: 'Egg, Wheat, Milk',
-    Serves: []
-  }
+    shape: ['Square'],
+    crumbFlavor: ['Vanilla', 'Chocolate'],
+    bestseller: true,
+    allergens: 'Gluten, Milk',
+    Allergens: 'Gluten, Milk',
+  },
 ];
