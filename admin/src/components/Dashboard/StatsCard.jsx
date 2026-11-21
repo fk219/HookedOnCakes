@@ -1,7 +1,6 @@
 import React from 'react';
-import { FiTrendingUp, FiTrendingDown } from 'react-icons/fi';
 
-const StatsCard = ({ title, value, change, changeType, icon: Icon, color }) => {
+const StatsCard = ({ title, value, icon: Icon, color }) => {
   const colorClasses = {
     blue: 'bg-amber-500', // Amber
     green: 'bg-emerald-600', // Premium Mint
@@ -23,22 +22,6 @@ const StatsCard = ({ title, value, change, changeType, icon: Icon, color }) => {
         <div className={`p-3.5 rounded-2xl shadow-inner ${colorClasses[color]} text-white`}>
           <Icon size={22} />
         </div>
-      </div>
-      
-      <div className="flex items-center mt-4">
-        {changeType === 'increase' ? (
-          <FiTrendingUp className="text-emerald-600 mr-1" size={16} />
-        ) : (
-          <FiTrendingDown className="text-rose-500 mr-1" size={16} />
-        )}
-        <span className={`text-xs font-bold ${
-          changeType === 'increase' ? 'text-emerald-600' : 'text-rose-500'
-        }`}>
-          {change}
-        </span>
-        <span className="text-xs text-stone-500 ml-1.5 font-light">
-          from last month
-        </span>
       </div>
     </div>
   );

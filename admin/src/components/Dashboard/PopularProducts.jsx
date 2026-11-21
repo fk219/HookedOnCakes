@@ -1,15 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const PopularProducts = ({ products = [] }) => {
-  // Use provided products or fallback to empty array
-  const displayProducts = products.length > 0 ? products : [
-    {
-      name: 'No products yet',
-      count: 0,
-      revenue: 0,
-      image: 'https://via.placeholder.com/100?text=No+Image'
-    }
-  ];
+  const displayProducts = products;
 
   // Format currency
   const formatCurrency = (value) => {
@@ -22,19 +15,25 @@ const PopularProducts = ({ products = [] }) => {
         <h3 className="text-lg font-extrabold text-stone-900 font-serif">
           Popular Products
         </h3>
-        <button className="text-amber-600 hover:text-amber-700 text-sm font-semibold tracking-wider uppercase text-xs">
+        <Link to="/products" className="text-amber-600 hover:text-amber-700 text-sm font-semibold tracking-wider uppercase text-xs">
           View All
-        </button>
+        </Link>
       </div>
       
       <div className="space-y-4">
         {displayProducts.slice(0, 5).map((product, index) => (
           <div key={product.name || index} className="flex items-center space-x-4 p-2 rounded-xl hover:bg-[#FAF8F5] transition-colors duration-300">
-            <img 
-              src={product.image || product.productId?.image?.[0] || 'https://via.placeholder.com/100?text=No+Image'} 
-              alt={product.name || product.productId?.name}
-              className="w-12 h-12 rounded-lg object-cover shadow-sm border border-stone-100"
-            />
+            {product.image || product.productId?.image?.[0] ? (
+              <img
+                src={product.image || product.productId?.image?.[0]}
+                alt={product.name || product.productId?.name || ''}
+                className="w-12 h-12 rounded-lg object-cover shadow-sm border border-stone-100"
+              />
+            ) : (
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-stone-100 bg-stone-50 text-[9px] uppercase tracking-wider text-stone-400">
+                No image
+              </div>
+            )}
             <div className="flex-1">
               <h4 className="text-sm font-bold text-stone-800">
                 {product.name || product.productId?.name || 'Unknown Product'}

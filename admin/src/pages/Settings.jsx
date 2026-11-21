@@ -8,9 +8,9 @@ const Settings = () => {
   const [profileData, setProfileData] = useState(() => {
     const saved = localStorage.getItem('hoc_admin_profile');
     return saved ? JSON.parse(saved) : {
-      name: 'Admin User',
-      email: 'admin@cakestore.com',
-      phone: '+1234567890',
+      name: 'Hooked on Cakes Admin',
+      email: 'admin@hookedoncakes.example',
+      phone: '',
       role: 'admin',
       avatar: ''
     };

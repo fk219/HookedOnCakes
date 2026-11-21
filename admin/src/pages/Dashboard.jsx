@@ -60,40 +60,32 @@ const Dashboard = () => {
     {
       title: 'Total Users',
       value: formatNumber(analytics.overview?.totalUsers),
-      change: '+12%',
-      changeType: 'increase',
       icon: FiUsers,
       color: 'blue'
     },
     {
       title: 'Total Products',
       value: formatNumber(analytics.overview?.totalProducts),
-      change: '+3%',
-      changeType: 'increase',
       icon: FiPackage,
       color: 'green'
     },
     {
       title: 'Total Orders',
       value: formatNumber(analytics.overview?.totalOrders),
-      change: '+18%',
-      changeType: 'increase',
       icon: FiShoppingCart,
       color: 'purple'
     },
     {
       title: 'Revenue',
       value: formatCurrency(analytics.overview?.totalRevenue),
-      change: '+8%',
-      changeType: 'increase',
       icon: FiDollarSign,
       color: 'yellow'
     }
   ] : [
-    { title: 'Total Users', value: '-', change: '-', changeType: 'increase', icon: FiUsers, color: 'blue' },
-    { title: 'Total Products', value: '-', change: '-', changeType: 'increase', icon: FiPackage, color: 'green' },
-    { title: 'Total Orders', value: '-', change: '-', changeType: 'increase', icon: FiShoppingCart, color: 'purple' },
-    { title: 'Revenue', value: '-', change: '-', changeType: 'increase', icon: FiDollarSign, color: 'yellow' }
+    { title: 'Total Users', value: '-', icon: FiUsers, color: 'blue' },
+    { title: 'Total Products', value: '-', icon: FiPackage, color: 'green' },
+    { title: 'Total Orders', value: '-', icon: FiShoppingCart, color: 'purple' },
+    { title: 'Revenue', value: '-', icon: FiDollarSign, color: 'yellow' }
   ];
 
   if (loading) {

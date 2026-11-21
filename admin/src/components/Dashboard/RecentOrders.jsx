@@ -1,18 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { FiEye } from 'react-icons/fi';
 
 const RecentOrders = ({ orders = [] }) => {
-  // Use mock data if no orders provided (for backwards compatibility)
-  const displayOrders = orders.length > 0 ? orders : [
-    {
-      _id: '#1234',
-      userId: { name: 'John Doe' },
-      items: [{ productId: { name: 'Chocolate Cake' } }],
-      total: 4500,
-      status: 'delivered',
-      createdAt: '2024-01-15'
-    }
-  ];
+  const displayOrders = orders;
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -77,9 +68,9 @@ const RecentOrders = ({ orders = [] }) => {
         <h3 className="text-lg font-extrabold text-stone-900 font-serif">
           Recent Orders
         </h3>
-        <button className="text-amber-600 hover:text-amber-700 text-sm font-semibold tracking-wider uppercase text-xs">
+        <Link to="/orders" className="text-amber-600 hover:text-amber-700 text-sm font-semibold tracking-wider uppercase text-xs">
           View All
-        </button>
+        </Link>
       </div>
       
       <div className="space-y-4">
@@ -106,9 +97,9 @@ const RecentOrders = ({ orders = [] }) => {
                 </span>
               </div>
             </div>
-            <button className="ml-4 p-2 text-stone-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors">
+            <Link to="/orders" className="ml-4 p-2 text-stone-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors" aria-label="Open order management">
               <FiEye size={16} />
-            </button>
+            </Link>
           </div>
         ))}
         {displayOrders.length === 0 && (

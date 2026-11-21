@@ -17,20 +17,22 @@ const SalesChart = ({ salesTrend = [] }) => {
     orders: day.orders || 0
   }));
 
-  // If no data, show sample data
-  const displayData = chartData.length > 0 ? chartData : [
-    { date: 'Mon', revenue: 0, orders: 0 },
-    { date: 'Tue', revenue: 0, orders: 0 },
-    { date: 'Wed', revenue: 0, orders: 0 },
-    { date: 'Thu', revenue: 0, orders: 0 },
-    { date: 'Fri', revenue: 0, orders: 0 },
-    { date: 'Sat', revenue: 0, orders: 0 },
-    { date: 'Sun', revenue: 0, orders: 0 }
-  ];
-
   const formatCurrency = (value) => {
     return '₹' + value.toLocaleString('en-IN');
   };
+
+  if (chartData.length === 0) {
+    return (
+      <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
+        <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+          Sales Trend (7 Days)
+        </h3>
+        <div className="h-64 flex items-center justify-center text-gray-500">
+          No sales data yet
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
@@ -42,7 +44,7 @@ const SalesChart = ({ salesTrend = [] }) => {
       
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={displayData}>
+          <AreaChart data={chartData}>
             <defs>
               <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor="#543A14" stopOpacity={0.3}/>
