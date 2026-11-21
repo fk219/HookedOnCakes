@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { toast } from 'react-toastify';
 import { ShopContext } from '../context/ShopContext';
+import { backendURL } from '../config/backend';
 
 const ProductReviews = ({ productId }) => {
   const { token, user } = useContext(ShopContext);
-  const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
 
   const [reviews, setReviews] = useState([]);
   const [averageRating, setAverageRating] = useState(0);

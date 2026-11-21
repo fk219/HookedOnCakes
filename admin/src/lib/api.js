@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const baseURL = (import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000').replace(/\/$/, '');
+const fallback = import.meta.env.DEV ? 'http://localhost:5000' : window.location.origin;
+const baseURL = (import.meta.env.VITE_BACKEND_URL || fallback).replace(/\/$/, '');
 
 export const api = axios.create({
   baseURL,

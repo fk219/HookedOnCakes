@@ -2,6 +2,7 @@ import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { ShopContext } from '../context/ShopContext';
+import { backendURL } from '../config/backend';
 
 const STYLES = {
   container: 'py-8',
@@ -27,7 +28,6 @@ const STYLES = {
 const Addresses = () => {
   const { token } = useContext(ShopContext);
   const navigate = useNavigate();
-  const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
 
   const [addresses, setAddresses] = useState([]);
   const [loading, setLoading] = useState(true);

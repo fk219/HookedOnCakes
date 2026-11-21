@@ -4,6 +4,7 @@ import Title from '../components/Title';
 import CartTotal from '../components/CartTotal';
 import { ShopContext } from '../context/ShopContext';
 import { assets } from '../assets/assets';
+import { backendURL } from '../config/backend';
 
 const PlaceOrder = () => {
   const [method, setMethod] = useState('');
@@ -17,7 +18,6 @@ const PlaceOrder = () => {
   const [zip, setZip] = useState('')
   const [country, setCountry] = useState('')
   const [phone, setPhone] = useState('')
-  const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
   const place = async () => {
     const token = localStorage.getItem('hoc_user_token') || ''
     if(!token) { navigate('/login'); return }

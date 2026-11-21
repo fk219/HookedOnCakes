@@ -3,13 +3,13 @@ import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 import { products as fallbackProducts } from '../assets/products';
 import { assets } from '../assets/assets';
+import { backendURL } from '../config/backend';
 
 export const ShopContext = createContext();
 
 const ShopContextProvider = (props) => {
   const currency = '₹';
   const delivery_fee = 100;
-  const backendURL = (import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000').replace(/\/$/, '');
   const [search, setSearch] = useState('');
   const [showSearch, setShowSearch] = useState(false);
   const [cartItems, setCartItems] = useState({});

@@ -12,6 +12,7 @@ import RelatedProducts from '../components/RelatedProducts';
 import ProductReviews from '../components/ProductReviews';
 import { ProductSkeleton } from '../components/LoadingSkeletons';
 import { assets } from '../assets/assets';
+import { backendURL } from '../config/backend';
 import { gsap } from 'gsap';
 
 const Product = () => {
@@ -27,7 +28,6 @@ const Product = () => {
   const [averageRating, setAverageRating] = useState(0);
   const [numReviews, setNumReviews] = useState(0);
   const [activeTab, setActiveTab] = useState('details');
-  const backendURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
 
   const pageRef = useRef(null);
   const imageRef = useRef(null);
