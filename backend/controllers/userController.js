@@ -436,7 +436,11 @@ const adminLogin = async (req, res) => {
         if (user && user.role === 'admin') {
             const isMatch = await bcrypt.compare(password, user.password);
             if (isMatch) {
-                const token = createToken(user._id);
+                const token = jwt.sign(
+                    { id: user._id, email: user.email, role: 'admin' },
+                    process.env.JWT_SECRET,
+                    { expiresIn: '3d' }
+                );
                 return res.status(200).json({
                     success: true,
                     message: 'Admin Logged In Successfully',
