@@ -2,6 +2,24 @@
 
 A comprehensive, industry-grade full-stack e-commerce application for a cake shop with separate admin and customer interfaces. Built with modern technologies following best practices for scalability, security, and maintainability.
 
+## Live demo
+
+| Surface | URL |
+|---|---|
+| Storefront | https://hookedoncakes.onrender.com |
+| Owner dashboard | https://hookedoncakes.onrender.com/admin |
+
+The live data comes from MongoDB Atlas. The storefront and admin panel share the same API and origin.
+
+**Demo owner account**
+
+```
+Email:    admin@hookedoncakes.example
+Password: CakeDemo123!
+```
+
+Shoppers can create their own customer account from the storefront. All products, orders, and accounts are demo data; no payment is taken.
+
 ## 🌟 Project Overview
 
 Hooked On Cakes is a fully-featured e-commerce platform that demonstrates professional software development capabilities. The application handles real-world business requirements including user authentication, payment processing, inventory management, order tracking, and administrative analytics.
