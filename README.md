@@ -6,10 +6,11 @@ A comprehensive, industry-grade full-stack e-commerce application for a cake sho
 
 | Surface | URL |
 |---|---|
-| Storefront | https://hookedoncakes.onrender.com |
-| Owner dashboard | https://hookedoncakes.onrender.com/admin |
+| Storefront (Vercel) | https://hooked-on-cakes.vercel.app |
+| Owner dashboard (Vercel) | https://hooked-on-cakes-admin.vercel.app/admin/ |
+| API / Render deployment | https://hookedoncakes.onrender.com |
 
-The live data comes from MongoDB Atlas. The storefront and admin panel share the same API and origin.
+The Vercel frontends proxy `/api` to the Render service, which reads and writes MongoDB Atlas.
 
 **Demo owner account**
 
