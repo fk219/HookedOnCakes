@@ -13,7 +13,7 @@ const adminAuth = async (req, res, next) => {
             });
         }
         const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
-        if(!decodedToken || !decodedToken.email || decodedToken.email !== process.env.ADMIN_EMAIL || decodedToken.role !== 'admin'){
+        if(!decodedToken || decodedToken.role !== 'admin'){
             return res.status(401).json({
                 success: false,
                 message: 'Not Authorised, LOGIN AGAIN!'
