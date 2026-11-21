@@ -8,9 +8,13 @@ const seedAdmin = async () => {
   try {
     await connectDB();
 
-    const email = 'test@test.com';
-    const password = 'Admin@123';
-    const name = 'Test Admin';
+    const email = process.env.ADMIN_EMAIL;
+    const password = process.env.ADMIN_PASSWORD;
+    const name = process.env.ADMIN_NAME || 'Hooked on Cakes Admin';
+
+    if (!email || !password) {
+      throw new Error('Missing ADMIN_EMAIL or ADMIN_PASSWORD');
+    }
 
     // Check if user exists
     const existingUser = await userModel.findOne({ email });
