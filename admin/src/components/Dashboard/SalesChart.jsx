@@ -21,14 +21,14 @@ const SalesChart = ({ salesTrend = [] }) => {
     return '₹' + value.toLocaleString('en-IN');
   };
 
-  if (chartData.length === 0) {
+  if (!chartData.some((day) => day.revenue > 0 || day.orders > 0)) {
     return (
       <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
         <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
           Sales Trend (7 Days)
         </h3>
         <div className="h-64 flex items-center justify-center text-gray-500">
-          No sales data yet
+          No sales yet
         </div>
       </div>
     );
