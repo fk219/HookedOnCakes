@@ -426,7 +426,7 @@ const UserManagement = () => {
               {filteredUsers.length === 0 && (
                 <tr>
                   <td colSpan={7} className="px-6 py-12 text-center text-ink/50 text-lg font-light bg-white">
-                    No users found matching your search.
+                    {searchTerm ? 'No users found matching your search.' : 'No customer accounts yet. The first order will create one.'}
                   </td>
                 </tr>
               )}

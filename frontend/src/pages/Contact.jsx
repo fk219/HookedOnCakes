@@ -5,7 +5,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Title from '../components/Title';
 import NewsletterBox from '../components/NewsletterBox';
-import { assets } from '../assets/assets';
+import { optimizeImage } from '../utils/images';
 
 // Register ScrollTrigger with GSAP
 gsap.registerPlugin(ScrollTrigger);
@@ -272,8 +272,8 @@ const Contact = () => {
         <img
           ref={contactImageRef}
           className={STYLES.contactImage}
-          src={assets.contact_placeholder}
-          alt="ContactImage"
+          src={optimizeImage('https://res.cloudinary.com/djbqlocu0/image/upload/v1763578012/hooked-on-cakes/fvrjnggvzqadtpz5uy1e.png', 900)}
+          alt="Chocolate layer cake with ganache, curls, and gold leaf"
         />
         <div className="flex flex-col justify-center items-start gap-6">
           <p className={STYLES.sectionTitle}>Our Studio</p>

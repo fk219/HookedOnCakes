@@ -58,7 +58,7 @@ const Dashboard = () => {
   // Build stats from API data
   const stats = analytics ? [
     {
-      title: 'Total Users',
+      title: 'Customers',
       value: formatNumber(analytics.overview?.totalUsers),
       icon: FiUsers,
       color: 'blue'
@@ -82,7 +82,7 @@ const Dashboard = () => {
       color: 'yellow'
     }
   ] : [
-    { title: 'Total Users', value: '-', icon: FiUsers, color: 'blue' },
+    { title: 'Customers', value: '-', icon: FiUsers, color: 'blue' },
     { title: 'Total Products', value: '-', icon: FiPackage, color: 'green' },
     { title: 'Total Orders', value: '-', icon: FiShoppingCart, color: 'purple' },
     { title: 'Revenue', value: '-', icon: FiDollarSign, color: 'yellow' }
