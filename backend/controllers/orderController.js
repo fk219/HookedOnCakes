@@ -33,7 +33,9 @@ const createOrder = async (req, res) => {
     
     // Send order confirmation email
     if (user && user.emailNotifications) {
-      await sendOrderConfirmationEmail(user.email, orderWithProducts, user.name)
+      void sendOrderConfirmationEmail(user.email, orderWithProducts, user.name).catch((emailError) => {
+        console.error('Failed to send order confirmation email:', emailError)
+      })
     }
     
     res.json({ success: true, order: orderWithProducts })
@@ -86,7 +88,9 @@ const adminUpdateStatus = async (req, res) => {
     if (order) {
       const user = await userModel.findById(order.userId)
       if (user && user.emailNotifications) {
-        await sendOrderStatusUpdateEmail(user.email, order, status, user.name)
+        void sendOrderStatusUpdateEmail(user.email, order, status, user.name).catch((emailError) => {
+          console.error('Failed to send order status email:', emailError)
+        })
       }
     }
     

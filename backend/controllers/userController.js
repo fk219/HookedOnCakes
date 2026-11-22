@@ -104,14 +104,11 @@ const registerUser = async (req, res) => {
         // Save the new user to the database
         const user = await newUser.save();
 
-        // Send welcome email (non-blocking)
+        // Send welcome email without holding up registration.
         if (user.emailNotifications) {
-            try {
-                await sendWelcomeEmail(user.email, user.name);
-            } catch (emailError) {
+            void sendWelcomeEmail(user.email, user.name).catch((emailError) => {
                 console.error("Failed to send welcome email:", emailError);
-                // Continue registration even if email fails
-            }
+            });
         }
 
         // Generating JWT Token
