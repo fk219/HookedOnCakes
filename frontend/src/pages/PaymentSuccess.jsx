@@ -26,11 +26,10 @@ const PaymentSuccess = () => {
   const orderTotal = location.state?.total;
 
   useEffect(() => {
-    // Clear cart on successful payment
-    setCartItems({});
-    
-    // Show success toast
-    toast.success('Payment successful! Order confirmed.');
+    // Clear cart once the order has been recorded.
+    if (orderId) setCartItems({});
+
+    toast.success('Order placed. The studio has it in the ledger.');
 
     // If no order data, redirect to orders page after delay
     if (!orderId) {
@@ -59,9 +58,9 @@ const PaymentSuccess = () => {
           />
         </svg>
 
-        <h1 className={STYLES.title}>Payment Successful!</h1>
+        <h1 className={STYLES.title}>Order placed.</h1>
         <p className={STYLES.subtitle}>
-          Thank you for your order. We've received your payment and are preparing your delicious treats!
+          Your order is in the studio ledger. The kitchen will confirm the delivery window before baking.
         </p>
 
         {orderId && (
@@ -72,13 +71,13 @@ const PaymentSuccess = () => {
         )}
 
         {orderTotal && (
-          <p className="text-lg font-semibold text-gray-800 mb-6">
-            Total Paid: ₹{orderTotal}
+          <p className="text-lg font-semibold text-gray-800 mb-2">
+            Cash on delivery: ₹{orderTotal}
           </p>
         )}
 
         <p className="text-sm text-gray-500 mb-6">
-          A confirmation email has been sent to your registered email address.
+          Demo checkout. No card or UPI payment was collected.
         </p>
 
         <button

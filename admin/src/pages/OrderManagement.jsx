@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { gsap } from 'gsap';
-import { FiSearch, FiFilter, FiEye, FiEdit, FiPackage, FiTruck, FiCheck, FiClock, FiDollarSign } from 'react-icons/fi';
+import { FiSearch, FiFilter, FiEye, FiEdit, FiPackage, FiTruck, FiCheck, FiClock, FiDollarSign, FiX } from 'react-icons/fi';
 import { toast } from 'react-toastify';
 import { api } from '../lib/api';
 
@@ -31,7 +31,7 @@ const OrderManagement = () => {
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [showOrderDetails, setShowOrderDetails] = useState(false);
 
-  const orderStatuses = ['Order Placed', 'Packing', 'Shipped', 'Out for delivery', 'Delivered'];
+  const orderStatuses = ['Order Placed', 'Confirmed', 'Packing', 'Out for delivery', 'Delivered', 'Cancelled'];
   const paymentStatuses = ['Pending', 'Paid', 'Failed', 'Refunded'];
 
   useEffect(() => {
@@ -47,8 +47,8 @@ const OrderManagement = () => {
           const mapped = d.orders.map((o) => ({
             id: '#' + o._id.slice(-6).toUpperCase(),
             rawId: o._id,
-            customerName: (o.address?.name) || 'Customer',
-            customerEmail: '',
+            customerName: (o.address?.name) || o.userId?.name || 'Customer',
+            customerEmail: o.userId?.email || '—',
             customerAddress: `${o.address?.city || ''}, ${o.address?.state || ''}, ${o.address?.pincode || ''}`,
             items: o.items.map((i) => ({
               name: i.name || i.productName || String(i.productId || 'Item'),
@@ -60,7 +60,14 @@ const OrderManagement = () => {
             totalAmount: o.total,
             paymentMethod: o.paymentMethod || o.gateway || 'N/A',
             paymentStatus: (o.paymentStatus === 'paid' ? 'Paid' : o.paymentStatus === 'failed' ? 'Failed' : 'Pending'),
-            orderStatus: o.status === 'out_for_delivery' ? 'Out for delivery' : (o.status === 'delivered' ? 'Delivered' : o.status === 'placed' ? 'Order Placed' : o.status === 'baking' ? 'Packing' : 'Shipped'),
+            orderStatus: ({
+              placed: 'Order Placed',
+              confirmed: 'Confirmed',
+              baking: 'Packing',
+              out_for_delivery: 'Out for delivery',
+              delivered: 'Delivered',
+              cancelled: 'Cancelled'
+            })[o.status] || 'Order Placed',
             orderDate: new Date(o.createdAt).toLocaleDateString(),
             deliveryDate: ''
           }));
@@ -89,26 +96,31 @@ const OrderManagement = () => {
       return;
     }
 
-    const response = await api.patch(`/api/order/admin/${rawId}/status`, { status: mapStatusToBackend(newStatus) });
-    const data = response.data;
-    if (data && data.success) {
-      setOrders(orders.map(order => 
-        order.id === orderId 
-          ? { ...order, orderStatus: newStatus }
-          : order
-      ));
-      toast.success(`Order ${orderId} status updated to ${newStatus}`);
-    } else {
-      toast.error('Failed to update status')
+    try {
+      const response = await api.patch(`/api/order/admin/${rawId}/status`, { status: mapStatusToBackend(newStatus) });
+      const data = response.data;
+      if (data && data.success) {
+        setOrders(orders.map(order =>
+          order.id === orderId
+            ? { ...order, orderStatus: newStatus }
+            : order
+        ));
+        toast.success(`Order ${orderId} status updated to ${newStatus}`);
+      } else {
+        toast.error('Failed to update status')
+      }
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Failed to update status')
     }
   };
 
   const mapStatusToBackend = (uiStatus) => {
     if(uiStatus === 'Order Placed') return 'placed'
+    if(uiStatus === 'Confirmed') return 'confirmed'
     if(uiStatus === 'Packing') return 'baking'
-    if(uiStatus === 'Shipped') return 'confirmed'
     if(uiStatus === 'Out for delivery') return 'out_for_delivery'
     if(uiStatus === 'Delivered') return 'delivered'
+    if(uiStatus === 'Cancelled') return 'cancelled'
     return 'placed'
   }
 
@@ -118,12 +130,14 @@ const OrderManagement = () => {
         return 'bg-[#EAF2EE] text-[#15803D] border border-[#D1E7DD] font-semibold rounded-full';
       case 'Packing':
         return 'bg-[#FDF6ED] text-[#B45309] border border-[#FBE3CC] font-semibold rounded-full';
-      case 'Shipped':
+      case 'Confirmed':
         return 'bg-indigo-50 text-indigo-700 border border-indigo-100 font-semibold rounded-full';
       case 'Out for delivery':
         return 'bg-orange-50 text-orange-700 border border-orange-100 font-semibold rounded-full';
       case 'Delivered':
         return 'bg-emerald-50 text-emerald-700 border border-emerald-100 font-semibold rounded-full';
+      case 'Cancelled':
+        return 'bg-red-50 text-red-700 border border-red-200/50 font-semibold rounded-full';
       default:
         return 'bg-mist/50 text-ink/60 border border-ink/5 font-semibold rounded-full';
     }
@@ -150,12 +164,14 @@ const OrderManagement = () => {
         return <FiClock className="w-3.5 h-3.5" />;
       case 'Packing':
         return <FiPackage className="w-3.5 h-3.5" />;
-      case 'Shipped':
-        return <FiTruck className="w-3.5 h-3.5" />;
+      case 'Confirmed':
+        return <FiCheck className="w-3.5 h-3.5" />;
       case 'Out for delivery':
         return <FiTruck className="w-3.5 h-3.5" />;
       case 'Delivered':
         return <FiCheck className="w-3.5 h-3.5" />;
+      case 'Cancelled':
+        return <FiX className="w-3.5 h-3.5" />;
       default:
         return <FiClock className="w-3.5 h-3.5" />;
     }

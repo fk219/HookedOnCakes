@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useCallback, useState } from 'react';
-import { FaInstagram, FaFacebook, FaWhatsapp } from 'react-icons/fa';
+import { FaEnvelope } from 'react-icons/fa';
+import { toast } from 'react-toastify';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Title from '../components/Title';
@@ -27,19 +28,16 @@ const STYLES = {
   glowEffect: 'hidden' // removed heavy glow effect for minimalist design
 };
 
-// Social Media Links Constant
-const SOCIAL_LINKS = [
-  { name: 'WhatsApp', icon: FaWhatsapp, link: 'https://wa.me/1234567890', color: 'text-green-500' },
-  { name: 'Instagram', icon: FaInstagram, link: 'https://instagram.com', color: 'text-pink-500' },
-  { name: 'Facebook', icon: FaFacebook, link: 'https://facebook.com', color: 'text-blue-600' }
-];
-
 // Contact Information Constant
 const CONTACT_INFO = {
-  store: 'Home kitchen crafting fresh, custom cakes with love. <br /> No physical store for now—order online!',
-  whatsapp: '+91 12345 67890',
+  store:
+    'A home studio baking made-to-order cakes in Mumbai. There is no walk-in shop; commissions are arranged directly with the kitchen.',
   email: 'hookedoncakes@gmail.com'
 };
+
+const CONTACT_LINKS = [
+  { name: 'Email the studio', icon: FaEnvelope, link: `mailto:${CONTACT_INFO.email}` }
+];
 
 const Contact = () => {
   // State for modal and form inputs
@@ -240,20 +238,22 @@ const Contact = () => {
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!email.trim()) {
-      alert('Please enter your email address.');
+      toast.error('Please enter your email address.');
       return;
     }
     if (!emailRegex.test(email)) {
-      alert('Please enter a valid email address.');
+      toast.error('Please enter a valid email address.');
       return;
     }
     if (!feedback.trim()) {
-      alert('Please write your feedback before submitting.');
+      toast.error('Please write your feedback before submitting.');
       return;
     }
 
-    console.log('Feedback Submitted:', { email, feedback });
-    alert('Thank you for your feedback!');
+    const subject = encodeURIComponent('Hooked on Cakes — studio feedback');
+    const body = encodeURIComponent(`${feedback.trim()}\n\nFrom: ${email.trim()}`);
+    window.location.href = `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
+    toast.success('Opening your email app to send the note.');
 
     setEmail('');
     setFeedback('');
@@ -276,35 +276,34 @@ const Contact = () => {
           alt="ContactImage"
         />
         <div className="flex flex-col justify-center items-start gap-6">
-          <p className={STYLES.sectionTitle}>Our Store</p>
-          <p className={STYLES.contactText} dangerouslySetInnerHTML={{ __html: CONTACT_INFO.store }} />
+          <p className={STYLES.sectionTitle}>Our Studio</p>
+          <p className={STYLES.contactText}>{CONTACT_INFO.store}</p>
 
-          {/* Social Media Icons */}
           <div className={STYLES.socialIconContainer}>
-            {SOCIAL_LINKS.map((social, index) => (
+            {CONTACT_LINKS.map((contact, index) => (
               <div
-                key={social.name}
+                key={contact.name}
                 ref={el => socialIconsRef.current[index] = el}
                 className={STYLES.socialIcon}
               >
                 <a
-                  href={social.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="relative z-10"
-                  aria-label={`Visit our ${social.name} page`}
+                  href={contact.link}
+                  className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/70 transition-colors hover:text-ink"
+                  aria-label={contact.name}
                 >
-                  <social.icon
-                    size={28}
-                  />
+                  <contact.icon size={18} />
+                  {contact.name}
                 </a>
               </div>
             ))}
           </div>
 
           <p className={STYLES.contactText}>
-            WhatsApp: {CONTACT_INFO.whatsapp} <br />
-            Email: {CONTACT_INFO.email}
+            For commissions, allergy questions, or a delivery date, write to the studio at{' '}
+            <a href={`mailto:${CONTACT_INFO.email}`} className="underline underline-offset-4">
+              {CONTACT_INFO.email}
+            </a>
+            .
           </p>
 
           <p className={STYLES.sectionTitle}>Feedback</p>

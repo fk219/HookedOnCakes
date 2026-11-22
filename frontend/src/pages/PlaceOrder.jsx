@@ -3,101 +3,55 @@ import { toast } from 'react-toastify';
 import Title from '../components/Title';
 import CartTotal from '../components/CartTotal';
 import { ShopContext } from '../context/ShopContext';
-import { assets } from '../assets/assets';
 import { backendURL } from '../config/backend';
 
 const PlaceOrder = () => {
-  const [method, setMethod] = useState('');
   const { navigate, cartItems } = useContext(ShopContext);
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
-  const [email, setEmail] = useState('')
   const [street, setStreet] = useState('')
   const [city, setCity] = useState('')
   const [state, setState] = useState('')
   const [zip, setZip] = useState('')
-  const [country, setCountry] = useState('')
   const [phone, setPhone] = useState('')
+  const [submitting, setSubmitting] = useState(false)
   const place = async () => {
     const token = localStorage.getItem('hoc_user_token') || ''
-    if(!token) { navigate('/login'); return }
-    if(!method) { toast.error('Please select a payment method'); return }
-    if(method === 'stripe') { toast.info('Stripe payment coming soon'); return }
-    
+    if(!token) { toast.info('Sign in to place your order'); navigate('/login'); return }
+    if(Object.keys(cartItems).length === 0) { toast.error('Your cart is empty'); navigate('/cart'); return }
+    if(!firstName.trim() || !phone.trim() || !street.trim() || !city.trim() || !state.trim() || !zip.trim()) {
+      toast.error('Complete the delivery details before placing the order')
+      return
+    }
+    if(!/^\d{5,6}$/.test(zip.trim())) { toast.error('Enter a valid 5–6 digit pincode'); return }
+
     const items = Object.values(cartItems).map(x => ({ productId: x.itemId, size: x.size, isEggless: x.isEggless, crumbFlavor: x.crumbFlavor, shape: x.shape, qty: x.qty }))
-    const address = { name: firstName + ' ' + lastName, phone, addressLine1: street, addressLine2: '', city, state, pincode: zip }
-    
+    const address = {
+      name: `${firstName.trim()} ${lastName.trim()}`.trim(),
+      phone: phone.trim(),
+      addressLine1: street.trim(),
+      addressLine2: '',
+      city: city.trim(),
+      state: state.trim(),
+      pincode: zip.trim()
+    }
+
+    setSubmitting(true)
     try {
       const res = await fetch(backendURL + '/api/order/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ items, address, paymentMethod: method })
+        body: JSON.stringify({ items, address, paymentMethod: 'cod' })
       })
       const data = await res.json()
       if(data && data.success){
-        if(method === 'razorpay'){
-          const rpRes = await fetch(backendURL + '/api/payment/razorpay/create', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-            body: JSON.stringify({ orderId: data.order._id })
-          })
-          const rpData = await rpRes.json()
-          if(rpData.success){
-            const options = {
-              key: rpData.keyId,
-              amount: rpData.rpOrder.amount,
-              currency: rpData.rpOrder.currency,
-              name: 'Hooked On Cakes',
-              description: 'Order Payment',
-              order_id: rpData.rpOrder.id,
-              handler: async (response) => {
-                // Payment successful - navigate to success page
-                navigate('/order/success', {
-                  state: {
-                    orderId: data.order._id,
-                    total: data.order.total
-                  }
-                });
-              },
-              prefill: {
-                name: firstName + ' ' + lastName,
-                email: email,
-                contact: phone
-              },
-              theme: {
-                color: '#543A14'
-              }
-            }
-            const rzp = new window.Razorpay(options)
-            
-            // Handle payment failure/close
-            rzp.on('payment.failed', (response) => {
-              navigate('/order/failed', {
-                state: {
-                  orderId: data.order._id,
-                  error: response.error?.description || 'Payment was cancelled or failed'
-                }
-              });
-            });
-            
-            rzp.open()
-          } else {
-            toast.error('Razorpay init failed')
-            navigate('/order/failed', {
-              state: {
-                error: 'Payment gateway initialization failed'
-              }
-            });
+        navigate('/order/success', {
+          state: {
+            orderId: data.order._id,
+            total: data.order.total,
+            method: 'Cash on delivery'
           }
-        } else {
-          // COD or other methods - direct success
-          navigate('/order/success', {
-            state: {
-              orderId: data.order._id,
-              total: data.order.total
-            }
-          });
-        }
+        });
       } else {
         toast.error(data.message || 'Order failed')
         navigate('/order/failed', {
@@ -114,6 +68,8 @@ const PlaceOrder = () => {
           error: 'An unexpected error occurred. Please try again.'
         }
       });
+    } finally {
+      setSubmitting(false)
     }
   }
 
@@ -128,15 +84,18 @@ const PlaceOrder = () => {
           <div className="flex gap-3">
             <input
               className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
-            placeholder="First Name"
+            placeholder="First name"
             type="text"
+            autoComplete="given-name"
+            required
             value={firstName}
             onChange={e=>setFirstName(e.target.value)}
             />
             <input
               className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
-            placeholder="Last Name"
+            placeholder="Last name (optional)"
             type="text"
+            autoComplete="family-name"
             value={lastName}
             onChange={e=>setLastName(e.target.value)}
             />
@@ -144,15 +103,10 @@ const PlaceOrder = () => {
           <div className="mt-3 space-y-3">
             <input
               className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
-              placeholder="Email Address"
-              type="email"
-              value={email}
-              onChange={e=>setEmail(e.target.value)}
-            />
-            <input
-              className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
-              placeholder="Street"
+              placeholder="Street address"
               type="text"
+              autoComplete="street-address"
+              required
               value={street}
               onChange={e=>setStreet(e.target.value)}
             />
@@ -161,6 +115,8 @@ const PlaceOrder = () => {
                 className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
                 placeholder="City"
                 type="text"
+                autoComplete="address-level2"
+                required
                 value={city}
                 onChange={e=>setCity(e.target.value)}
               />
@@ -168,6 +124,8 @@ const PlaceOrder = () => {
                 className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
                 placeholder="State"
                 type="text"
+                autoComplete="address-level1"
+                required
                 value={state}
                 onChange={e=>setState(e.target.value)}
               />
@@ -175,27 +133,30 @@ const PlaceOrder = () => {
             <div className="flex gap-3">
               <input
                 className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
-                placeholder="Zip Code"
+                placeholder="Pincode"
                 type="text"
+                inputMode="numeric"
+                autoComplete="postal-code"
+                maxLength={6}
+                required
                 value={zip}
-                onChange={e=>setZip(e.target.value)}
+                onChange={e=>setZip(e.target.value.replace(/\D/g,'').slice(0,6))}
               />
               <input
                 className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
-                placeholder="Country"
-                type="text"
-                value={country}
-                onChange={e=>setCountry(e.target.value)}
+                placeholder="Phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                required
+                value={phone}
+                onChange={e=>setPhone(e.target.value)}
               />
             </div>
-            <input
-              className="w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-light-choco/40"
-              placeholder="Phone"
-              type="text"
-              value={phone}
-              onChange={e=>setPhone(e.target.value)}
-            />
           </div>
+          <p className="mt-3 text-xs leading-relaxed text-ink/45">
+            Delivery details are only used to arrange this order. No card data is collected.
+          </p>
         </div>
       </div>
 
@@ -208,43 +169,30 @@ const PlaceOrder = () => {
         <div className="mt-6 rounded-2xl border border-white/60 bg-white/70 backdrop-blur-md shadow-[0_10px_30px_rgba(15,23,42,0.10)] p-6">
           <Title text1={'PAYMENT'} text2={'Method'} />
 
-          {/* Payment Method Selection */}
-          <div className="mt-4 flex gap-3 flex-col">
-            <div
-              onClick={() => setMethod('stripe')}
-              className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 cursor-pointer transition ${
-                method === 'stripe' ? 'border-dark-choco bg-cream/60' : 'border-slate-200 bg-white/70 hover:bg-white/80'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <span className={`h-4 w-4 rounded-full border ${method === 'stripe' ? 'bg-green-400 border-green-400' : 'border-slate-300'}`} />
-                <span className="text-sm font-semibold text-slate-800">Stripe</span>
+          <div className="mt-4 rounded-xl border border-dark-choco bg-cream/60 px-4 py-4">
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-green-500 bg-green-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-white" />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-slate-800">Cash on delivery</p>
+                <p className="mt-1 text-xs leading-relaxed text-ink/55">
+                  Pay the studio when the cake is handed over. This is a portfolio checkout, so no
+                  card or UPI payment is taken.
+                </p>
               </div>
-              <img className="h-5" src={assets.stripe_logo} alt="Stripe" />
             </div>
-            <div
-              onClick={() => setMethod('razorpay')}
-              className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 cursor-pointer transition ${
-                method === 'razorpay' ? 'border-dark-choco bg-cream/60' : 'border-slate-200 bg-white/70 hover:bg-white/80'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <span className={`h-4 w-4 rounded-full border ${method === 'razorpay' ? 'bg-green-400 border-green-400' : 'border-slate-300'}`} />
-                <span className="text-sm font-semibold text-slate-800">Razorpay</span>
-              </div>
-              <img className="h-5" src={assets.razorpay_logo} alt="Razorpay" />
-            </div>
-            {/* <div onClick={()=>(setMethod('cod'))} className="flex item-center gap-3 border p-2 px-3 cursor-pointer">
-              <p className={`min-w-3.5 h-3.5 border rounded-full ${method === 'cod' ? 'bg-green-400' : ''}`}></p>
-              <p className='text-gray-500 text-sm font-medium '>Cash On Delivery</p>
-            </div> */}
           </div>
+          <p className="mt-3 font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-ink/40">
+            Demo checkout · the order is recorded in the studio ledger
+          </p>
           <div className="w-full text-end mt-8">
             <button
               onClick={place}
-              className="rounded-xl bg-dark-choco px-10 py-3 text-sm font-semibold text-white shadow hover:bg-dark-choco/90 transition"
+              disabled={submitting}
+              className="rounded-xl bg-dark-choco px-10 py-3 text-sm font-semibold text-white shadow transition hover:bg-dark-choco/90 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              PLACE ORDER
+              {submitting ? 'PLACING ORDER…' : 'PLACE ORDER'}
             </button>
           </div>
         </div>

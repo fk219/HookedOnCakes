@@ -111,12 +111,10 @@ const Login = ({ setToken }) => {
             </button>
           </form>
 
-          <div className="mt-6 text-center">
-            <button
-              className="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-            >
-            </button>
-          </div>
+          <p className="mt-5 text-center text-[11px] leading-relaxed text-ink/45">
+            The demo API sleeps when idle. The first sign-in can take up to 30 seconds while the
+            kitchen wakes.
+          </p>
         </div>
       </div>
     </div>

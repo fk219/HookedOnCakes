@@ -5,6 +5,7 @@ const baseURL = (import.meta.env.VITE_BACKEND_URL || fallback).replace(/\/$/, ''
 
 export const api = axios.create({
   baseURL,
+  timeout: 45000,
 });
 
 api.interceptors.request.use((config) => {

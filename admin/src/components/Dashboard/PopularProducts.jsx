@@ -55,7 +55,7 @@ const PopularProducts = ({ products = [] }) => {
           </div>
         ))}
         {displayProducts.length === 0 && (
-          <p className="text-stone-500 text-center py-4 font-light text-sm">No product data available</p>
+          <p className="text-stone-500 text-center py-4 font-light text-sm">No sales data yet</p>
         )}
       </div>
     </div>
