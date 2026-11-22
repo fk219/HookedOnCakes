@@ -1,6 +1,7 @@
-import React, { useMemo, useRef, useState } from 'react';
-import CakePreview from './CakePreview';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { FLAVOURS, FINISHES, SIZES, formatPrice, getPrice } from './atelierData';
+
+const CakePreview = lazy(() => import('./CakePreview'));
 
 const STYLES = {
   option:
@@ -16,7 +17,29 @@ const Atelier = () => {
   const [finishId, setFinishId] = useState(FINISHES[0].id);
   const [inscription, setInscription] = useState('Happy birthday');
   const [copied, setCopied] = useState(false);
+  const [previewReady, setPreviewReady] = useState(false);
   const dialogRef = useRef(null);
+  const previewRef = useRef(null);
+
+  useEffect(() => {
+    const node = previewRef.current;
+    if (!node || previewReady) return undefined;
+    if (typeof IntersectionObserver === 'undefined') {
+      setPreviewReady(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setPreviewReady(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '240px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [previewReady]);
 
   const size = SIZES.find((item) => item.id === sizeId) ?? SIZES[0];
   const flavour = FLAVOURS.find((item) => item.id === flavourId) ?? FLAVOURS[0];
@@ -203,19 +226,37 @@ const Atelier = () => {
           </div>
 
           <div className="order-first lg:order-last lg:col-span-6">
-            <div className="border border-line bg-paper p-4 sm:p-8">
+            <div ref={previewRef} className="border border-line bg-paper p-4 sm:p-8">
               <p className="sr-only" aria-live="polite">
                 Preview: {size.label} {flavour.label} cake with {finish.label}
                 {inscription.trim() ? `, inscribed ${inscription.trim()}` : ''}.
               </p>
-              <CakePreview
-                tiers={size.tiers}
-                flavour={flavour}
-                finish={finish}
-                inscription={inscription.trim()}
-              />
+              {previewReady ? (
+                <Suspense
+                  fallback={
+                    <div className="cake-stage flex h-[440px] w-full items-center justify-center border border-line bg-[radial-gradient(circle_at_50%_38%,#fbf4e7,#eee2cf)] sm:h-[500px]">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/45">
+                        Preparing the 3D cake…
+                      </span>
+                    </div>
+                  }
+                >
+                  <CakePreview
+                    tiers={size.tiers}
+                    flavour={flavour}
+                    finish={finish}
+                    inscription={inscription.trim()}
+                  />
+                </Suspense>
+              ) : (
+                <div className="cake-stage flex h-[440px] w-full items-center justify-center border border-line bg-[radial-gradient(circle_at_50%_38%,#fbf4e7,#eee2cf)] sm:h-[500px]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/45">
+                    Preparing the 3D cake…
+                  </span>
+                </div>
+              )}
               <p className="mt-6 border-t border-line pt-4 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                Live preview · {size.tiers === 2 ? 'Two tiers' : 'Single tier'}
+                Interactive preview · Drag to rotate · {size.tiers === 2 ? 'Two tiers' : 'Single tier'}
               </p>
             </div>
           </div>

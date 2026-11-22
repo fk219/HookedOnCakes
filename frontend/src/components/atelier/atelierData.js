@@ -31,7 +31,7 @@ export const FLAVOURS = [
 ];
 
 export const FINISHES = [
-  { id: 'cocoa', label: 'Cocoa glaze', color: '#3B2115', top: '#52301D' },
+  { id: 'cocoa', label: 'Cocoa glaze', color: '#4A2A19', top: '#653A23' },
   { id: 'ivory', label: 'Ivory buttercream', color: '#EDE0CB', top: '#F7EDDD' },
   { id: 'pistachio', label: 'Pistachio', color: '#73805B', top: '#8A9870' },
   { id: 'berry', label: 'Berry', color: '#8F3D4A', top: '#A95360' },

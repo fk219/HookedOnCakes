@@ -43,10 +43,14 @@ const Product = () => {
     setProductData(item);
     setIsEggless(Boolean(item.isEggless));
     setImage(firstImage || assets.product_placeholder);
-    setSize('');
-    setServingSize('');
-    setShape('');
-    setCrumbFlavor('');
+
+    const firstSize = Object.keys(item.sizes || {})[0] || '';
+    const firstCrumb = item.crumbFlavor?.[0] || '';
+    const firstShape = item.shape?.[0] || '';
+    setSize(firstSize);
+    setServingSize(firstSize ? item.sizes?.[firstSize]?.serves || '' : '');
+    setShape(firstShape);
+    setCrumbFlavor(firstCrumb);
   };
 
   useEffect(() => {
