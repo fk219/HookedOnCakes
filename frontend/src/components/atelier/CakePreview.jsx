@@ -377,7 +377,7 @@ const CakePreview = ({ tiers, flavour, finish, inscription }) => {
         </div>
         <SceneBoundary fallback={<CakeFallback finish={finish} flavour={flavour} />}>
           <Canvas
-            shadows
+            shadows="percentage"
             dpr={[1, 1.8]}
             camera={{ position: [0, 2.15, 6.4], fov: 33 }}
             gl={{ antialias: true, alpha: true, preserveDrawingBuffer: false }}
