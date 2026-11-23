@@ -2,10 +2,10 @@ import React from 'react';
 
 const StatsCard = ({ title, value, icon: Icon, color }) => {
   const colorClasses = {
-    blue: 'bg-amber-500', // Amber
-    green: 'bg-emerald-600', // Premium Mint
-    purple: 'bg-stone-700', // Deep Cocoa
-    yellow: 'bg-amber-600' // Golden Caramel
+    blue: 'bg-[#ff3f6f] text-white',
+    green: 'bg-[#9bb27b] text-[#1a0f11]',
+    purple: 'bg-[#e7b45e] text-[#1a0f11]',
+    yellow: 'bg-[#ff7a45] text-white'
   };
 
   return (
@@ -19,7 +19,7 @@ const StatsCard = ({ title, value, icon: Icon, color }) => {
             {value}
           </p>
         </div>
-        <div className={`p-3.5 rounded-2xl shadow-inner ${colorClasses[color]} text-white`}>
+        <div className={`p-3.5 rounded-2xl shadow-inner ${colorClasses[color]}`}>
           <Icon size={22} />
         </div>
       </div>
