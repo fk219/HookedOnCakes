@@ -306,6 +306,46 @@ const Atelier = () => {
                   Photography is a reference for the crumb. The studio matches the finish, palette, and
                   detailing to your brief and confirms the final design before baking.
                 </p>
+
+                <div className="mt-6 border border-line">
+                  <div className="flex items-center justify-between border-b border-line px-4 py-3">
+                    <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                      How a commission runs
+                    </h3>
+                    <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted/70">
+                      Three steps
+                    </span>
+                  </div>
+                  <ol>
+                    <li className="flex gap-4 border-b border-line px-4 py-3">
+                      <span className="font-mono text-[10px] leading-5 text-honey">01</span>
+                      <div>
+                        <p className="text-sm text-ink">Send the brief</p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                          Format, crumb, finish, and inscription.
+                        </p>
+                      </div>
+                    </li>
+                    <li className="flex gap-4 border-b border-line px-4 py-3">
+                      <span className="font-mono text-[10px] leading-5 text-honey">02</span>
+                      <div>
+                        <p className="text-sm text-ink">The studio replies</p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                          Availability, allergens, and the final quote.
+                        </p>
+                      </div>
+                    </li>
+                    <li className="flex gap-4 px-4 py-3">
+                      <span className="font-mono text-[10px] leading-5 text-honey">03</span>
+                      <div>
+                        <p className="text-sm text-ink">The bake</p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                          Design confirmed, then baked for the date.
+                        </p>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
               </figcaption>
             </figure>
           </div>
