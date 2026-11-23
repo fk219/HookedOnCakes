@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        'dark-choco': '#F8E9D8',
+        'dark-choco': '#FF3F6F',
         'light-choco': '#B39A8F',
         cream: '#1A0F11',
         mist: '#251417',
