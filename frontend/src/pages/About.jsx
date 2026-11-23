@@ -3,8 +3,8 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import WhyChooseUs from '../components/WhyChooseUs';
 import NewsletterBox from '../components/NewsletterBox';
-import { assets } from '../assets/assets';
 import Title from '../components/Title';
+import { optimizeImage } from '../utils/images';
 
 // Register ScrollTrigger with GSAP to enable scroll-based animations
 gsap.registerPlugin(ScrollTrigger);
@@ -12,11 +12,11 @@ gsap.registerPlugin(ScrollTrigger);
 // Centralized Styles Object
 const STYLES = {
   container:
-    'py-8 font-serif text-dark-choco',
+    'py-8 text-ink',
   titleContainer: 'flex justify-center text-4xl mt-12 mb-2',
   heroSection: 'text-center mb-7',
   heroTitle: 'text-3xl md:text-5xl font-bold mb-2 text-dark-choco',
-  heroSubtitle: 'max-w-2xl mx-auto text-lg text-light-choco',
+  heroSubtitle: 'max-w-2xl mx-auto text-lg text-muted',
   gridContainer: 'grid md:grid-cols-2 gap-12 items-center',
   imageContainer:
     'rounded-xl overflow-hidden shadow-2xl shadow-dark-choco/30 relative group',
@@ -42,15 +42,15 @@ const STYLES = {
 
 // Content Constants
 const PARAGRAPHS = [
-  "Rooted in family traditions and a love for rich, indulgent flavors, our bakery is more than just a business—it's a delicious narrative of passion, creativity, and love.",
-  'Every cake is a carefully crafted experience: hand-mixed with premium ingredients, baked to perfection, and decorated with the kind of attention that turns ordinary moments into extraordinary memories.',
+  'Hooked on Cakes is a made-to-order cake studio in Mumbai. The work starts with the room, the date, and the feeling — not with a freezer full of pre-made cakes.',
+  'Every commission is built around the size, crumb, finish, and inscription chosen by the person ordering it. The cake is baked after the order is confirmed, then finished by hand.',
 ];
 
 const PROMISES = [
-  'Handcrafted with Premium Chocolate',
-  'Local, Sustainable Ingredients',
-  'Custom Designs that Tell Your Story',
-  'Baked with Passion, Served with Warmth',
+  'Baked after the order is confirmed',
+  'Small-batch finishes, chosen per commission',
+  'Allergens and serving size confirmed before baking',
+  'Commissions only — there is no walk-in shop',
 ];
 
 const About = () => {
@@ -67,7 +67,7 @@ const About = () => {
 
   useEffect(() => {
     // Typewriter effect for hero title
-    const heroTitleText = 'Sweet Stories, Baked with Passion';
+    const heroTitleText = 'The house, after hours.';
     const chars = heroTitleText.split('');
     heroTitleRef.current.innerHTML = ''; // Clear initial text
     chars.forEach((char, index) => {
@@ -260,14 +260,14 @@ const About = () => {
     <div className={STYLES.container}>
       {/* Centered Title */}
       <div className={STYLES.titleContainer}>
-        <Title text1={'About'} text2={'US'} />
+        <Title text1={'The'} text2={'House'} />
       </div>
 
       {/* Hero Section */}
       <div ref={heroRef} className={STYLES.heroSection}>
         <h1 ref={heroTitleRef} className={STYLES.heroTitle}></h1>
         <p className={STYLES.heroSubtitle}>
-          Crafting delectable memories, one slice at a time
+A made-to-order cake studio in Mumbai.
         </p>
       </div>
 
@@ -277,8 +277,8 @@ const About = () => {
         <div className={STYLES.imageContainer}>
           <img
             ref={imageRef}
-            src={assets.baker_portrait}
-            alt="Baker in her kitchen"
+            src={optimizeImage('https://res.cloudinary.com/djbqlocu0/image/upload/v1763578012/hooked-on-cakes/fvrjnggvzqadtpz5uy1e.png', 1000)}
+            alt="Chocolate cake with ganache, chocolate curls, and gold leaf"
             className={STYLES.image}
           />
           <div
@@ -286,13 +286,13 @@ const About = () => {
             className={STYLES.imageOverlay}
             style={{ opacity: 0 }}
           >
-            <span className={STYLES.imageOverlayText}>Since 2020</span>
+            <span className={STYLES.imageOverlayText}>Midnight / No. 01</span>
           </div>
         </div>
 
         {/* Content Section */}
         <div ref={contentRef} className={STYLES.contentSection}>
-          <h2 className={STYLES.contentTitle}>Our Chocolate-Infused Journey</h2>
+          <h2 className={STYLES.contentTitle}>A studio, not a shelf.</h2>
           <div className={STYLES.paragraphSection}>
             {PARAGRAPHS.map((paragraph, index) => (
               <p
@@ -304,12 +304,11 @@ const About = () => {
               </p>
             ))}
             <blockquote className={STYLES.blockquote}>
-              "Baking is an art, chocolate is our canvas, and love is our secret
-              ingredient."
+              “The cake should belong to the room it enters.”
             </blockquote>
           </div>
           <div className={STYLES.promiseSection}>
-            <h3 className={STYLES.promiseTitle}>Our Sweet Promise</h3>
+            <h3 className={STYLES.promiseTitle}>How the studio works</h3>
             <ul className={STYLES.promiseList}>
               {PROMISES.map((promise, index) => (
                 <li
@@ -327,14 +326,13 @@ const About = () => {
 
       {/* Call to Action */}
       <div ref={ctaRef} className={STYLES.ctaSection}>
-        <h2 className={STYLES.ctaTitle}>Let's Create Your Sweet Moment</h2>
+        <h2 className={STYLES.ctaTitle}>Have a night in mind?</h2>
         <p className={STYLES.ctaText}>
-          From birthdays to weddings, every occasion deserves a
-          chocolate-inspired masterpiece that captures your unique story.
+          Tell the studio the date, the room, and the feeling. The cake follows from there.
         </p>
-        <button ref={ctaButtonRef} className={STYLES.ctaButton}>
-          Order Your Dream Cake Now
-        </button>
+        <a ref={ctaButtonRef} href="/#atelier" className={STYLES.ctaButton}>
+          Start a commission
+        </a>
       </div>
 
       <WhyChooseUs />

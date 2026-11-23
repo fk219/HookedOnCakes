@@ -262,6 +262,10 @@ img {
   color: #f8e9d8 !important;
 }
 
+[class*='text-dark-choco/'] {
+  color: rgba(248, 233, 216, 0.72) !important;
+}
+
 .bg-dark-choco {
   background-color: var(--berry) !important;
 }
