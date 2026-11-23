@@ -25,22 +25,20 @@ const Home = () => {
   return (
     <div className="bg-paper">
       <Hero />
-      <div className="joy-marquee" aria-hidden="true">
-        <div className="joy-marquee-track">
+      <div className="midnight-strip" aria-hidden="true">
+        <div className="midnight-strip-track">
           {Array.from({ length: 2 }).map((_, index) => (
             <React.Fragment key={index}>
-              <span>baked with joy</span>
-              <i>✦</i>
-              <span>small batch</span>
-              <i>✦</i>
-              <span>real butter</span>
-              <i>✦</i>
-              <span>mumbai studio</span>
-              <i>✦</i>
-              <span>edible flowers</span>
-              <i>✦</i>
-              <span>made to order</span>
-              <i>✦</i>
+              <span>Midnight commissions</span>
+              <i>✺</i>
+              <span>Baked after order</span>
+              <i>✺</i>
+              <span>Small batch / Mumbai</span>
+              <i>✺</i>
+              <span>Couture patisserie</span>
+              <i>✺</i>
+              <span>No freezer shortcuts</span>
+              <i>✺</i>
             </React.Fragment>
           ))}
         </div>

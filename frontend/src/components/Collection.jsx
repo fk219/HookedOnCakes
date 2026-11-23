@@ -19,17 +19,17 @@ const Collection = () => {
     <section className="container-editorial py-20 lg:py-28" aria-labelledby="collection-title">
       <div className="flex flex-col justify-between gap-8 border-b border-line pb-8 lg:flex-row lg:items-end">
         <div className="max-w-2xl">
-          <p className="eyebrow">The Collection / No. 01</p>
+          <p className="eyebrow">The Collection / After Hours</p>
           <h2
             id="collection-title"
             className="mt-5 font-serif text-[clamp(2.8rem,5vw,5rem)] leading-[0.95] tracking-[-0.035em] text-ink"
           >
-            Cakes, donuts, and
-            <span className="block italic text-honey">small-batch brownies.</span>
+            A short menu for
+            <span className="block italic text-berry">long nights.</span>
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
-            A short collection, baked to order. Every item lists its allergens and serving size on the product
-            page.
+            Cakes, donuts, and brownies built after the order is confirmed. Every item lists its
+            allergens and serving size on the product page.
           </p>
         </div>
 

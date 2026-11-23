@@ -105,7 +105,7 @@ const Login = ({ setToken }) => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-ink hover:bg-accent text-cream hover:text-ink font-semibold py-3.5 px-4 rounded-full shadow-sm hover:shadow-md transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider text-xs mt-4"
+              className="w-full bg-[#ff3f6f] hover:bg-[#ff6289] text-[#fff4e8] font-semibold py-3.5 px-4 rounded-full shadow-[0_14px_36px_rgba(255,63,111,0.2)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider text-xs mt-4"
             >
               {loading ? 'Signing in...' : 'Sign In'}
             </button>

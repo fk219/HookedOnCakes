@@ -17,7 +17,7 @@ const FinalCta = () => {
           </div>
 
           <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-            <a href="#atelier" className="btn bg-paper text-ink hover:bg-paper-deep">
+            <a href="#atelier" className="btn btn-primary">
               Start a commission
             </a>
             <Link to="/contact" className="btn border border-paper/30 text-paper hover:border-paper">

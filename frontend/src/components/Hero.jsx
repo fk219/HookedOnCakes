@@ -17,17 +17,17 @@ const Hero = () => {
 
     const ctx = gsap.context(() => {
       gsap.from(copyRef.current?.children ?? [], {
-        y: 24,
+        y: 28,
         opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
+        duration: 0.8,
+        stagger: 0.09,
         ease: 'power3.out',
       });
 
       gsap.fromTo(
         imageRef.current,
-        { clipPath: 'inset(0 0 100% 0)' },
-        { clipPath: 'inset(0 0 0 0)', duration: 0.9, ease: 'power3.inOut', delay: 0.15 }
+        { opacity: 0, y: 24, scale: 0.98 },
+        { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: 'power3.out', delay: 0.2 }
       );
     }, sectionRef);
 
@@ -35,62 +35,55 @@ const Hero = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="container-editorial pb-14 pt-10 lg:pb-24 lg:pt-16" aria-labelledby="hero-title">
-      <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-        <div ref={copyRef} className="lg:col-span-7 lg:pt-6">
-          <p className="eyebrow">Patisserie No. 01 / Mumbai</p>
+    <section ref={sectionRef} className="midnight-hero" aria-labelledby="hero-title">
+      <div className="container-editorial hero-grid">
+        <div ref={copyRef}>
+          <p className="eyebrow">Midnight patisserie / Mumbai</p>
+          <span className="hero-kicker">December commissions open</span>
 
-          <h1 id="hero-title" className="mt-6 max-w-[11ch] font-serif text-[clamp(3.6rem,9vw,8.2rem)] leading-[0.86] tracking-[-0.045em] text-ink">
-            Couture,
-            <span className="block italic text-honey">in layers.</span>
+          <h1 id="hero-title" className="hero-title">
+            Cake,
+            <em>after dark.</em>
           </h1>
 
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Made-to-order cakes for celebrations that deserve their own lookbook. Choose the size, flavour,
-            finish, and inscription. The studio does the rest.
+          <p className="hero-lede">
+            Couture cakes for the hour when the room gets quieter and the candles come out.
+            Choose the size, crumb, finish, and inscription. The studio builds the rest around
+            your night.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="hero-actions">
             <a href="#atelier" className="btn btn-primary">
               Commission a cake
             </a>
             <Link to="/shop" className="btn btn-outline">
-              View the collection
+              Enter the collection
             </Link>
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-5">
-            {['Made to order', 'Small batch', 'Mumbai'].map((item) => (
-              <span key={item} className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                {item}
-              </span>
-            ))}
+          <div className="hero-notes">
+            <span>Baked after order</span>
+            <span>Small batch</span>
+            <span>Mumbai studio</span>
           </div>
         </div>
 
-        <div className="lg:col-span-5">
-          <figure className="relative">
-            <div ref={imageRef} className="overflow-hidden rounded-[2rem] bg-cocoa">
-              <img
-                src={optimizeImage(HERO_IMAGE, 1200)}
-                alt="Dark chocolate truffle cake with a slice removed, finished with chocolate curls"
-                width="1200"
-                height="1200"
-                loading="eager"
-                fetchPriority="high"
-                className="aspect-[4/5] w-full object-cover object-center"
-              />
-            </div>
-            <span className="joy-badge" aria-hidden="true">
-              baked with joy
-            </span>
-            <figcaption className="flex items-start justify-between gap-4 border-b border-line py-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                Signature No. 01 / Dark chocolate truffle
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-honey">Serves 8–10</span>
-            </figcaption>
-          </figure>
+        <div className="hero-visual">
+          <span className="hero-seal">HOC<br />No. 01<br />Midnight</span>
+          <div ref={imageRef} className="hero-arch">
+            <img
+              src={optimizeImage(HERO_IMAGE, 1200)}
+              alt="Dark chocolate truffle cake with a slice removed, finished with chocolate curls"
+              width="1200"
+              height="1200"
+              loading="eager"
+              fetchPriority="high"
+            />
+          </div>
+          <div className="hero-caption">
+            <span>Signature No. 01 / dark chocolate truffle</span>
+            <strong>Serves 8–10</strong>
+          </div>
         </div>
       </div>
     </section>

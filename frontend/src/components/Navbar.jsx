@@ -49,12 +49,15 @@ const Navbar = () => {
   const cartCount = getCartCount();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur-xl">
+      <div className="announcement-bar py-2 text-center">
+        <strong>Midnight commissions</strong> · Mumbai studio
+      </div>
       <div className="container-editorial">
         <div className="flex h-16 items-center justify-between gap-3 lg:h-20 lg:gap-6">
           <Link to="/" className="group flex min-w-0 shrink-0 flex-col leading-none" aria-label="Hooked on Cakes home">
             <span className="font-serif text-xl tracking-tight text-ink sm:text-2xl lg:text-[1.7rem]">
-              Hooked <span className="italic text-honey">on</span> Cakes
+              Hooked <span className="italic text-berry">on</span> Cakes
             </span>
             <span className="mt-1 hidden font-mono text-[9px] uppercase tracking-[0.22em] text-muted sm:block">
               Couture patisserie · Mumbai
@@ -68,7 +71,7 @@ const Navbar = () => {
                 to={item.to}
                 className={({ isActive }) =>
                   `link-line font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
-                    isActive ? 'text-ink' : 'text-muted hover:text-ink'
+                    isActive ? 'text-berry' : 'text-muted hover:text-ink'
                   }`
                 }
               >
@@ -81,7 +84,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={openSearch}
-              className="flex h-9 w-9 items-center justify-center text-ink transition-colors hover:text-honey sm:h-11 sm:w-11"
+              className="flex h-9 w-9 items-center justify-center text-ink transition-colors hover:text-berry sm:h-11 sm:w-11"
               aria-label="Search the collection"
             >
               <FaSearch className="h-4 w-4" />
@@ -89,7 +92,7 @@ const Navbar = () => {
 
             <Link
               to={token ? '/profile' : '/login'}
-              className="flex h-9 w-9 items-center justify-center text-ink transition-colors hover:text-honey sm:h-11 sm:w-11"
+              className="flex h-9 w-9 items-center justify-center text-ink transition-colors hover:text-berry sm:h-11 sm:w-11"
               aria-label={token ? 'Your account' : 'Sign in'}
             >
               <FaUser className="h-4 w-4" />
@@ -97,7 +100,7 @@ const Navbar = () => {
 
             <Link
               to="/cart"
-              className="relative flex h-9 w-9 items-center justify-center text-ink transition-colors hover:text-honey sm:h-11 sm:w-11"
+              className="relative flex h-9 w-9 items-center justify-center text-ink transition-colors hover:text-berry sm:h-11 sm:w-11"
               aria-label={`Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
             >
               <FaShoppingBag className="h-4 w-4" />
@@ -111,7 +114,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="flex h-9 w-9 items-center justify-center text-ink transition-colors hover:text-honey sm:h-11 sm:w-11 lg:hidden"
+              className="flex h-9 w-9 items-center justify-center text-ink transition-colors hover:text-berry sm:h-11 sm:w-11 lg:hidden"
               aria-label="Open menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -132,7 +135,7 @@ const Navbar = () => {
         <div className="flex h-full flex-col bg-paper">
           <div className="container-editorial flex h-16 items-center justify-between border-b border-line">
             <span className="font-serif text-2xl tracking-tight">
-              Hooked <span className="italic text-honey">on</span> Cakes
+              Hooked <span className="italic text-berry">on</span> Cakes
             </span>
             <button
               ref={closeButtonRef}
@@ -150,7 +153,7 @@ const Navbar = () => {
               <Link
                 key={item.to}
                 to={item.to}
-                className="flex items-baseline gap-4 border-b border-line py-5 font-serif text-4xl tracking-tight text-ink transition-colors hover:text-honey sm:text-5xl"
+                className="flex items-baseline gap-4 border-b border-line py-5 font-serif text-4xl tracking-tight text-ink transition-colors hover:text-berry sm:text-5xl"
               >
                 <span className="font-mono text-[10px] tracking-[0.16em] text-muted">
                   {String(index + 1).padStart(2, '0')}
