@@ -274,9 +274,20 @@ img {
   background-color: #251417 !important;
 }
 
-.feature-image {
-  filter: brightness(0) invert(1);
-  opacity: 0.72;
+.feature-number {
+  display: inline-flex;
+  height: 4rem;
+  width: 4rem;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.4rem;
+  border: 1px solid rgba(231, 180, 94, 0.45);
+  border-radius: 50%;
+  background: rgba(231, 180, 94, 0.08);
+  color: var(--honey);
+  font-family: 'Gilda Display', Georgia, serif;
+  font-size: 1.5rem;
+  line-height: 1;
 }
 
 .announcement-bar {

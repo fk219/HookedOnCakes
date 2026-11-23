@@ -116,8 +116,8 @@ const WhyChooseUs = () => {
                 duration: 0.4,
                 ease: 'power2.out',
               });
-              gsap.to(card.querySelector('.feature-image'), {
-                scale: 1.1,
+              gsap.to(card.querySelector('.feature-number'), {
+                scale: 1.08,
                 opacity: 1,
                 duration: 0.4,
                 ease: 'power2.out',
@@ -131,7 +131,7 @@ const WhyChooseUs = () => {
                 duration: 0.4,
                 ease: 'power2.in',
               });
-              gsap.to(card.querySelector('.feature-image'), {
+              gsap.to(card.querySelector('.feature-number'), {
                 scale: 1,
                 opacity: 0.8,
                 duration: 0.4,
@@ -162,12 +162,9 @@ const WhyChooseUs = () => {
             ref={(el) => (cardRefs.current[index] = el)}
             className={STYLES.card}
           >
-            <img
-              src={item.imageSrc}
-              alt={item.imageAlt}
-              className={`${STYLES.image} feature-image`}
-              loading="lazy"
-            />
+            <span className="feature-number" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
             <p className={STYLES.cardTitle}>{item.title}</p>
             <p className={STYLES.cardDescription}>{item.description}</p>
           </div>
