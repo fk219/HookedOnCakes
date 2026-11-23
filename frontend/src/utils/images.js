@@ -21,5 +21,17 @@ export const optimizeImage = (url, width = 1200) => {
     }
   }
 
+  if (url.includes('images.pexels.com')) {
+    try {
+      const parsed = new URL(url);
+      parsed.searchParams.set('auto', 'compress');
+      parsed.searchParams.set('cs', 'tinysrgb');
+      parsed.searchParams.set('w', String(width));
+      return parsed.toString();
+    } catch {
+      return url;
+    }
+  }
+
   return url;
 };

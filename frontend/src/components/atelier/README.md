@@ -1,9 +1,8 @@
 # Atelier components
 
-The signature cake configurator for Hooked on Cakes.
+The signature cake commission studio for Hooked on Cakes. It is a photographic brief, not a 3D toy: the selected crumb leads the reference image while the docket records format, finish, inscription, and serving size.
 
 ## Files
 
-- `atelierData.js`: sizes, flavours, finishes, and price helpers.
-- `CakePreview.jsx`: the CSS cake preview; presents the selected tiers, flavour, finish, and inscription.
-- `Atelier.jsx`: controls, live price, request dialog, and email handoff.
+- `atelierData.js`: sizes, crumb flavours, finishes, reference photography, and price helpers.
+- `Atelier.jsx`: controls, live estimate, photographic reference panel, review dialog, and email handoff.

@@ -1,14 +1,13 @@
-import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { FLAVOURS, FINISHES, SIZES, formatPrice, getPrice } from './atelierData';
-
-const CakePreview = lazy(() => import('./CakePreview'));
+import { optimizeImage } from '../../utils/images';
 
 const STYLES = {
   option:
-    'relative flex cursor-pointer flex-col gap-1 border p-4 transition-colors duration-200 focus-within:ring-2 focus-within:ring-berry focus-within:ring-offset-2',
+    'relative flex cursor-pointer gap-1 border p-4 transition-colors duration-200 focus-within:ring-2 focus-within:ring-berry focus-within:ring-offset-2 focus-within:ring-offset-paper',
   optionIdle: 'border-line bg-transparent hover:border-ink/40',
   optionActive: 'border-ink bg-paper',
-  swatch: 'h-3.5 w-3.5 rounded-full border border-ink/10',
+  legend: 'font-mono text-[10px] uppercase tracking-[0.18em] text-muted',
 };
 
 const Atelier = () => {
@@ -17,33 +16,12 @@ const Atelier = () => {
   const [finishId, setFinishId] = useState(FINISHES[0].id);
   const [inscription, setInscription] = useState('Happy birthday');
   const [copied, setCopied] = useState(false);
-  const [previewReady, setPreviewReady] = useState(false);
   const dialogRef = useRef(null);
-  const previewRef = useRef(null);
-
-  useEffect(() => {
-    const node = previewRef.current;
-    if (!node || previewReady) return undefined;
-    if (typeof IntersectionObserver === 'undefined') {
-      setPreviewReady(true);
-      return undefined;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setPreviewReady(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '240px' }
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [previewReady]);
 
   const size = SIZES.find((item) => item.id === sizeId) ?? SIZES[0];
   const flavour = FLAVOURS.find((item) => item.id === flavourId) ?? FLAVOURS[0];
   const finish = FINISHES.find((item) => item.id === finishId) ?? FINISHES[0];
+  const flavourIndex = FLAVOURS.findIndex((item) => item.id === flavour.id);
   const price = getPrice(size.id, flavour.id);
 
   const summary = useMemo(
@@ -95,27 +73,30 @@ const Atelier = () => {
     >
       <div className="container-editorial">
         <div className="max-w-3xl">
-          <p className="eyebrow">The Atelier / Commission No. 01</p>
-          <h2 id="atelier-title" className="mt-5 font-serif text-[clamp(2.8rem,5vw,5rem)] leading-[0.95] tracking-[-0.035em] text-ink">
-            Build your cake,
-            <span className="block italic text-honey">layer by layer.</span>
+          <p className="eyebrow">The Atelier / Commission No. 02</p>
+          <h2
+            id="atelier-title"
+            className="mt-5 font-serif text-[clamp(2.8rem,5vw,5rem)] leading-[0.95] tracking-[-0.035em] text-ink"
+          >
+            A cake, commissioned
+            <span className="block italic text-honey">like a portrait.</span>
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            Choose the size, flavour, and finish. The preview and price update as you go. The studio confirms
-            the final design, allergens, and delivery window.
+            Set the scale, crumb, and finish. The studio composes the cake around your occasion and
+            confirms every detail — allergens, inscription, and delivery — before it is baked.
           </p>
         </div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="order-last lg:order-first lg:col-span-6">
+          <div className="order-last lg:order-first lg:col-span-5">
             <div className="space-y-8">
               <fieldset>
-                <legend className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">01 / Size</legend>
+                <legend className={STYLES.legend}>01 / Format</legend>
                 <div className="mt-3 grid grid-cols-2 gap-3">
                   {SIZES.map((option) => (
                     <label
                       key={option.id}
-                      className={`${STYLES.option} ${sizeId === option.id ? STYLES.optionActive : STYLES.optionIdle}`}
+                      className={`${STYLES.option} flex-col ${sizeId === option.id ? STYLES.optionActive : STYLES.optionIdle}`}
                     >
                       <input
                         type="radio"
@@ -129,13 +110,16 @@ const Atelier = () => {
                       <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
                         Serves {option.serves}
                       </span>
+                      <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted/70">
+                        {option.tiers === 2 ? 'Two tiers' : 'Single tier'}
+                      </span>
                     </label>
                   ))}
                 </div>
               </fieldset>
 
               <fieldset>
-                <legend className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">02 / Flavour</legend>
+                <legend className={STYLES.legend}>02 / Crumb</legend>
                 <div className="mt-3 space-y-2">
                   {FLAVOURS.map((option) => (
                     <label
@@ -152,7 +136,14 @@ const Atelier = () => {
                         onChange={() => setFlavourId(option.id)}
                         className="sr-only"
                       />
-                      <span className={STYLES.swatch} style={{ backgroundColor: option.sponge }} />
+                      <img
+                        src={optimizeImage(option.image, 160)}
+                        alt=""
+                        width="48"
+                        height="56"
+                        loading="lazy"
+                        className="h-14 w-12 shrink-0 border border-line object-cover"
+                      />
                       <span className="flex flex-1 flex-col gap-0.5">
                         <span className="font-medium text-ink">{option.label}</span>
                         <span className="text-xs text-muted">{option.note}</span>
@@ -164,12 +155,12 @@ const Atelier = () => {
               </fieldset>
 
               <fieldset>
-                <legend className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">03 / Finish</legend>
+                <legend className={STYLES.legend}>03 / Finish</legend>
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   {FINISHES.map((option) => (
                     <label
                       key={option.id}
-                      className={`${STYLES.option} flex-row items-center gap-3 p-3 ${
+                      className={`${STYLES.option} flex-col p-3 ${
                         finishId === option.id ? STYLES.optionActive : STYLES.optionIdle
                       }`}
                     >
@@ -181,15 +172,22 @@ const Atelier = () => {
                         onChange={() => setFinishId(option.id)}
                         className="sr-only"
                       />
-                      <span className={STYLES.swatch} style={{ backgroundColor: option.color }} />
-                      <span className="text-sm text-ink">{option.label}</span>
+                      <span
+                        className="h-7 w-full border border-ink/10"
+                        style={{
+                          backgroundImage: `linear-gradient(135deg, ${option.top}, ${option.color})`,
+                        }}
+                        aria-hidden="true"
+                      />
+                      <span className="mt-2 text-sm text-ink">{option.label}</span>
+                      <span className="text-[11px] leading-snug text-muted">{option.note}</span>
                     </label>
                   ))}
                 </div>
               </fieldset>
 
               <div>
-                <label htmlFor="atelier-inscription" className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                <label htmlFor="atelier-inscription" className={STYLES.legend}>
                   04 / Inscription
                 </label>
                 <input
@@ -216,49 +214,100 @@ const Atelier = () => {
                   <p className="mt-2 font-serif text-4xl tracking-tight text-ink">{formatPrice(price)}</p>
                 </div>
                 <button type="button" onClick={openDialog} className="btn btn-primary">
-                  Request this cake
+                  Review the commission
                 </button>
               </div>
               <p className="mt-3 text-xs leading-relaxed text-muted">
-                Final design and price are confirmed by the studio. This demo does not take payment.
+                This is a commission request, not a checkout. The studio replies with availability,
+                allergens, and the final quote.
               </p>
             </div>
           </div>
 
-          <div className="order-first lg:order-last lg:col-span-6">
-            <div ref={previewRef} className="border border-line bg-paper p-4 sm:p-8">
-              <p className="sr-only" aria-live="polite">
-                Preview: {size.label} {flavour.label} cake with {finish.label}
-                {inscription.trim() ? `, inscribed ${inscription.trim()}` : ''}.
-              </p>
-              {previewReady ? (
-                <Suspense
-                  fallback={
-                    <div className="cake-stage flex h-[440px] w-full items-center justify-center border border-line bg-[radial-gradient(circle_at_50%_38%,#fbf4e7,#eee2cf)] sm:h-[500px]">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/45">
-                        Preparing the 3D cake…
-                      </span>
-                    </div>
-                  }
-                >
-                  <CakePreview
-                    tiers={size.tiers}
-                    flavour={flavour}
-                    finish={finish}
-                    inscription={inscription.trim()}
+          <div className="order-first lg:order-last lg:col-span-7">
+            <figure className="m-0">
+              <div className="relative overflow-hidden border border-line bg-cocoa">
+                <p className="sr-only" aria-live="polite">
+                  Reference photograph: {flavour.label} cake. Selected format {size.label}, {finish.label}
+                  {inscription.trim() ? `, inscribed ${inscription.trim()}` : ''}.
+                </p>
+
+                <div className="relative aspect-[4/5] w-full sm:aspect-[5/6]">
+                  {FLAVOURS.map((option, index) => {
+                    const active = option.id === flavour.id;
+                    return (
+                      <img
+                        key={option.id}
+                        src={optimizeImage(option.image, 1200)}
+                        alt={active ? option.alt : ''}
+                        width="1200"
+                        height="1500"
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                        aria-hidden={active ? undefined : 'true'}
+                        className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-out ${
+                          active ? 'scale-100 opacity-100' : 'scale-[1.04] opacity-0'
+                        }`}
+                      />
+                    );
+                  })}
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080405] via-[#080405]/25 to-transparent"
+                    aria-hidden="true"
                   />
-                </Suspense>
-              ) : (
-                <div className="cake-stage flex h-[440px] w-full items-center justify-center border border-line bg-[radial-gradient(circle_at_50%_38%,#fbf4e7,#eee2cf)] sm:h-[500px]">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/45">
-                    Preparing the 3D cake…
-                  </span>
+                  <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-4 sm:p-6">
+                    <span className="border border-white/15 bg-black/30 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-ink/75 backdrop-blur">
+                      Reference study
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/60">
+                      0{flavourIndex + 1} / 0{FLAVOURS.length}
+                    </span>
+                  </div>
+                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-honey">
+                      Selected crumb
+                    </p>
+                    <h3 className="mt-2 font-serif text-4xl leading-none text-ink sm:text-5xl">
+                      {flavour.label}
+                    </h3>
+                    <p className="mt-2 text-sm text-ink/70">{flavour.note}</p>
+                  </div>
                 </div>
-              )}
-              <p className="mt-6 border-t border-line pt-4 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                Interactive preview · Drag to rotate · {size.tiers === 2 ? 'Two tiers' : 'Single tier'}
-              </p>
-            </div>
+              </div>
+
+              <figcaption>
+                <dl className="mt-4 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-4">
+                  <div className="bg-paper-deep px-4 py-3">
+                    <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">Format</dt>
+                    <dd className="mt-1 text-sm text-ink">
+                      {size.label} · {size.tiers === 2 ? 'two tiers' : 'single tier'}
+                    </dd>
+                  </div>
+                  <div className="bg-paper-deep px-4 py-3">
+                    <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">Finish</dt>
+                    <dd className="mt-1 flex items-center gap-2 text-sm text-ink">
+                      <span
+                        className="h-2.5 w-2.5 shrink-0 rounded-full border border-ink/15"
+                        style={{ backgroundColor: finish.color }}
+                        aria-hidden="true"
+                      />
+                      {finish.label}
+                    </dd>
+                  </div>
+                  <div className="bg-paper-deep px-4 py-3">
+                    <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">Inscription</dt>
+                    <dd className="mt-1 truncate text-sm text-ink">{inscription.trim() || 'None'}</dd>
+                  </div>
+                  <div className="bg-paper-deep px-4 py-3">
+                    <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">Serves</dt>
+                    <dd className="mt-1 text-sm text-ink">{size.serves}</dd>
+                  </div>
+                </dl>
+                <p className="mt-3 text-xs leading-relaxed text-muted">
+                  Photography is a reference for the crumb. The studio matches the finish, palette, and
+                  detailing to your brief and confirms the final design before baking.
+                </p>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -273,9 +322,9 @@ const Atelier = () => {
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="eyebrow">Commission summary</p>
+            <p className="eyebrow">Commission brief</p>
             <h3 id="atelier-dialog-title" className="mt-2 font-serif text-3xl leading-tight">
-              Your cake request
+              Review the details
             </h3>
           </div>
           <button
@@ -289,21 +338,23 @@ const Atelier = () => {
         </div>
 
         <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-line py-4 text-sm">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Size</dt>
-          <dd>{size.label} · serves {size.serves}</dd>
-          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Flavour</dt>
+          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Format</dt>
+          <dd>
+            {size.label} · serves {size.serves}
+          </dd>
+          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Crumb</dt>
           <dd>{flavour.label}</dd>
           <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Finish</dt>
           <dd>{finish.label}</dd>
           <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Inscription</dt>
           <dd>{inscription.trim() || 'None'}</dd>
-          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Price</dt>
+          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Estimate</dt>
           <dd className="font-medium">{formatPrice(price)}</dd>
         </dl>
 
         <p className="mt-4 text-sm leading-relaxed text-muted">
-          Email the studio with these details. They will confirm the design, allergens, and delivery window
-          before taking payment.
+          Email the studio with this brief. The team will confirm availability, allergens, and the
+          delivery window before any payment is taken.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -311,7 +362,7 @@ const Atelier = () => {
             Email the studio
           </a>
           <button type="button" onClick={copySummary} className="btn btn-outline">
-            {copied ? 'Copied' : 'Copy details'}
+            {copied ? 'Brief copied' : 'Copy brief'}
           </button>
         </div>
       </dialog>

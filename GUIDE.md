@@ -2,13 +2,13 @@
 
 ## What it is
 
-Hooked on Cakes is a made-to-order patisserie storefront with a live 3D cake atelier and a separate owner dashboard.
+Hooked on Cakes is a made-to-order patisserie storefront with a photographic cake commission studio and a separate owner dashboard.
 
 - **Storefront:** https://hookedoncakes.furqankhan.dev
 - **Owner dashboard:** https://hookedoncakes-admin.furqankhan.dev/admin/
 - **API:** https://hookedoncakes.onrender.com
 
-The storefront is a catalogue, product configurator, cart, and demo checkout. The atelier is an interactive 3D cake preview. The dashboard manages products, orders, customers, and store settings.
+The storefront is a catalogue, product configurator, cart, and demo checkout. The atelier is a photographic commission brief. The dashboard manages products, orders, customers, and store settings.
 
 ## Storefront: how to use it
 
@@ -23,9 +23,9 @@ The storefront is a catalogue, product configurator, cart, and demo checkout. Th
 
 ### Atelier
 
-Open **Atelier** from the home page or navigation. Choose a size, flavour, finish, and inscription. The 3D cake updates live. Drag the cake to rotate it. **Request this cake** opens a summary you can email or copy.
+Open **Atelier** from the home page or navigation. Choose a format, crumb, finish, and inscription. The reference photograph, docket, and estimate update as you go. **Review the commission** opens a brief you can email or copy.
 
-The 3D scene is lazy-loaded, so the page stays light until the atelier is near the viewport.
+The photograph is a reference for the crumb. The studio confirms the final finish, design, allergens, and delivery window before baking.
 
 ## Owner dashboard
 
@@ -49,7 +49,7 @@ This is a portfolio demo. **Cash on delivery** is the only enabled payment metho
 
 ## Tech
 
-React, Vite, Tailwind CSS, React Three Fiber, Express, MongoDB Atlas, Cloudinary, JWT.
+React, Vite, Tailwind CSS, Express, MongoDB Atlas, Cloudinary, JWT.
 
 ## Honest limits
 

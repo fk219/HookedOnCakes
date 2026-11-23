@@ -55,7 +55,7 @@ export const products = [
     category: 'Cakes',
     subCategory: 'Fruit',
     image: [
-      'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&q=80&w=800',
+      'https://images.pexels.com/photos/9419867/pexels-photo-9419867.jpeg?auto=compress&cs=tinysrgb&w=800',
     ],
     price: 680,
     sizes: {

@@ -62,7 +62,7 @@ const seedProducts = async () => {
         description: "Summertime bliss in every bite. Light vanilla sponge filled with luscious fresh mango compote and frosted with whipped mango cream.",
         category: "Cakes",
         subCategory: "Fruit",
-        imageUrl: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&q=80&w=800",
+        imageUrl: "https://images.pexels.com/photos/9419867/pexels-photo-9419867.jpeg?auto=compress&cs=tinysrgb&w=800",
         sizes: {
           "1/2 Kg": { price: 680, portion: 4, weight: "0.5 Kg", serves: "4-6 people" },
           "1 Kg": { price: 1250, portion: 8, weight: "1 Kg", serves: "8-10 people" }
