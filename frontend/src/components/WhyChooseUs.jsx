@@ -22,29 +22,27 @@ const STYLES = {
 const FEATURES = [
   {
     imageSrc: assets.quality_icon,
-    imageAlt: 'Fresh Baked Icon',
-    title: 'Baked Fresh to Order',
-    description: 'No pre-made or frozen cakes, only fresh goodness!',
+    imageAlt: 'Fresh baked icon',
+    title: 'Baked after order',
+    description: 'The cake starts after the commission is confirmed. Nothing waits in a freezer.',
   },
   {
     imageSrc: assets.star_icon,
-    imageAlt: 'Affordable Luxury Icon',
-    title: 'Affordable Luxury',
-    description: 'Because indulgence should be within everyone’s reach!',
+    imageAlt: 'Studio icon',
+    title: 'One studio',
+    description: 'Small-batch work from a Mumbai kitchen, with a limited number of commissions each week.',
   },
   {
     imageSrc: assets.profile_icon,
-    imageAlt: 'Customizable Icon',
-    title: 'Completely Customizable',
-    description:
-      'From classic designs to creative themes, we bring your cake vision to life.',
+    imageAlt: 'Customisation icon',
+    title: 'Built around the room',
+    description: 'Size, crumb, finish, and inscription are chosen first. The cake follows from there.',
   },
   {
     imageSrc: assets.search_icon,
-    imageAlt: 'Flavors Icon',
-    title: 'Irresistible Flavors',
-    description:
-      'Whether you love rich chocolate, creamy vanilla, or something exotic, we’ve got your taste buds covered.',
+    imageAlt: 'Allergen icon',
+    title: 'Allergens confirmed',
+    description: 'Allergen details and the final serving size are confirmed before baking begins.',
   },
 ];
 
@@ -113,8 +111,8 @@ const WhyChooseUs = () => {
             const handleMouseEnter = () => {
               gsap.to(card, {
                 y: -5,
-                boxShadow: '0 20px 40px rgba(0, 0, 0, 0.06)',
-                backgroundColor: 'rgba(255, 255, 255, 1)',
+                boxShadow: '0 20px 40px rgba(0, 0, 0, 0.28)',
+                backgroundColor: '#211315',
                 duration: 0.4,
                 ease: 'power2.out',
               });
@@ -128,8 +126,8 @@ const WhyChooseUs = () => {
             const handleMouseLeave = () => {
               gsap.to(card, {
                 y: 0,
-                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
-                backgroundColor: '#FFFFFF',
+                boxShadow: '0 6px 30px rgba(0, 0, 0, 0.01)',
+                backgroundColor: '#1A0F11',
                 duration: 0.4,
                 ease: 'power2.in',
               });
@@ -152,10 +150,10 @@ const WhyChooseUs = () => {
     <section
       ref={containerRef}
       className={STYLES.container}
-      aria-label="What Makes Us Irresistible"
+      aria-label="How the studio works"
     >
       <div ref={titleRef} className={STYLES.titleWrapper}>
-        <Title text1={'What Makes Us'} text2={'IRRESISTIBLE'} />
+        <Title text1={'The house'} text2={'RULES'} />
       </div>
       <div className={STYLES.grid}>
         {FEATURES.map((item, index) => (
