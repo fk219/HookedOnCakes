@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Serif+Display:ital@0;1&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;1,6..12,400&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -10,15 +10,53 @@ body {
 }
 
 body {
-  background-color: #FAF8F5;
-  color: #261C14;
-  font-family: 'Inter', sans-serif;
+  background-color: #FFF4E8;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(246, 201, 197, 0.3), transparent 20rem),
+    radial-gradient(circle at 92% 4%, rgba(223, 161, 77, 0.16), transparent 18rem);
+  color: #2B1710;
+  font-family: 'Nunito Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6, .font-serif {
-  font-family: 'Playfair Display', serif;
+  font-family: 'DM Serif Display', serif;
+  letter-spacing: -0.025em;
+}
+
+.bg-gray-50 {
+  background-color: #FFF4E8 !important;
+}
+
+.bg-white {
+  background-color: #FFFDF8 !important;
+}
+
+.bg-\[\#FAF8F5\]\/80 {
+  background-color: rgba(255, 248, 238, 0.9) !important;
+}
+
+.dashboard-card .bg-white {
+  border-color: rgba(43, 23, 16, 0.12) !important;
+}
+
+.dashboard-card .bg-white h3,
+.dashboard-card .bg-white .text-gray-500,
+.dashboard-card .bg-white .text-gray-800 {
+  color: #2b1710 !important;
+}
+
+.rounded-2xl {
+  border-radius: 1.5rem;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #F2C9BE;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C94F67;
 }
 
 a {

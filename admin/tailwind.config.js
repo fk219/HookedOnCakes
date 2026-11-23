@@ -4,18 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        'dark-choco': '#422D16', // Rich deep roasted cocoa
-        'light-choco': '#8D6E63', // Soft cinnamon chocolate
-        cream: '#FAF8F5', // Luxurious warm vanilla cream
-        mist: '#F3EFE9', // Velvet pastry cream
-        ink: '#261C14', // Ultra dark roasted cocoa beans
-        accent: '#D9A05B', // Sweet warm golden honey amber
-        'warm-rose': '#E0A39A', // Delicate strawberry/raspberry blush
+        'dark-choco': '#4B2A1D',
+        'light-choco': '#9B6F5D',
+        cream: '#FFF4E8',
+        mist: '#F7E3CF',
+        ink: '#2B1710',
+        accent: '#DFA14D',
+        'warm-rose': '#C94F67',
+        pistachio: '#7E9A5D',
+        blush: '#F6C9C5',
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        serif: ['"Playfair Display"', 'serif'],
-        display: ['"Playfair Display"', 'serif'],
+        sans: ['"Nunito Sans"', 'sans-serif'],
+        serif: ['"DM Serif Display"', 'serif'],
+        display: ['"DM Serif Display"', 'serif'],
+        hand: ['Caveat', 'cursive'],
       },
     },
   },

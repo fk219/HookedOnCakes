@@ -70,7 +70,7 @@ const Hero = () => {
 
         <div className="lg:col-span-5">
           <figure className="relative">
-            <div ref={imageRef} className="overflow-hidden bg-cocoa">
+            <div ref={imageRef} className="overflow-hidden rounded-[2rem] bg-cocoa">
               <img
                 src={optimizeImage(HERO_IMAGE, 1200)}
                 alt="Dark chocolate truffle cake with a slice removed, finished with chocolate curls"
@@ -81,6 +81,9 @@ const Hero = () => {
                 className="aspect-[4/5] w-full object-cover object-center"
               />
             </div>
+            <span className="joy-badge" aria-hidden="true">
+              baked with joy
+            </span>
             <figcaption className="flex items-start justify-between gap-4 border-b border-line py-4">
               <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
                 Signature No. 01 / Dark chocolate truffle

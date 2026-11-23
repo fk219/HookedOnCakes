@@ -3,16 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --paper: #f4eee4;
-  --paper-deep: #e9dfd0;
-  --ink: #1a120b;
-  --cocoa: #3b2416;
-  --cocoa-deep: #1e130c;
-  --honey: #c28a4a;
-  --pistachio: #70805b;
-  --berry: #8f3d4a;
-  --line: rgba(26, 18, 11, 0.14);
-  --muted: rgba(26, 18, 11, 0.62);
+  --paper: #fff4e8;
+  --paper-deep: #f7e3cf;
+  --ink: #2b1710;
+  --cocoa: #4b2a1d;
+  --cocoa-deep: #24120c;
+  --honey: #dfa14d;
+  --pistachio: #7e9a5d;
+  --berry: #c94f67;
+  --blush: #f6c9c5;
+  --cream: #ffe9d2;
+  --line: rgba(43, 23, 16, 0.15);
+  --muted: rgba(43, 23, 16, 0.64);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
@@ -26,7 +28,7 @@ body {
   min-height: 100%;
   background-color: var(--paper);
   color: var(--ink);
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Nunito Sans', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -40,7 +42,7 @@ h5,
 h6,
 .font-serif,
 .font-display {
-  font-family: 'Bodoni Moda', Georgia, serif;
+  font-family: 'DM Serif Display', Georgia, serif;
   font-weight: 400;
   text-wrap: balance;
 }
@@ -211,4 +213,88 @@ img {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Joy pass — softer confectionery detail over the couture base. */
+body {
+  background-image:
+    radial-gradient(circle at 12% 16%, rgba(246, 201, 197, 0.22), transparent 18rem),
+    radial-gradient(circle at 88% 8%, rgba(223, 161, 77, 0.13), transparent 20rem);
+}
+
+.btn {
+  border-radius: 999px;
+}
+
+.btn-primary {
+  background: var(--berry);
+  color: #fffaf3;
+}
+
+.btn-primary:hover {
+  background: var(--cocoa);
+}
+
+.btn-outline {
+  background: rgba(255, 250, 243, 0.35);
+}
+
+.joy-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.95rem 0.5rem;
+  border: 1px solid rgba(255, 244, 232, 0.4);
+  border-radius: 999px;
+  background: var(--berry);
+  color: #fff4e8;
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
+  line-height: 1;
+  transform: rotate(5deg);
+  box-shadow: 0 8px 20px rgba(43, 23, 16, 0.18);
+}
+
+.joy-marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--cocoa);
+}
+
+.joy-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.7rem 0;
+  animation: joy-scroll 32s linear infinite;
+}
+
+.joy-marquee-track span {
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
+  white-space: nowrap;
+}
+
+.joy-marquee-track i {
+  color: var(--berry);
+  font-size: 0.75rem;
+  font-style: normal;
+}
+
+@keyframes joy-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.rounded-\[2rem\] {
+  border-radius: 2rem;
 }
