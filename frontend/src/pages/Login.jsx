@@ -18,11 +18,11 @@ const STYLES = {
   error: 'text-sm text-red-500 font-medium bg-red-50 p-3 rounded-lg',
   links: 'flex items-center justify-between text-sm mt-2',
   link: 'font-medium text-ink/70 hover:text-ink transition-colors',
-  button: 'w-full rounded-full bg-ink mt-6 py-4 text-sm tracking-widest uppercase font-medium text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all'
+  button: 'w-full rounded-full bg-ink mt-6 py-4 text-sm tracking-widest uppercase font-medium text-paper shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all'
 };
 
 const Login = () => {
-  const [currentState, setCurrentState] = useState('Sign Up');
+  const [currentState, setCurrentState] = useState('Login');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -198,7 +198,7 @@ const Login = () => {
             type="button"
             onClick={demoLogin}
             disabled={demoLoading}
-            className="mt-4 w-full rounded-full border border-ink/20 py-3 text-xs font-medium uppercase tracking-widest text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white disabled:opacity-50"
+            className="mt-4 w-full rounded-full border border-ink/20 py-3 text-xs font-medium uppercase tracking-widest text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper disabled:opacity-50"
           >
             {demoLoading ? 'Opening the storefront…' : 'Enter as demo shopper'}
           </button>
