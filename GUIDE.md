@@ -38,7 +38,7 @@ The photograph is a reference for the crumb. The studio confirms the final finis
 
 ## Owner dashboard
 
-Sign in with:
+Use the **Enter demo dashboard** button on the sign-in page, or:
 
 - **Email:** `admin@hookedoncakes.example`
 - **Password:** `CakeDemo123!`
