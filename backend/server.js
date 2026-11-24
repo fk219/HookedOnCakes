@@ -14,6 +14,7 @@ import orderRouter from './routes/orderRoute.js';
 import paymentRouter from './routes/paymentRoute.js';
 import adminRouter from './routes/adminRoute.js';
 import { apiLimiter } from './middleware/rateLimiter.js';
+import { ensureDemoCustomer } from './utils/demoAccounts.js';
 
 // ESM-compatible __dirname
 const __filename = fileURLToPath(import.meta.url);
@@ -36,7 +37,14 @@ const port = process.env.PORT || 5000;
 const isTest = process.env.NODE_ENV === 'test' || Boolean(process.env.JEST_WORKER_ID);
 
 if (!isTest) {
-  connectDB();
+  connectDB().then(async () => {
+    if (mongoose.connection.readyState !== 1) return;
+    try {
+      await ensureDemoCustomer();
+    } catch (error) {
+      console.error(`Demo shopper seed failed: ${error.message}`);
+    }
+  });
   connectCloudinary();
 }
 

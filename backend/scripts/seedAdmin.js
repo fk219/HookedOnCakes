@@ -3,6 +3,7 @@ import bcrypt from 'bcrypt';
 import 'dotenv/config';
 import userModel from '../models/userModel.js';
 import connectDB from '../config/mongodb.js';
+import { demoCustomer, ensureDemoCustomer } from '../utils/demoAccounts.js';
 
 const seedAdmin = async () => {
   try {
@@ -40,9 +41,12 @@ const seedAdmin = async () => {
       console.log('Admin user created successfully');
     }
 
+    await ensureDemoCustomer();
+    console.log(`Demo customer: ${demoCustomer.email}`);
+
     process.exit(0);
   } catch (error) {
-    console.error('Error seeding admin:', error);
+    console.error('Error seeding accounts:', error);
     process.exit(1);
   }
 };

@@ -2,6 +2,11 @@ import React, { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShopContext } from '../context/ShopContext';
 
+const DEMO_SHOPPER = {
+  email: 'demo@hookedoncakes.example',
+  password: 'CakeDemo123!',
+};
+
 const STYLES = {
   container: 'min-h-[70vh] flex items-center justify-center py-10 px-4',
   panel: 'w-full max-w-[420px] rounded-[2rem] border border-ink/5 bg-white/80 backdrop-blur-xl shadow-2xl p-10 relative overflow-hidden',
@@ -24,8 +29,37 @@ const Login = () => {
     password: ''
   });
   const [error, setError] = useState('');
+  const [demoLoading, setDemoLoading] = useState(false);
   const navigate = useNavigate();
   const { backendURL, setAuthToken } = useContext(ShopContext);
+
+  const loginWith = async (email, password) => {
+    const res = await fetch(backendURL + '/api/user/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await res.json();
+    if (data?.success && data.token) {
+      setAuthToken(data.token);
+      navigate('/');
+      return true;
+    }
+    setError(data?.message || 'Login failed');
+    return false;
+  };
+
+  const demoLogin = async () => {
+    setError('');
+    setDemoLoading(true);
+    try {
+      await loginWith(DEMO_SHOPPER.email, DEMO_SHOPPER.password);
+    } catch (e) {
+      setError(e.message || 'Request failed. Is the backend running?');
+    } finally {
+      setDemoLoading(false);
+    }
+  };
 
   // Handle form input changes
   const handleInputChange = (e) => {
@@ -68,19 +102,8 @@ const Login = () => {
           return
         }
       } else {
-        const res = await fetch(backendURL + '/api/user/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: formData.email, password: formData.password })
-        })
-        const data = await res.json()
-        if(data && data.success && data.token){
-          setAuthToken(data.token)
-          navigate('/')
-        } else {
-          setError(data?.message || 'Login failed')
-          return
-        }
+        const signedIn = await loginWith(formData.email, formData.password)
+        if (!signedIn) return
       }
       setFormData({ name: '', email: '', password: '' })
     }catch(e){
@@ -164,6 +187,32 @@ const Login = () => {
         <button type="submit" className={STYLES.button}>
           {currentState === 'Login' ? 'Log in' : 'Sign up'}
         </button>
+
+        <div className="relative z-10 mt-6 border-t border-ink/10 pt-5">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">Demo shopper</p>
+          <p className="mt-2 text-sm font-light leading-relaxed text-ink/60">
+            Review the cart, checkout, and order history with a seeded customer account. No signup
+            required.
+          </p>
+          <button
+            type="button"
+            onClick={demoLogin}
+            disabled={demoLoading}
+            className="mt-4 w-full rounded-full border border-ink/20 py-3 text-xs font-medium uppercase tracking-widest text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white disabled:opacity-50"
+          >
+            {demoLoading ? 'Opening the storefront…' : 'Enter as demo shopper'}
+          </button>
+          <dl className="mt-4 space-y-1 font-mono text-[10px] text-ink/55">
+            <div className="flex flex-wrap gap-x-2">
+              <dt className="text-ink/35">Email</dt>
+              <dd>{DEMO_SHOPPER.email}</dd>
+            </div>
+            <div className="flex flex-wrap gap-x-2">
+              <dt className="text-ink/35">Password</dt>
+              <dd>{DEMO_SHOPPER.password}</dd>
+            </div>
+          </dl>
+        </div>
         </div>
       </form>
     </div>

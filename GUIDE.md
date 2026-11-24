@@ -21,6 +21,15 @@ The storefront is a catalogue, product configurator, cart, and demo checkout. Th
 7. Fill in the delivery details and place a **Cash on delivery** order.
 8. The confirmation page gives an order ID. **My Orders** keeps the record.
 
+### Demo shopper
+
+Use the seeded customer account or the **Enter as demo shopper** button on the sign-in page:
+
+- **Email:** `demo@hookedoncakes.example`
+- **Password:** `CakeDemo123!`
+
+The account can add to cart, place a cash-on-delivery order, and review order history. No signup is required.
+
 ### Atelier
 
 Open **Atelier** from the home page or navigation. Choose a format, crumb, finish, and inscription. The reference photograph, docket, and estimate update as you go. **Review the commission** opens a brief you can email or copy.
