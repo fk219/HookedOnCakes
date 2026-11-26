@@ -1,14 +1,20 @@
 import mongoose from 'mongoose';
-import connectDB from '../config/mongodb.js';
-import connectCloudinary from '../config/cloudinary.js';
+import { MongoMemoryServer } from 'mongodb-memory-server';
+
+let mongod;
+
+// The test files check whether MONGO_URI looks real before they import the app.
+// Set a safe placeholder now; the real memory-server URI is assigned in beforeAll.
+process.env.MONGO_URI = 'mongodb://127.0.0.1:27018/hookedoncakes_test';
+process.env.NODE_ENV = 'test';
 
 beforeAll(async () => {
-  // Connect to database before starting tests in a worker process
-  await connectDB();
-  connectCloudinary();
-}, 30000);
+  mongod = await MongoMemoryServer.create();
+  process.env.MONGO_URI = mongod.getUri('hookedoncakes_test');
+  await mongoose.connect(process.env.MONGO_URI);
+}, 120000);
 
 afterAll(async () => {
-  // Disconnect cleanly to prevent Jest active handle hangs
   await mongoose.connection.close();
-});
+  if (mongod) await mongod.stop();
+}, 30000);

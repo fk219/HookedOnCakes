@@ -20,8 +20,9 @@ import { ensureDemoCustomer } from './utils/demoAccounts.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Load environment variables from the first matching file
-const envCandidateFiles = ['.env', '.env.local', 'env.txt', '.env.example'];
+// Load environment variables from the first matching real env file.
+// Never load .env.example here: it contains placeholders, not credentials.
+const envCandidateFiles = ['.env', '.env.local', 'env.txt'];
 for (const file of envCandidateFiles) {
   const fullPath = path.resolve(process.cwd(), file);
   if (fs.existsSync(fullPath)) {
@@ -53,12 +54,27 @@ app.use(helmet({
   // Allow inline scripts/styles needed by the React apps
   contentSecurityPolicy: false,
 }));
-app.use(express.json());
-app.use(cors({
-  origin: process.env.CORS_ORIGINS
-    ? process.env.CORS_ORIGINS.split(',')
-    : true,
-}));
+app.use(express.json({ limit: '1mb' }));
+
+const allowedOrigins = process.env.CORS_ORIGINS
+  ? process.env.CORS_ORIGINS.split(',').map((origin) => origin.trim()).filter(Boolean)
+  : [
+      'http://localhost:5173',
+      'http://localhost:5174',
+      'https://hookedoncakes.furqankhan.dev',
+      'https://hookedoncakes-admin.furqankhan.dev',
+    ];
+
+app.use(cors({ origin: allowedOrigins }));
+
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    ok: true,
+    service: 'hookedoncakes-api',
+    database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
+    uptimeSeconds: Math.round(process.uptime()),
+  });
+});
 
 // Rate limiting on all API routes
 app.use('/api', apiLimiter);
@@ -126,6 +142,17 @@ app.get('*', (req, res) => {
 // ─── Error Handling Middleware ─────────────────────────────────────────────────
 app.use((err, req, res, next) => {
   console.error('Error:', err.stack);
+
+  if (err.name === 'MulterError') {
+    const message = err.code === 'LIMIT_FILE_SIZE'
+      ? 'Images must be 5 MB or smaller.'
+      : `Upload failed: ${err.message}`;
+    return res.status(400).json({ success: false, message });
+  }
+
+  if (err.message === 'Only image uploads are allowed.') {
+    return res.status(400).json({ success: false, message: err.message });
+  }
 
   if (err.name === 'ValidationError') {
     return res.status(400).json({

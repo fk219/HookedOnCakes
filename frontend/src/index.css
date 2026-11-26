@@ -599,3 +599,44 @@ textarea::placeholder {
     border-radius: 12rem 12rem 1rem 1rem;
   }
 }
+
+/* ---------------------------------------------------------------- */
+/* Theme switch: daylight patisserie                                */
+/* ---------------------------------------------------------------- */
+html[data-theme="light"] {
+  --paper: #fbf6ee;
+  --paper-deep: #f3eadf;
+  --ink: #241317;
+  --cocoa: #ead9c8;
+  --cocoa-deep: #d8c2ad;
+  --honey: #a66b12;
+  --pistachio: #5c7443;
+  --berry: #c21f4b;
+  --blush: #f3d9df;
+  --cream: #fffaf3;
+  --line: rgba(36, 19, 23, 0.16);
+  --muted: rgba(36, 19, 23, 0.64);
+  color-scheme: light;
+}
+
+html[data-theme="light"] body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 78% -10%, rgba(194, 31, 75, 0.1), transparent 42rem),
+    radial-gradient(circle at 8% 34%, rgba(166, 107, 18, 0.08), transparent 34rem),
+    linear-gradient(rgba(36, 19, 23, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 19, 23, 0.03) 1px, transparent 1px);
+  background-size: auto, auto, 64px 64px, 64px 64px;
+}
+
+html[data-theme="light"] .bg-ink {
+  background-color: #241317 !important;
+}
+
+html[data-theme="light"] .text-\[\#0C0708\] {
+  color: #fff8ef !important;
+}
+
+html[data-theme="light"] ::selection {
+  background: rgba(194, 31, 75, 0.22);
+}

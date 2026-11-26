@@ -29,4 +29,4 @@ services:
       # - key: EMAIL_USER
       # - key: EMAIL_PASS
       - key: CORS_ORIGINS
-        value: https://yourdomain.onrender.com
+        value: https://hookedoncakes.furqankhan.dev,https://hookedoncakes-admin.furqankhan.dev,http://localhost:5173,http://localhost:5174
