@@ -1,546 +1,295 @@
-# 🎂 Hooked On Cakes - Production-Ready E-Commerce Platform
+# Hooked on Cakes
 
-A comprehensive, industry-grade full-stack e-commerce application for a cake shop with separate admin and customer interfaces. Built with modern technologies following best practices for scalability, security, and maintainability.
+> A patisserie storefront with the back office to match.
 
-## Live demo
+[![Live demo](https://img.shields.io/badge/live-hookedoncakes.furqankhan.dev-2ea44f?style=flat-square)](https://hookedoncakes.furqankhan.dev)
+[![Portfolio](https://img.shields.io/badge/portfolio-furqankhan.dev-111111?style=flat-square)](https://furqankhan.dev)
+[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-| Surface | URL |
+Hooked on Cakes is a full-stack patisserie demo: a React storefront for browsing cakes and commissioning a celebration cake, a separate owner dashboard for the catalogue and orders, and one Express API behind both. It is a portfolio build, not a live bakery, and it does not take real payments.
+
+Part of [Furqan Khan's portfolio](https://furqankhan.dev).
+
+**Live:** https://hookedoncakes.furqankhan.dev · **Source:** https://github.com/fk219/HookedOnCakes · **Case study:** https://furqankhan.dev
+
+## What it is
+
+The project has three deployable pieces:
+
+- `frontend` is the customer storefront: home, shop, product pages, cake atelier, cart, checkout, profile, addresses, and order history.
+- `admin` is the owner dashboard under `/admin/`: analytics, products, orders, customers, and settings.
+- `backend` is a single Express API with MongoDB, JWT authentication, Cloudinary uploads, optional Razorpay payments, and Nodemailer hooks.
+
+The storefront and admin app are separate React builds, but they share the same API and database. This is a single Express service, not a microservice deployment.
+
+## The signature idea
+
+The cake atelier is the storefront's centrepiece. A customer chooses:
+
+- a 0.5 kg or 1 kg format,
+- a crumb (dark chocolate, red velvet, or mango),
+- a finish (cocoa glaze, ivory buttercream, pistachio, or berry),
+- and an inscription of up to 28 characters.
+
+The estimate updates with the selected size and crumb. The panel pairs the selection with a reference photograph, records the details in a docket, and produces a review dialog with an email handoff. The atelier is a commission brief, not a cart product; the shop handles ordinary product orders.
+
+The owner dashboard closes the loop: the same catalogue and order records drive revenue and order charts, product management, order status updates, and customer management.
+
+## What works
+
+### Customer storefront
+
+- Browse cakes with search, category, price, shape, flavour, eggless, and bestseller filters.
+- Sort by price, newest, or rating.
+- Open a product page with sizes, price, description, reviews, and a rating summary.
+- Build a cake brief in the atelier with a live estimate, reference photograph, docket, and email handoff.
+- Cart, delivery details, cash-on-delivery checkout, and order history.
+- Customer profile, saved addresses, and order status display.
+- Product reviews with one review per customer. Submitting again updates the existing review and recalculates the average.
+- Transactional email hooks for welcome, order confirmation, order status updates, and password reset when SMTP is configured.
+
+### Owner dashboard
+
+- Revenue and order analytics: totals, recent orders, order-status breakdown, sales trend, popular products, and category sales.
+- Product create, edit, delete, and image upload.
+- Order list, order detail, and status updates through the allowed order states.
+- Customer list with search, order counts, and account activation toggles.
+- Seeded owner access. A shopper account cannot enter the dashboard.
+
+### API and security
+
+- Public `GET /health` reports API and database readiness.
+- JWT authentication with separate customer and admin guards.
+- Helmet security headers and rate limits on the general API, auth, password reset, orders, and reviews.
+- Input validation middleware on auth, profile, address, order, review, and status writes.
+- Razorpay webhook signature verification with HMAC-SHA256.
+- Cloudinary uploads through Multer, limited to images and 5 MB per file.
+- A central error handler for validation, cast, duplicate-key, Multer, and unknown errors.
+- Mongoose schema validation and a unique index on user email.
+
+## Screenshots
+
+| Storefront | Cake atelier |
 |---|---|
-| Storefront (Vercel) | https://hooked-on-cakes.vercel.app |
-| Owner dashboard (Vercel) | https://hooked-on-cakes-admin.vercel.app/admin/ |
-| API / Render deployment | https://hookedoncakes.onrender.com |
+| ![Hooked on Cakes storefront](docs/home.png) | ![Hooked on Cakes cake atelier](docs/atelier.png) |
 
-The Vercel frontends proxy `/api` to the Render service, which reads and writes MongoDB Atlas.
+## Tech stack in detail
 
-**Demo owner account**
+| Layer | Technology | What it does here |
+|---|---|---|
+| Storefront | React 19, Vite 6, Tailwind CSS, React Router 6, GSAP | Shopping, atelier, cart, checkout, account pages |
+| Admin | React 18, Vite 5, Tailwind CSS, Recharts | Owner dashboard and management screens |
+| API | Node.js, Express 4 | REST service under `/api`, CORS, Helmet, central errors |
+| Data | MongoDB, Mongoose 8 | `User`, `Product`, and `Order` models |
+| Auth and validation | `jsonwebtoken`, `bcryptjs`, `validator` | Customer and owner tokens, password hashing, request validation |
+| Media | Cloudinary, Multer | Product image upload with type and size limits |
+| Payments | Cash on delivery; optional Razorpay SDK | Order records plus optional gateway order and webhook endpoints |
+| Email | Nodemailer | Welcome, order confirmation, status update, and password reset mail |
+| Tests | Jest 30, Supertest, `mongodb-memory-server` | 25 API tests against an in-memory database |
+| Deployment | Vercel rewrites, Render web service, Railway config | Static frontends and one Express service |
 
-```
-Email:    admin@hookedoncakes.example
-Password: CakeDemo123!
-```
+## Architecture
 
-Shoppers can create their own customer account from the storefront. All products, orders, and accounts are demo data; no payment is taken.
-
-## 🌟 Project Overview
-
-Hooked On Cakes is a fully-featured e-commerce platform that demonstrates professional software development capabilities. The application handles real-world business requirements including user authentication, payment processing, inventory management, order tracking, and administrative analytics.
-
-### 🎯 Key Business Features
-
-**Customer Experience:**
-- 🛍️ Product browsing with advanced search and filtering
-- ⭐ Product reviews and rating system
-- 🛒 Shopping cart with real-time updates
-- 💳 Secure payment processing via Razorpay
-- 📦 Order tracking and history
-- 👤 User profile and address management
-- 📧 Email notifications for orders and password resets
-
-**Administrative Capabilities:**
-- 📊 Real-time analytics dashboard with charts
-- 👥 User management with bulk operations
-- 📦 Product and inventory management
-- 📋 Order processing and status updates
-- 💰 Revenue and sales analytics
-- 🎨 Responsive design for all devices
-
-## 🏗️ System Architecture
-
-### High-Level Architecture
+The browser apps call `/api`. In production, the Vercel projects rewrite `/api/:path*` to the Render API. Locally, Vite serves the apps and `VITE_BACKEND_URL` points at `http://localhost:5000`. The API talks to MongoDB Atlas, Cloudinary, an SMTP provider, and optionally Razorpay.
 
 ```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   Frontend      │    │   Backend       │    │   External      │
-│   (React SPA)   │◄──►│   (Node.js)     │◄──►│   Services      │
-│                 │    │                 │    │                 │
-│ • Customer UI   │    │ • REST API      │    │ • MongoDB Atlas │
-│ • Admin Panel   │    │ • JWT Auth      │    │ • Cloudinary    │
-│ • State Mgmt    │    │ • Business Logic│    │ • Razorpay      │
-└─────────────────┘    └─────────────────┘    │ • Nodemailer     │
-                                         └─────────────────┘
+Storefront (5173) ──┐
+                    ├── /api ──> Express API ──> MongoDB Atlas
+Admin (5174/admin) ─┘                │
+                                     ├──> Cloudinary (product images)
+                                     ├──> SMTP (transactional email)
+                                     └──> Razorpay (optional gateway + webhook)
 ```
 
-### Microservices-Style Components
+Repository layout:
 
-**Backend Services:**
-- **Authentication Service**: JWT-based auth with password reset
-- **Product Service**: CRUD operations with image management
-- **Order Service**: Order processing and status management
-- **Payment Service**: Razorpay integration with webhooks
-- **Notification Service**: Email notifications via Nodemailer
-- **Analytics Service**: Business intelligence and reporting
-
-**Frontend Applications:**
-- **Customer Portal** (`/frontend`): React-based shopping experience
-- **Admin Dashboard** (`/admin`): React-based management interface
-
-## 🛠️ Technology Stack
-
-### Frontend Technologies
-
-#### Core Framework & Libraries
-```json
-{
-  "react": "^18.3.1",
-  "react-dom": "^18.3.1",
-  "react-router-dom": "^6.26.1",
-  "vite": "^5.4.2"
-}
+```
+frontend/              React 19 storefront
+  src/
+    components/        shop, atelier, reviews, layout
+    pages/             home, shop, product, cart, checkout, profile, orders
+admin/                 React 18 owner dashboard
+  src/
+    components/        dashboard charts, layout
+    pages/             dashboard, products, orders, users, settings
+backend/
+  config/              MongoDB and Cloudinary setup
+  controllers/         auth, products, orders, admin
+  middleware/          auth, validation, rate limits, uploads
+  models/              User, Product, Order
+  routes/              user, product, order, payment, admin
+  scripts/             seed admin and demo accounts, seed products
+  tests/               4 API suites
+  utils/               email, demo accounts
+  server.js
+docs/
+scripts/copy-builds.js
+render.yaml
+railway.json
 ```
 
-#### UI & Styling
-```json
-{
-  "tailwindcss": "^3.4.1",
-  "autoprefixer": "^10.4.18",
-  "postcss": "^8.4.35",
-  "gsap": "^3.12.5",
-  "react-toastify": "^10.0.5",
-  "react-icons": "^4.12.0",
-  "lucide-react": "^0.344.0"
-}
-```
-
-#### Admin Panel Specific
-```json
-{
-  "axios": "^1.13.2",
-  "recharts": "^2.12.0"
-}
-```
-
-### Backend Technologies
-
-#### Core Framework
-```json
-{
-  "express": "^4.18.2",
-  "mongoose": "^7.5.0",
-  "cors": "^2.8.5",
-  "helmet": "^7.0.0",
-  "dotenv": "^16.3.1"
-}
-```
-
-#### Security & Validation
-```json
-{
-  "bcryptjs": "^2.4.3",
-  "jsonwebtoken": "^9.0.2",
-  "express-rate-limit": "^6.7.0",
-  "validator": "^13.7.0",
-  "express-validator": "^6.15.0"
-}
-```
-
-#### Business Logic
-```json
-{
-  "razorpay": "^2.9.0",
-  "nodemailer": "^6.9.7",
-  "cloudinary": "^1.36.0",
-  "multer": "^1.4.5-lts.1"
-}
-```
-
-#### Development & Testing
-```json
-{
-  "nodemon": "^2.0.22",
-  "jest": "^29.5.0",
-  "supertest": "^6.3.3"
-}
-```
-
-### Database & External Services
-
-#### MongoDB Schema Design
-```javascript
-// User Schema
-{
-  name: String,
-  email: String (unique),
-  password: String (hashed),
-  role: String (customer/admin),
-  addresses: [AddressSchema],
-  resetPasswordToken: String,
-  resetPasswordExpires: Date
-}
-
-// Product Schema
-{
-  name: String,
-  description: String,
-  category: String,
-  subCategory: String,
-  price: Number,
-  image: [String] (Cloudinary URLs),
-  sizes: [SizeSchema],
-  averageRating: Number,
-  reviews: [ReviewSchema]
-}
-
-// Order Schema
-{
-  userId: ObjectId,
-  items: [OrderItemSchema],
-  address: AddressSchema,
-  paymentMethod: String,
-  totalAmount: Number,
-  status: String,
-  paymentId: String,
-  createdAt: Date
-}
-```
-
-#### External Integrations
-- **MongoDB Atlas**: Cloud-hosted NoSQL database
-- **Cloudinary**: Image storage and optimization
-- **Razorpay**: Payment gateway with webhook support
-- **Gmail SMTP**: Transactional email delivery
-
-## 🚀 Installation & Setup
+## Run it locally
 
 ### Prerequisites
-- Node.js v18+ 
-- MongoDB Atlas account
-- Cloudinary account
-- Razorpay account
-- Gmail account (for email)
 
-### Quick Start
+- Node.js 22 (the version in `.nvmrc` and CI)
+- MongoDB running locally, or a MongoDB Atlas URI
+- Cloudinary credentials for image uploads, optional for browsing
+- Razorpay and SMTP credentials, optional for the local demo
 
-1. **Clone the repository**
+### Install
+
 ```bash
-git clone https://github.com/your-username/HookedOnCakes.git
-cd HookedOnCakes
+npm run install:all
 ```
 
-2. **Environment Setup**
+This installs dependencies in `backend`, `frontend`, and `admin`.
+
+### Environment
+
 ```bash
-# Backend
-cd backend
-cp .env.example .env
-# Fill in all environment variables
-
-# Frontend
-cd ../frontend
-cp .env.example .env
-# Fill in VITE_BACKEND_URL
-
-# Admin Panel
-cd ../admin
-cp .env.example .env
-# Fill in VITE_BACKEND_URL
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+cp admin/.env.example admin/.env
 ```
 
-3. **Install Dependencies**
+| Name | Required | Purpose |
+|---|---|---|
+| `MONGO_URI` | Yes | MongoDB connection string. The backend also accepts `MONGODB_URI` and `MONGODB_URL` as aliases. |
+| `JWT_SECRET` | Yes | Signs customer and owner tokens. |
+| `ADMIN_NAME` | No | Display name for the seeded owner. |
+| `ADMIN_EMAIL` | Yes for seeding | Owner login email. |
+| `ADMIN_PASSWORD` | Yes for seeding | Owner login password. |
+| `DEMO_EMAIL` | No | Demo shopper email; defaults are used if unset. |
+| `DEMO_PASSWORD` | No | Demo shopper password; defaults are used if unset. |
+| `CLOUDINARY_CLOUD_NAME` | For uploads | Cloudinary cloud name. |
+| `CLOUDINARY_API_KEY` | For uploads | Cloudinary API key. |
+| `CLOUDINARY_API_SECRET` | For uploads | Cloudinary API secret. |
+| `RAZORPAY_KEY_ID` | No | Enables Razorpay order creation when paired with the secret. |
+| `RAZORPAY_KEY_SECRET` | No | Razorpay API secret. |
+| `RAZORPAY_WEBHOOK_SECRET` | No | Verifies Razorpay webhook signatures. |
+| `EMAIL_HOST` | No | SMTP host for transactional email. |
+| `EMAIL_PORT` | No | SMTP port. |
+| `EMAIL_USER` | No | SMTP username. |
+| `EMAIL_PASS` | No | SMTP password or app password. |
+| `CORS_ORIGINS` | No | Comma-separated browser origins. Falls back to local and production defaults. |
+| `PORT` | No | API port; defaults to `5000`. |
+| `NODE_ENV` | No | Runtime mode. |
+| `VITE_BACKEND_URL` | No | API base for the frontends. Defaults to `http://localhost:5000` in development and same-origin in production. |
+
+The full list, including accepted legacy aliases, is in [`backend/.env.example`](backend/.env.example). Never commit a real `.env` file.
+
+### Seed and run
+
 ```bash
-# Backend
-npm install
-
-# Frontend
-cd ../frontend
-npm install
-
-# Admin Panel
-cd ../admin
-npm install
+npm run seed:accounts --prefix backend
+npm run dev:backend
+npm run dev:frontend
+npm run dev:admin
 ```
 
-4. **Start Development Servers**
+Run the three development commands in separate terminals.
+
+| App | URL |
+|---|---|
+| Storefront | http://localhost:5173 |
+| Admin | http://localhost:5174/admin/ |
+| API | http://localhost:5000 |
+
+`seed:accounts` creates or updates the owner account and creates the demo shopper. The API also ensures the demo shopper exists on startup when it is not running under test.
+
+### Demo access
+
+| Role | Email | Password |
+|---|---|---|
+| Owner | `admin@hookedoncakes.example` | `CakeDemo123!` |
+| Shopper | `demo@hookedoncakes.example` | `CakeDemo123!` |
+
+The sign-in screens include demo buttons. You can also create a customer account from the storefront. All products, orders, accounts, and revenue figures are demo data.
+
+The live demo uses the accounts above. A fresh local install seeds the owner from `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in `backend/.env`, so sign in with those values if you changed them.
+
+### Production build
+
 ```bash
-# Backend (Terminal 1)
-cd backend
-npm run dev
-
-# Frontend (Terminal 2)
-cd frontend
-npm run dev
-
-# Admin Panel (Terminal 3)
-cd admin
-npm run dev
-```
-
-### Environment Variables
-
-#### Backend (.env)
-```env
-# Database
-MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/dbname
-
-# JWT
-JWT_SECRET=your-super-secret-jwt-key-here
-
-# Admin Credentials
-ADMIN_EMAIL=admin@hookedoncakes.com
-ADMIN_PASSWORD=secure-admin-password
-
-# Razorpay
-RAZORPAY_KEY_ID=your-razorpay-key-id
-RAZORPAY_KEY_SECRET=your-razorpay-key-secret
-
-# Cloudinary
-CLOUDINARY_CLOUD_NAME=your-cloud-name
-CLOUDINARY_API_KEY=your-api-key
-CLOUDINARY_API_SECRET=your-api-secret
-
-# Email Service
-EMAIL_HOST=smtp.gmail.com
-EMAIL_PORT=587
-EMAIL_USER=your-email@gmail.com
-EMAIL_PASS=your-app-password
-
-# CORS
-FRONTEND_URL=http://localhost:5173
-ADMIN_URL=http://localhost:5174
-CORS_ORIGINS=http://localhost:5173,http://localhost:5174
-```
-
-#### Frontend (.env)
-```env
-VITE_BACKEND_URL=http://localhost:5000
-```
-
-## 📊 API Documentation
-
-### Authentication Endpoints
-```
-POST /api/user/register     - User registration
-POST /api/user/login        - User login
-POST /api/user/forgot-password - Password reset request
-POST /api/user/reset-password - Password reset confirmation
-```
-
-### Product Endpoints
-```
-GET /api/product/list       - List products with filters
-GET /api/product/:id        - Get single product
-POST /api/product/add        - Add product (admin)
-PUT /api/product/:id        - Update product (admin)
-DELETE /api/product/:id     - Delete product (admin)
-```
-
-### Order Endpoints
-```
-POST /api/order/create      - Create order
-GET /api/order/my           - Get user orders
-GET /api/order/admin/list   - Get all orders (admin)
-PATCH /api/order/:id/status - Update order status (admin)
-```
-
-### Payment Endpoints
-```
-POST /api/payment/order     - Create Razorpay order
-POST /api/payment/verify    - Verify payment webhook
-```
-
-## 🔒 Security Implementation
-
-### Authentication & Authorization
-- **JWT Tokens**: Stateless authentication with expiration
-- **Role-Based Access**: Customer vs Admin permissions
-- **Password Hashing**: bcrypt with salt rounds
-- **Rate Limiting**: Express-rate-limit on sensitive endpoints
-
-### Security Headers
-```javascript
-// Helmet.js implementation
-app.use(helmet({
-  contentSecurityPolicy: {
-    directives: {
-      defaultSrc: ["'self'"],
-      styleSrc: ["'self'", "'unsafe-inline'"],
-      scriptSrc: ["'self'"],
-      imgSrc: ["'self'", "data:", "https:"]
-    }
-  }
-}));
-```
-
-### Input Validation
-```javascript
-// Express-validator middleware
-const validateRegistration = [
-  body('name').trim().isLength({ min: 2, max: 50 }),
-  body('email').isEmail().normalizeEmail(),
-  body('password').isLength({ min: 8 }).matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/)
-];
-```
-
-### Rate Limiting Strategy
-```javascript
-// Different limits for different endpoints
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 5, // 5 attempts per window
-  message: 'Too many attempts, try again later'
-});
-```
-
-## 🧪 Testing Strategy
-
-### Test Coverage
-```bash
-# Run all tests
-npm test
-
-# Run with coverage
-npm run test:coverage
-
-# Watch mode
-npm run test:watch
-```
-
-### Test Categories
-- **Unit Tests**: Individual function testing
-- **Integration Tests**: API endpoint testing
-- **Authentication Tests**: Login/registration flows
-- **Payment Tests**: Razorpay integration
-- **Rate Limiting Tests**: Security validation
-
-### Test Files Structure
-```
-backend/
-├── tests/
-│   ├── api.test.js      # General API tests
-│   ├── auth.test.js     # Authentication tests
-│   ├── orders.test.js   # Order management tests
-│   ├── reviews.test.js  # Review system tests
-│   └── admin.test.js    # Admin panel tests
-```
-
-## 📈 Performance Optimizations
-
-### Frontend Optimizations
-- **Code Splitting**: Lazy loading with React.lazy()
-- **Image Optimization**: Cloudinary automatic resizing
-- **Caching Strategy**: HTTP caching headers
-- **Bundle Analysis**: Vite build optimization
-
-### Backend Optimizations
-- **Database Indexing**: MongoDB indexes for queries
-- **API Response Caching**: Redis for frequently accessed data
-- **Image CDN**: Cloudinary global delivery
-- **Compression**: Gzip response compression
-
-### Monitoring & Analytics
-```javascript
-// Performance monitoring middleware
-app.use((req, res, next) => {
-  const start = Date.now();
-  res.on('finish', () => {
-    const duration = Date.now() - start;
-    console.log(`${req.method} ${req.path} - ${res.statusCode} - ${duration}ms`);
-  });
-  next();
-});
-```
-
-## 🚀 Deployment Guide
-
-### Production Deployment
-
-#### Backend (Railway/Render)
-```bash
-# Build command
-npm install
-
-# Start command
+npm run build
 npm start
-
-# Environment variables (same as development)
-NODE_ENV=production
-PORT=5000
 ```
 
-#### Frontend (Vercel/Netlify)
+The build copies the storefront and admin bundles into `backend/public/`. `npm start` serves the storefront at `/` and the admin app at `/admin/` from the single Express process on port 5000. Vercel deployments use the separate `frontend` and `admin` builds instead.
+
+## API
+
+All routes are under `/api` except the health check. Protected routes use `Authorization: Bearer <token>`.
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/health` | API and database readiness. |
+| `POST` | `/api/user/register` | Create a customer account. |
+| `POST` | `/api/user/login` | Customer sign-in. |
+| `POST` | `/api/user/owner` | Owner sign-in. |
+| `POST` | `/api/user/forgot-password` | Create a reset token and send the reset email. |
+| `POST` | `/api/user/reset-password` | Set a new password with a valid reset token. |
+| `GET` | `/api/user/profile` | Read the signed-in customer's profile. |
+| `PUT` | `/api/user/profile` | Update name, phone, or profile fields. |
+| `POST` | `/api/user/address` | Add a saved address. |
+| `PUT` | `/api/user/address/:addressId` | Update a saved address. |
+| `DELETE` | `/api/user/address/:addressId` | Delete a saved address. |
+| `GET` | `/api/product/list` | List products with filter, search, and sort query parameters. |
+| `GET` | `/api/product/single/:id` | Read one product with its sizes and reviews. |
+| `GET` | `/api/product/:id/reviews` | List reviews for a product. |
+| `POST` | `/api/product/:id/reviews` | Add or update the signed-in customer's review. |
+| `POST` | `/api/product/add` | Owner-only product creation with up to four images. |
+| `PUT` | `/api/product/edit/:id` | Owner-only product update. |
+| `DELETE` | `/api/product/remove/:id` | Owner-only product deletion. |
+| `POST` | `/api/order/create` | Create an order from cart items and a delivery address. |
+| `GET` | `/api/order/my` | List the signed-in customer's orders. |
+| `GET` | `/api/order/single/:id` | Read one of the customer's orders. |
+| `GET` | `/api/order/admin/list` | Owner-only list of every order. |
+| `PATCH` | `/api/order/admin/:id/status` | Owner-only order status update. |
+| `POST` | `/api/payment/razorpay/create` | Create a Razorpay order for an existing order. |
+| `POST` | `/api/payment/razorpay/webhook` | Mark an order paid after a verified webhook. |
+| `GET` | `/api/admin/analytics` | Owner dashboard totals, trends, and breakdowns. |
+| `GET` | `/api/admin/users` | Paginated customer list with order counts. |
+| `PATCH` | `/api/admin/users/:userId/status` | Activate or deactivate a customer account. |
+
+## Tests
+
 ```bash
-# Build command
-npm run build
-
-# Output directory
-dist/
-
-# Environment variables
-VITE_API_URL=https://your-backend-url.com
+cd backend
+npm install
+npm test
 ```
 
-#### Admin Panel (Vercel/Netlify)
-```bash
-# Build command
-npm run build
+The suite has 25 tests in four files and runs against `mongodb-memory-server`, never against the configured Atlas database. It covers authentication, registration validation, rate limiting, product listing and search, reviews, order creation and access, and admin analytics and user access. No real email or payment call is made.
 
-# Output directory
-dist/
+`npm run test:coverage` and `npm run test:watch` are also available in `backend/package.json`. The CI workflow runs the API tests and builds the storefront and admin apps.
 
-# Environment variables
-VITE_BACKEND_URL=https://your-backend-url.com
-```
+## Deployment
 
-### Docker Deployment
-```dockerfile
-# Backend Dockerfile
-FROM node:18-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci --only=production
-COPY . .
-EXPOSE 5000
-CMD ["npm", "start"]
-```
+- **Storefront:** `frontend/vercel.json` rewrites `/api/:path*` to `https://hookedoncakes.onrender.com/api/:path*` and sends other routes to `index.html`.
+- **Admin:** `admin/vercel.json` redirects `/` to `/admin/`, rewrites `/api/:path*` to the same Render API, and serves the admin bundle under `/admin/`.
+- **API:** `render.yaml` builds both frontends, starts `backend/server.js`, and sets `CORS_ORIGINS` for the production and local domains. The Render service is configured on the free plan.
+- **Railway:** `railway.json` provides the same build and start commands through Nixpacks.
+- **Database:** MongoDB Atlas, configured through `MONGO_URI`.
+- **CI:** GitHub Actions runs the API tests and both frontend builds on pushes and pull requests.
 
-## 📊 Project Statistics
+Set the secrets from the env table in the Render dashboard. The comments in `render.yaml` list the variables the service expects; do not commit them.
 
-### Code Metrics
-- **Total Lines of Code**: ~15,000+
-- **Components**: 50+ React components
-- **API Endpoints**: 25+ REST endpoints
-- **Database Models**: 6 Mongoose schemas
-- **Test Cases**: 15+ comprehensive tests
+## Limits and notes
 
-### Performance Metrics
-- **Page Load Time**: <2 seconds
-- **API Response Time**: <200ms average
-- **Database Query Time**: <50ms optimized
-- **Image Load Time**: <1s with CDN
+- Demo data is shared. Do not enter personal or payment information.
+- Checkout submits cash-on-delivery orders. The API has optional Razorpay order and webhook endpoints, but the storefront checkout does not collect card data.
+- Images require Cloudinary credentials. Without them, product uploads fail.
+- Email requires an SMTP provider, such as a Gmail app password.
+- The admin settings screen stores its preferences in `localStorage`, and the active/inactive toggle in the product list is client-side only. Neither is persisted through the API.
+- The API is on Render's free plan and can sleep after idle, so the first request may be slow.
+- This is a portfolio build, not a production storefront with real stock, tax, or fulfilment.
 
-## 🤝 Contributing Guidelines
+## Security
 
-### Development Workflow
-1. Fork the repository
-2. Create feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open Pull Request
+Read [SECURITY.md](SECURITY.md) before making this repository public or reusing it. It documents earlier `.env` exposure in the git history and the required credential rotation and history cleanup. This README does not reproduce any of those values.
 
-### Code Standards
-- **ESLint**: Consistent code formatting
-- **Prettier**: Code styling
-- **Husky**: Pre-commit hooks
-- **Conventional Commits**: Standardized commit messages
+## License
 
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- **React Team** - For the amazing React framework
-- **TailwindCSS** - For the utility-first CSS framework
-- **MongoDB** - For the flexible NoSQL database
-- **Razorpay** - For the payment gateway integration
-- **Cloudinary** - For the image management service
-
-## 📞 Contact
-
-**Developer**: Your Name  
-**Email**: your.email@example.com  
-**Portfolio**: https://your-portfolio.com  
-**LinkedIn**: https://linkedin.com/in/your-profile
-
----
-
-⭐ **Star this repository if it helped you learn something new!**  
-🚀 **Happy Coding!** 🎂
+MIT. See [LICENSE](LICENSE).
