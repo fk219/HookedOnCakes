@@ -281,7 +281,8 @@ Set the secrets from the env table in the Render dashboard. The comments in `ren
 ## Limits and notes
 
 - Demo data is shared. Do not enter personal or payment information.
-- Checkout submits cash-on-delivery orders. The API has optional Razorpay order and webhook endpoints, but the storefront checkout does not collect card data.
+- Checkout submits cash-on-delivery orders. The API has optional Razorpay order, verification, and webhook endpoints, but the storefront checkout does not collect card data.
+- The old history was purged locally and on the remote, but the credentials from that history still need to be rotated in their provider dashboards. The project is not public until that is done.
 - Images require Cloudinary credentials. Without them, product uploads fail.
 - Email requires an SMTP provider, such as a Gmail app password.
 - The admin settings screen stores its preferences in `localStorage`, and the active/inactive toggle in the product list is client-side only. Neither is persisted through the API.
@@ -290,7 +291,9 @@ Set the secrets from the env table in the Render dashboard. The comments in `ren
 
 ## Security
 
-Read [SECURITY.md](SECURITY.md) before making this repository public or reusing it. It documents earlier `.env` exposure in the git history and the required credential rotation and history cleanup. This README does not reproduce any of those values.
+Read [SECURITY.md](SECURITY.md) before making this repository public or reusing it.
+
+The old `.env` files have been removed from every reachable commit, and the remote history has been rewritten. Credential rotation is still required before any public release: the values that appeared in the old history must be treated as compromised. The repository stays private until that rotation and the Render environment update are complete. For a public release, recreate the GitHub repository from the cleaned history rather than relying only on a force-push.
 
 ## License
 

@@ -1,79 +1,76 @@
 # Security notes
 
-## Read this before making the repository public
+## Current status
 
-The git history contains `.env`, `backend/.env`, and `frontend/.env` from earlier commits. Those files included a MongoDB URI, a Cloudinary API key and secret, a JWT secret, an admin password, and a Razorpay key ID.
+Updated after the payment hardening and history cleanup.
 
-The repository is private today, so this is not a public leak. The current `backend/.env` still uses the same JWT secret, Cloudinary API key, and Cloudinary API secret that appear in history. Do not make the repository public until the credentials are rotated and the history is cleaned.
+**Done**
 
-## 1. Rotate the credentials
+- `.env`, `backend/.env`, `frontend/.env`, and `env.txt` are no longer present in any reachable commit. The history was rewritten with `git filter-branch`, old refs were removed, the reflog was expired, and the repository was garbage-collected.
+- The old history is no longer fetchable from the remote by commit SHA. The remote `main` is `46e1be5`.
+- `.env` files are ignored; only `.env.example` files are tracked.
+- Razorpay webhooks now verify the signature over the raw request body with a constant-time comparison, check the payment amount, and update the order idempotently.
+- Checkout signature verification (`/api/payment/razorpay/verify`) is implemented.
+- Order creation accepts buyer-scoped idempotency keys, and Razorpay order creation reuses an existing gateway order instead of creating a second one.
+- The test suite covers signed webhooks, bad signatures, amount mismatches, duplicate deliveries, checkout verification, order replay, server-side pricing, and quantity/size validation (32 tests).
 
-Rotate each value in the provider dashboard, then update the deployment environment (Render) and your local `backend/.env`:
+**Still blocking a public repository**
 
-- JWT secret: generate a new random value.
-- Cloudinary API key and secret: rotate or create a new key pair.
-- Razorpay key ID, key secret, and webhook secret: rotate them.
-- MongoDB database user password: rotate it and update `MONGO_URI`.
-- Admin password: change it and update `ADMIN_PASSWORD`.
-- Demo shopper password: change it and update `DEMO_PASSWORD`.
-- Any Gmail app password used by `EMAIL_PASS`: revoke it and create a new one.
+- Rotate every credential that appeared in the old history:
+  - JWT secret.
+  - Cloudinary API key and secret.
+  - Razorpay key ID, key secret, and webhook secret.
+  - MongoDB database user password.
+  - Admin password.
+  - Demo shopper password.
+  - Any Gmail app password used by `EMAIL_PASS`.
+- Update the Render environment after rotating. The local `backend/.env` still contains the old values until that happens; do not publish it or reuse it for a real service.
+- Keep the repository private until the rotation is complete.
+- For a public release, prefer deleting and recreating the GitHub repository with the cleaned history. A force-push removes the refs, but GitHub can retain unreachable objects for a period; a fresh repository removes that ambiguity. Then enable secret scanning and push protection.
 
-A quick JWT secret generator:
+The repository is private today. Removing the old commits does not make the old credentials safe; assume every value that appeared in history is compromised.
 
-```bash
-node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
-```
+## Payment flow
 
-## 2. Purge the environment files from history
+### Create an order
 
-Install `git-filter-repo`, then run this from the repository root:
+`POST /api/order/create` computes every line price on the server from the product's size map. The client cannot set the unit price. `qty` must be an integer from 1 to 20, the size must exist, and the address must include name, phone, address line 1, city, and pincode.
 
-```bash
-git filter-repo --path .env --path backend/.env --path frontend/.env --path env.txt --invert-paths
-```
+An optional `idempotencyKey` (8-128 characters) is stored on the order. A unique partial index on `(userId, idempotencyKey)` makes a retry return the existing order with `idempotentReplay: true`.
 
-If the repository has already been pushed, force-push the cleaned history:
+### Razorpay order creation
 
-```bash
-git push origin --force --all
-git push origin --force --tags
-```
+`POST /api/payment/razorpay/create` returns the existing gateway order when the local order already has one. A retry cannot create a second Razorpay order for the same local order. A paid order returns 409.
 
-The BFG Repo-Cleaner is an alternative:
+### Webhook
 
-```bash
-bfg --delete-files .env
-bfg --delete-files env.txt
-git reflog expire --expire=now --all
-git gc --prune=now --aggressive
-git push origin --force --all
-```
+`POST /api/payment/razorpay/webhook` uses the bytes captured by the JSON body parser, not a re-serialized object. The signature is compared with `crypto.timingSafeEqual`.
 
-## 3. Verify the cleanup
+Handled events:
 
-```bash
-git log --all --oneline -- .env backend/.env frontend/.env env.txt
-git ls-files | grep -E '(^|/)\.env$'
-```
+- `payment.captured`: uses `payment.order_id`, `payment.id`, and `payment.amount`; requires `status === "captured"`.
+- `order.paid`: uses the order id and `amount_paid` (or `amount`).
 
-Both commands should return nothing. The `.gitignore` now contains:
+Then:
 
-```gitignore
-.env
-.env.*
-!.env.example
-```
+1. Find the local order by `gatewayRefs.orderId`.
+2. Reject an amount that does not equal `order.total * 100`.
+3. If the order is already paid, return `{ duplicate: true }` without another write.
+4. Otherwise update `paymentStatus: paid`, `status: confirmed`, `paidAt`, `gatewayRefs.paymentId`, and the last event id.
 
-Confirm that `backend/.env`, `frontend/.env`, and `admin/.env` are ignored and that only `.env.example` files are tracked.
+Unknown events and unknown orders return 200 with `ignored` so Razorpay does not retry them forever.
 
-## 4. After the repository is public
+### Checkout verification
 
-- Enable GitHub secret scanning and push protection.
-- Enable Dependabot alerts.
-- Keep `.env` out of every future commit.
-- Treat the demo credentials as public. They are intentionally shared and should never be reused for a real service.
-- Keep the test suite on `mongodb-memory-server`; it must never point at the Atlas database.
+`POST /api/payment/razorpay/verify` checks `HMAC-SHA256(order_id|payment_id)` with the Razorpay key secret, confirms the gateway order belongs to the local order, and marks the order paid. The update is conditional on `paymentStatus != paid`.
 
-## Reporting a problem
+## Remaining limits
 
-If a credential was exposed publicly, rotate it immediately. Removing the commit is not enough; assume the value is compromised.
+- The storefront checkout still submits cash-on-delivery orders. The Razorpay endpoints are implemented and tested at the API level, but the storefront does not collect card data.
+- Webhook event ids are not stored in a separate ledger. Idempotency is enforced by the order's `paymentStatus` and the conditional update.
+- A webhook that arrives for a local order whose amount was changed after the gateway order was created will be rejected by the amount check. That is deliberate.
+- There is no refund handler, partial capture, or multi-currency support.
+
+## If a credential was exposed publicly
+
+Rotate it immediately. Removing the commit is not enough; assume the value is compromised. After rotation, check provider audit logs for unexpected use.
