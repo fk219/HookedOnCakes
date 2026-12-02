@@ -7,7 +7,7 @@ Updated after the payment hardening and history cleanup.
 **Done**
 
 - `.env`, `backend/.env`, `frontend/.env`, and `env.txt` are no longer present in any reachable commit. The history was rewritten with `git filter-branch`, old refs were removed, the reflog was expired, and the repository was garbage-collected.
-- The old history is no longer fetchable from the remote by commit SHA. The remote `main` is `0731ca2` after the documentation commit that followed the rewrite.
+- The old history is no longer fetchable from the remote by commit SHA. The remote `main` points at the rewritten history plus later documentation commits.
 - `.env` files are ignored; only `.env.example` files are tracked.
 - Razorpay webhooks now verify the signature over the raw request body with a constant-time comparison, check the payment amount, and update the order idempotently.
 - Checkout signature verification (`/api/payment/razorpay/verify`) is implemented.
