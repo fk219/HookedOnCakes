@@ -32,8 +32,22 @@ const orderSchema = new mongoose.Schema({
   gateway: { type: String },
   gatewayRefs: { type: Object },
   paymentMethod: { type: String, required: true },
-  address: addressSchema
+  address: addressSchema,
+  idempotencyKey: { type: String, default: null },
+  paidAt: { type: Date, default: null }
 }, { timestamps: true })
+
+orderSchema.index({ userId: 1, createdAt: -1 })
+orderSchema.index({ status: 1, createdAt: -1 })
+orderSchema.index({ 'gatewayRefs.orderId': 1 }, { sparse: true })
+orderSchema.index(
+  { userId: 1, idempotencyKey: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { idempotencyKey: { $type: 'string' } },
+    name: 'user_order_idempotency'
+  }
+)
 
 const orderModel = mongoose.models.order || mongoose.model('order', orderSchema)
 

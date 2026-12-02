@@ -62,7 +62,8 @@ The owner dashboard closes the loop: the same catalogue and order records drive 
 - JWT authentication with separate customer and admin guards.
 - Helmet security headers and rate limits on the general API, auth, password reset, orders, and reviews.
 - Input validation middleware on auth, profile, address, order, review, and status writes.
-- Razorpay webhook signature verification with HMAC-SHA256.
+- Razorpay webhook signature verification over the raw request body with constant-time comparison, amount checks, and idempotent payment updates.
+- Order-creation idempotency keys and gateway-order reuse, so a retried checkout does not create a second order or payment.
 - Cloudinary uploads through Multer, limited to images and 5 MB per file.
 - A central error handler for validation, cast, duplicate-key, Multer, and unknown errors.
 - Mongoose schema validation and a unique index on user email.
@@ -85,7 +86,7 @@ The owner dashboard closes the loop: the same catalogue and order records drive 
 | Media | Cloudinary, Multer | Product image upload with type and size limits |
 | Payments | Cash on delivery; optional Razorpay SDK | Order records plus optional gateway order and webhook endpoints |
 | Email | Nodemailer | Welcome, order confirmation, status update, and password reset mail |
-| Tests | Jest 30, Supertest, `mongodb-memory-server` | 25 API tests against an in-memory database |
+| Tests | Jest 30, Supertest, `mongodb-memory-server` | 32 API tests against an in-memory database |
 | Deployment | Vercel rewrites, Render web service, Railway config | Static frontends and one Express service |
 
 ## Architecture
@@ -247,8 +248,9 @@ All routes are under `/api` except the health check. Protected routes use `Autho
 | `GET` | `/api/order/single/:id` | Read one of the customer's orders. |
 | `GET` | `/api/order/admin/list` | Owner-only list of every order. |
 | `PATCH` | `/api/order/admin/:id/status` | Owner-only order status update. |
-| `POST` | `/api/payment/razorpay/create` | Create a Razorpay order for an existing order. |
-| `POST` | `/api/payment/razorpay/webhook` | Mark an order paid after a verified webhook. |
+| `POST` | `/api/payment/razorpay/create` | Create or reuse a Razorpay order for an existing order. |
+| `POST` | `/api/payment/razorpay/verify` | Verify a checkout signature and mark the order paid. |
+| `POST` | `/api/payment/razorpay/webhook` | Verify the raw-body signature, check the amount, and mark the order paid idempotently. |
 | `GET` | `/api/admin/analytics` | Owner dashboard totals, trends, and breakdowns. |
 | `GET` | `/api/admin/users` | Paginated customer list with order counts. |
 | `PATCH` | `/api/admin/users/:userId/status` | Activate or deactivate a customer account. |
@@ -261,7 +263,7 @@ npm install
 npm test
 ```
 
-The suite has 25 tests in four files and runs against `mongodb-memory-server`, never against the configured Atlas database. It covers authentication, registration validation, rate limiting, product listing and search, reviews, order creation and access, and admin analytics and user access. No real email or payment call is made.
+The suite has 32 tests in five files and runs against `mongodb-memory-server`, never against the configured Atlas database. It covers authentication, registration validation, rate limiting, product listing and search, reviews, order creation and access, order idempotency, server-side pricing, quantity and size validation, admin analytics and user access, signed Razorpay webhooks, amount mismatches, duplicate webhook deliveries, and checkout signature verification. No real email or payment call is made.
 
 `npm run test:coverage` and `npm run test:watch` are also available in `backend/package.json`. The CI workflow runs the API tests and builds the storefront and admin apps.
 
