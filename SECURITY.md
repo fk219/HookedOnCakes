@@ -26,7 +26,7 @@ Updated after the payment hardening and history cleanup.
 
 **Public release**
 
-The sensitive app credentials that were exposed in the old history have been rotated or removed, and the old Cloudinary key has been deleted. The repository can be made public with the cleaned history. For the strongest guarantee against GitHub's unreachable-object cache, recreate the repository from the cleaned tree rather than only force-pushing; then enable secret scanning and push protection.
+The sensitive app credentials that were exposed in the old history have been rotated or removed, and the old Cloudinary key has been deleted. The repository is public as of 2026-12-03. If you later recreate it from the cleaned tree, do so to eliminate GitHub's unreachable-object cache completely; then enable secret scanning and push protection.
 
 ## Payment flow
 
