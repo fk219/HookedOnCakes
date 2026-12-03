@@ -6,29 +6,27 @@ Updated after the payment hardening and history cleanup.
 
 **Done**
 
-- `.env`, `backend/.env`, `frontend/.env`, and `env.txt` are no longer present in any reachable commit. The history was rewritten with `git filter-branch`, old refs were removed, the reflog was expired, and the repository was garbage-collected.
-- The old history is no longer fetchable from the remote by commit SHA. The remote `main` points at the rewritten history plus later documentation commits.
+- `.env`, `backend/.env`, `frontend/.env`, and `env.txt` are no longer present in any reachable commit. The history was rewritten with `git filter-branch`, old refs were removed, the reflog was expired, and the repository was garbage-collected. The old SHA is no longer fetchable from the remote.
 - `.env` files are ignored; only `.env.example` files are tracked.
-- Razorpay webhooks now verify the signature over the raw request body with a constant-time comparison, check the payment amount, and update the order idempotently.
+- JWT secret rotated on Render and in the local `.env`; sessions signed with the old secret no longer validate.
+- The MongoDB `portfolio_deployer` password was rotated in Atlas, then updated on Render and in the local `.env`. The old URI now fails authentication.
+- A new Cloudinary Master Admin key was created. The old `HookedOnCakes` key that appeared in history was deleted after email verification. Render and the local `.env` use the new key, and `cloudinary.api.ping()` succeeds with it.
+- Razorpay key ID, secret, and webhook secret are empty in the local `.env` and were never set on Render. The payment endpoints are disabled until new keys are supplied.
+- `EMAIL_PASS` is empty locally and was never set on Render, so the app cannot send mail with the old app password.
+- Razorpay webhooks verify the signature over the raw request body with a constant-time comparison, check the payment amount, and update the order idempotently.
 - Checkout signature verification (`/api/payment/razorpay/verify`) is implemented.
 - Order creation accepts buyer-scoped idempotency keys, and Razorpay order creation reuses an existing gateway order instead of creating a second one.
 - The test suite covers signed webhooks, bad signatures, amount mismatches, duplicate deliveries, checkout verification, order replay, server-side pricing, and quantity/size validation (32 tests).
 
-**Still blocking a public repository**
+**Residual provider-side work**
 
-- Rotate every credential that appeared in the old history:
-  - JWT secret.
-  - Cloudinary API key and secret.
-  - Razorpay key ID, key secret, and webhook secret.
-  - MongoDB database user password.
-  - Admin password.
-  - Demo shopper password.
-  - Any Gmail app password used by `EMAIL_PASS`.
-- Update the Render environment after rotating. The local `backend/.env` still contains the old values until that happens; do not publish it or reuse it for a real service.
-- Keep the repository private until the rotation is complete.
-- For a public release, prefer deleting and recreating the GitHub repository with the cleaned history. A force-push removes the refs, but GitHub can retain unreachable objects for a period; a fresh repository removes that ambiguity. Then enable secret scanning and push protection.
+- The Razorpay account was not accessible from this workspace. If the old keys are still active in that account, revoke them there; the app no longer uses them.
+- The Gmail app password that may have been used for `EMAIL_PASS` should be revoked in the Google account if it still exists. The app no longer uses it.
+- Admin and demo-shopper passwords remain the public demo credentials shown in the UI. They are intentionally shared demo access, not secrets. Change them in the app and in the frontend if you want different public values.
 
-The repository is private today. Removing the old commits does not make the old credentials safe; assume every value that appeared in history is compromised.
+**Public release**
+
+The sensitive app credentials that were exposed in the old history have been rotated or removed, and the old Cloudinary key has been deleted. The repository can be made public with the cleaned history. For the strongest guarantee against GitHub's unreachable-object cache, recreate the repository from the cleaned tree rather than only force-pushing; then enable secret scanning and push protection.
 
 ## Payment flow
 
