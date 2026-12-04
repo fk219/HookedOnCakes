@@ -169,10 +169,12 @@ cp admin/.env.example admin/.env
 | `RAZORPAY_KEY_ID` | No | Enables Razorpay order creation when paired with the secret. |
 | `RAZORPAY_KEY_SECRET` | No | Razorpay API secret. |
 | `RAZORPAY_WEBHOOK_SECRET` | No | Verifies Razorpay webhook signatures. |
-| `EMAIL_HOST` | No | SMTP host for transactional email. |
-| `EMAIL_PORT` | No | SMTP port. |
-| `EMAIL_USER` | No | SMTP username. |
-| `EMAIL_PASS` | No | SMTP password or app password. |
+| `EMAIL_HOST` | No | SMTP host; use `smtp.resend.com`. |
+| `EMAIL_PORT` | No | SMTP port; `587`. |
+| `EMAIL_USER` | No | SMTP username; `resend`. |
+| `EMAIL_PASS` | No | Resend API key used as the SMTP password. |
+| `EMAIL_FROM` | No | Sender address; defaults to `no-reply@furqankhan.dev`. |
+| `EMAIL_REPLY_TO` | No | Reply-to address, normally `furqank219@gmail.com`. |
 | `CORS_ORIGINS` | No | Comma-separated browser origins. Falls back to local and production defaults. |
 | `PORT` | No | API port; defaults to `5000`. |
 | `NODE_ENV` | No | Runtime mode. |
@@ -282,9 +284,9 @@ Set the secrets from the env table in the Render dashboard. The comments in `ren
 
 - Demo data is shared. Do not enter personal or payment information.
 - Checkout submits cash-on-delivery orders. The API has optional Razorpay order, verification, and webhook endpoints, but the storefront checkout does not collect card data.
-- The old history was purged locally and on the remote. The JWT and MongoDB credentials were rotated, the old Cloudinary key was deleted, and Razorpay/email secrets are unset. Revoke any old Razorpay keys or Gmail app passwords in their provider dashboards if those accounts are still active.
+- The old history was purged locally and on the remote. The JWT and MongoDB credentials were rotated, the old Cloudinary key was deleted, Razorpay is unset, and email now uses Resend SMTP. Revoke any old Razorpay keys or Gmail app passwords in their provider dashboards if those accounts are still active.
 - Images require Cloudinary credentials. Without them, product uploads fail.
-- Email requires an SMTP provider, such as a Gmail app password.
+- Email uses Resend SMTP. Set `EMAIL_PASS` to a Resend API key and `EMAIL_FROM` to a verified sender.
 - The admin settings screen stores its preferences in `localStorage`, and the active/inactive toggle in the product list is client-side only. Neither is persisted through the API.
 - The API is on Render's free plan and can sleep after idle, so the first request may be slow.
 - This is a portfolio build, not a production storefront with real stock, tax, or fulfilment.
@@ -293,7 +295,7 @@ Set the secrets from the env table in the Render dashboard. The comments in `ren
 
 Read [SECURITY.md](SECURITY.md) before making this repository public or reusing it.
 
-The old `.env` files have been removed from every reachable commit, and the remote history has been rewritten. The JWT secret and MongoDB password were rotated on Render and locally; the old Cloudinary key was deleted and replaced; Razorpay and email secrets are unset. The repository is public. Revoke any old Razorpay keys or Gmail app passwords in their provider dashboards if those accounts are still active. `SECURITY.md` has the full record.
+The old `.env` files have been removed from every reachable commit, and the remote history has been rewritten. The JWT secret and MongoDB password were rotated on Render and locally; the old Cloudinary key was deleted and replaced; Razorpay is unset; email uses Resend SMTP. The repository is public. Revoke any old Razorpay keys or Gmail app passwords in their provider dashboards if those accounts are still active. `SECURITY.md` has the full record.
 
 ## License
 
