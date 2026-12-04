@@ -12,7 +12,7 @@ Updated after the payment hardening and history cleanup.
 - The MongoDB `portfolio_deployer` password was rotated in Atlas, then updated on Render and in the local `.env`. The old URI now fails authentication.
 - A new Cloudinary Master Admin key was created. The old `HookedOnCakes` key that appeared in history was deleted after email verification. Render and the local `.env` use the new key, and `cloudinary.api.ping()` succeeds with it.
 - Razorpay key ID, secret, and webhook secret are empty in the local `.env` and were never set on Render. The payment endpoints are disabled until new keys are supplied.
-- `EMAIL_PASS` is empty locally and was never set on Render, so the app cannot send mail with the old app password.
+- Email now uses Resend SMTP (`smtp.resend.com:587`, user `resend`, password = a Resend sending key) from `no-reply@furqankhan.dev`. The old Gmail app-password path is no longer used.
 - Razorpay webhooks verify the signature over the raw request body with a constant-time comparison, check the payment amount, and update the order idempotently.
 - Checkout signature verification (`/api/payment/razorpay/verify`) is implemented.
 - Order creation accepts buyer-scoped idempotency keys, and Razorpay order creation reuses an existing gateway order instead of creating a second one.
