@@ -2,6 +2,7 @@ import { v2 as cloudinary } from 'cloudinary';
 import mongoose from 'mongoose';
 import productModel from '../models/productModel.js';
 import crypto from 'crypto';
+import { ensureInventoryForProduct, removeInventoryForProduct } from '../services/inventoryService.js';
 
 // Function to add a new product (assuming an admin user is filling all fields)
 const addProduct = async (req, res) => {
@@ -90,6 +91,7 @@ const addProduct = async (req, res) => {
     //Uploading Product Data using productModel in MongoDB
     const product = new productModel(productData);
     await product.save();
+    await ensureInventoryForProduct(product);
 
     res.json({
       success: true,
@@ -187,6 +189,7 @@ const removeProduct = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Product ID is required' })
     }
     await productModel.findByIdAndDelete(id);
+    await removeInventoryForProduct(id);
     res.json({
       success: true,
       message: 'Product Removed'
@@ -448,6 +451,7 @@ const editProduct = async (req, res) => {
     product.images = finalImages.slice(0, 4);
 
     await product.save();
+    await ensureInventoryForProduct(product);
 
     res.json({
       success: true,

@@ -20,6 +20,16 @@ const addressSchema = new mongoose.Schema({
   pincode: String
 }, { _id: false })
 
+const auditEntrySchema = new mongoose.Schema({
+  action: { type: String, required: true },
+  from: { type: String, default: '' },
+  to: { type: String, default: '' },
+  actorId: { type: String, default: '' },
+  actorRole: { type: String, default: '' },
+  note: { type: String, default: '' },
+  at: { type: Date, default: Date.now }
+}, { _id: false })
+
 const orderSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   items: { type: [itemSchema], required: true },
@@ -28,17 +38,21 @@ const orderSchema = new mongoose.Schema({
   tax: { type: Number, required: true },
   total: { type: Number, required: true },
   status: { type: String, enum: ['placed','confirmed','baking','out_for_delivery','delivered','cancelled'], default: 'placed' },
-  paymentStatus: { type: String, enum: ['pending','paid','failed'], default: 'pending' },
+  paymentStatus: { type: String, enum: ['pending','paid','failed','refunded'], default: 'pending' },
   gateway: { type: String },
   gatewayRefs: { type: Object },
   paymentMethod: { type: String, required: true },
   address: addressSchema,
   idempotencyKey: { type: String, default: null },
-  paidAt: { type: Date, default: null }
+  paidAt: { type: Date, default: null },
+  refundedAt: { type: Date, default: null },
+  restockedAt: { type: Date, default: null },
+  auditTrail: { type: [auditEntrySchema], default: [] }
 }, { timestamps: true })
 
 orderSchema.index({ userId: 1, createdAt: -1 })
 orderSchema.index({ status: 1, createdAt: -1 })
+orderSchema.index({ paymentStatus: 1, createdAt: -1 })
 orderSchema.index({ 'gatewayRefs.orderId': 1 }, { sparse: true })
 orderSchema.index(
   { userId: 1, idempotencyKey: 1 },

@@ -9,7 +9,8 @@ import {
   FiLogOut,
   FiX,
   FiList,
-  FiShoppingCart
+  FiShoppingCart,
+  FiBox
 } from 'react-icons/fi';
 import { toast } from 'react-toastify';
 
@@ -22,6 +23,7 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
     { name: 'Add Product', path: '/products/add', icon: FiPlus },
     { name: 'View Products', path: '/products', icon: FiList },
     { name: 'Order Management', path: '/orders', icon: FiShoppingCart },
+    { name: 'Inventory', path: '/inventory', icon: FiBox },
     { name: 'Settings', path: '/settings', icon: FiSettings },
   ];
 

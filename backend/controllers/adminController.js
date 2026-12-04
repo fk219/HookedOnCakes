@@ -1,6 +1,7 @@
 import orderModel from '../models/orderModel.js';
 import productModel from '../models/productModel.js';
 import userModel from '../models/userModel.js';
+import { listInventory, setStock } from '../services/inventoryService.js';
 
 // Get dashboard analytics
 const getDashboardAnalytics = async (req, res) => {
@@ -233,4 +234,36 @@ const toggleUserStatus = async (req, res) => {
   }
 };
 
-export { getDashboardAnalytics, getUserManagementData, toggleUserStatus };
+// List inventory rows for the admin ledger
+const getInventory = async (req, res) => {
+  try {
+    const items = await listInventory(productModel);
+    res.json({ success: true, items });
+  } catch (error) {
+    console.error('Error fetching inventory:', error);
+    res.status(500).json({ success: false, message: 'Error fetching inventory' });
+  }
+};
+
+// Set the stock for one product size
+const updateInventory = async (req, res) => {
+  try {
+    const { productId, size, stock } = req.body;
+    if (!productId || !size) {
+      return res.status(400).json({ success: false, message: 'productId and size are required' });
+    }
+    const updated = await setStock(productId, size, stock);
+    res.json({
+      success: true,
+      item: { productId: String(updated.productId), size: updated.size, stock: updated.stock }
+    });
+  } catch (error) {
+    console.error('Error updating inventory:', error);
+    res.status(error.statusCode || 500).json({
+      success: false,
+      message: error.statusCode ? error.message : 'Error updating inventory'
+    });
+  }
+};
+
+export { getDashboardAnalytics, getUserManagementData, toggleUserStatus, getInventory, updateInventory };

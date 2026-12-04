@@ -11,6 +11,8 @@
     "copy:admin": "node scripts/copy-builds.js admin",
     "build": "npm run build:frontend && npm run build:admin && node scripts/copy-builds.js all",
     "install:all": "npm install --prefix backend && npm install --prefix frontend && npm install --prefix admin",
+    "test:e2e": "npm --prefix frontend run test:e2e",
+    "bench:orders": "npm --prefix backend run bench:orders",
     "start": "cd backend && node server.js",
     "dev:backend": "cd backend && nodemon server.js",
     "dev:frontend": "cd frontend && npm run dev",

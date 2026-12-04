@@ -15,6 +15,8 @@ import paymentRouter from './routes/paymentRoute.js';
 import adminRouter from './routes/adminRoute.js';
 import { apiLimiter } from './middleware/rateLimiter.js';
 import { ensureDemoCustomer } from './utils/demoAccounts.js';
+import productModel from './models/productModel.js';
+import { ensureInventoryForAllProducts } from './services/inventoryService.js';
 
 // ESM-compatible __dirname
 const __filename = fileURLToPath(import.meta.url);
@@ -44,6 +46,11 @@ if (!isTest) {
       await ensureDemoCustomer();
     } catch (error) {
       console.error(`Demo shopper seed failed: ${error.message}`);
+    }
+    try {
+      await ensureInventoryForAllProducts(productModel);
+    } catch (error) {
+      console.error(`Inventory sync failed: ${error.message}`);
     }
   });
   connectCloudinary();

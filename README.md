@@ -52,7 +52,7 @@ The owner dashboard closes the loop: the same catalogue and order records drive 
 
 - Revenue and order analytics: totals, recent orders, order-status breakdown, sales trend, popular products, and category sales.
 - Product create, edit, delete, and image upload.
-- Order list, order detail, and status updates through the allowed order states.
+- Order list, order detail, status updates through the strict order state machine, mark-paid, refunds, and the inventory ledger with per-size stock.
 - Customer list with search, order counts, and account activation toggles.
 - Seeded owner access. A shopper account cannot enter the dashboard.
 
@@ -81,12 +81,13 @@ The owner dashboard closes the loop: the same catalogue and order records drive 
 | Storefront | React 19, Vite 6, Tailwind CSS, React Router 6, GSAP | Shopping, atelier, cart, checkout, account pages |
 | Admin | React 18, Vite 5, Tailwind CSS, Recharts | Owner dashboard and management screens |
 | API | Node.js, Express 4 | REST service under `/api`, CORS, Helmet, central errors |
-| Data | MongoDB, Mongoose 8 | `User`, `Product`, and `Order` models |
+| Data | MongoDB, Mongoose 8 | `User`, `Product`, `Inventory`, and `Order` models |
+| Inventory | MongoDB atomic updates | One stock row per product size, reserved on order creation and released on cancellation or a pre-delivery refund |
 | Auth and validation | `jsonwebtoken`, `bcryptjs`, `validator` | Customer and owner tokens, password hashing, request validation |
 | Media | Cloudinary, Multer | Product image upload with type and size limits |
 | Payments | Cash on delivery; optional Razorpay SDK | Order records plus optional gateway order and webhook endpoints |
-| Email | Nodemailer | Welcome, order confirmation, status update, and password reset mail |
-| Tests | Jest 30, Supertest, `mongodb-memory-server` | 32 API tests against an in-memory database |
+| Email | Nodemailer | Welcome, order confirmation, status update, refund, and password reset mail |
+| Tests | Jest 30, Supertest, `mongodb-memory-server` | 41 API tests against an in-memory database, plus one Playwright storefront flow |
 | Deployment | Vercel rewrites, Render web service, Railway config | Static frontends and one Express service |
 
 ## Architecture
@@ -117,10 +118,11 @@ backend/
   config/              MongoDB and Cloudinary setup
   controllers/         auth, products, orders, admin
   middleware/          auth, validation, rate limits, uploads
-  models/              User, Product, Order
+  models/              User, Product, Inventory, Order
   routes/              user, product, order, payment, admin
-  scripts/             seed admin and demo accounts, seed products
-  tests/               4 API suites
+  services/            inventory, order state machine, transactions
+  scripts/             seed admin and demo accounts, seed products, e2e server, order load test
+  tests/               6 API suites
   utils/               email, demo accounts
   server.js
 docs/
@@ -248,14 +250,19 @@ All routes are under `/api` except the health check. Protected routes use `Autho
 | `POST` | `/api/order/create` | Create an order from cart items and a delivery address. |
 | `GET` | `/api/order/my` | List the signed-in customer's orders. |
 | `GET` | `/api/order/single/:id` | Read one of the customer's orders. |
+| `POST` | `/api/order/:id/cancel` | Cancel an unpaid order and return its reserved stock. |
 | `GET` | `/api/order/admin/list` | Owner-only list of every order. |
-| `PATCH` | `/api/order/admin/:id/status` | Owner-only order status update. |
+| `PATCH` | `/api/order/admin/:id/status` | Owner-only state-machine transition; records the audit entry and restocks a cancellation. |
+| `POST` | `/api/order/admin/:id/mark-paid` | Owner-only cash payment record. |
+| `POST` | `/api/order/admin/:id/refund` | Refund a paid order, call Razorpay in real mode, and restock when it has not been delivered. |
 | `POST` | `/api/payment/razorpay/create` | Create or reuse a Razorpay order for an existing order. |
 | `POST` | `/api/payment/razorpay/verify` | Verify a checkout signature and mark the order paid. |
 | `POST` | `/api/payment/razorpay/webhook` | Verify the raw-body signature, check the amount, and mark the order paid idempotently. |
 | `GET` | `/api/admin/analytics` | Owner dashboard totals, trends, and breakdowns. |
 | `GET` | `/api/admin/users` | Paginated customer list with order counts. |
 | `PATCH` | `/api/admin/users/:userId/status` | Activate or deactivate a customer account. |
+| `GET` | `/api/admin/inventory` | List stock rows with product names and sizes. |
+| `PATCH` | `/api/admin/inventory` | Set the stock for one product size. |
 
 ## Tests
 
@@ -265,9 +272,38 @@ npm install
 npm test
 ```
 
-The suite has 32 tests in five files and runs against `mongodb-memory-server`, never against the configured Atlas database. It covers authentication, registration validation, rate limiting, product listing and search, reviews, order creation and access, order idempotency, server-side pricing, quantity and size validation, admin analytics and user access, signed Razorpay webhooks, amount mismatches, duplicate webhook deliveries, and checkout signature verification. No real email or payment call is made.
+The suite has 41 tests in six files and runs against `mongodb-memory-server`, never against the configured Atlas database. It covers authentication, registration validation, rate limiting, product listing and search, reviews, order creation and access, order idempotency, server-side pricing, quantity and size validation, admin analytics and user access, signed Razorpay webhooks, amount mismatches, duplicate webhook deliveries, checkout signature verification, stock reservation and rollback, concurrent oversell prevention, cancellation restock, the order state machine and audit trail, mark-paid, refund idempotency, and delivered-order refunds. No real email or payment call is made.
 
 `npm run test:coverage` and `npm run test:watch` are also available in `backend/package.json`. The CI workflow runs the API tests and builds the storefront and admin apps.
+
+### Storefront E2E
+
+```bash
+cd frontend
+npm install
+npm run test:e2e
+```
+
+Playwright starts a disposable API with seeded products and the demo shopper, plus a Vite server. The flow signs in as the demo, adds a cake to the cart, completes a cash-on-delivery checkout, confirms the order appears in history, and cancels it. The API starts on port 5100 and the storefront on 5174; both are configurable in `frontend/playwright.config.js`.
+
+### Order load test
+
+```bash
+cd backend
+npm run bench:orders
+```
+
+The script runs an in-process API against a disposable MongoDB, places 200 orders with 20 concurrent clients, and checks that every accepted order persisted. On the development machine it measured:
+
+| Metric | Result |
+|---|---|
+| Orders | 200 accepted, 210 including warmup |
+| Throughput | 147.73 orders/s |
+| p50 | 128.43 ms |
+| p95 | 172.14 ms |
+| p99 | 185.41 ms |
+
+Those are local numbers with an in-memory database, not a production capacity claim. `BENCH_ORDERS`, `BENCH_CONCURRENCY`, and `BENCH_WARMUP` override the run.
 
 ## Deployment
 
@@ -283,13 +319,20 @@ Set the secrets from the env table in the Render dashboard. The comments in `ren
 ## Limits and notes
 
 - Demo data is shared. Do not enter personal or payment information.
-- Checkout submits cash-on-delivery orders. The API has optional Razorpay order, verification, and webhook endpoints, but the storefront checkout does not collect card data.
+- Checkout submits cash-on-delivery orders. The API posts an order that reserves stock per size, records the actor and transition in an audit trail, and enforces the order state machine.
+- Inventory is held in a separate collection with one row per product size. Concurrent orders cannot oversell; cancellation and pre-delivery refunds restock exactly once.
+- The owner can mark a cash order paid, refund a paid order, and adjust stock from the Inventory ledger. A real Razorpay refund is sent when keys and a payment id are present.
 - The old history was purged locally and on the remote. The JWT and MongoDB credentials were rotated, the old Cloudinary key was deleted, Razorpay is unset, and email now uses Resend SMTP. Revoke any old Razorpay keys or Gmail app passwords in their provider dashboards if those accounts are still active.
 - Images require Cloudinary credentials. Without them, product uploads fail.
 - Email uses Resend SMTP. Set `EMAIL_PASS` to a Resend API key and `EMAIL_FROM` to a verified sender.
 - The admin settings screen stores its preferences in `localStorage`, and the active/inactive toggle in the product list is client-side only. Neither is persisted through the API.
+- Inventory rows are created lazily on the first order or at boot for an existing catalogue, with a default of 20 units per size. The owner can change stock in the Inventory ledger. Rows are not automatically replenished.
+- On a replica set or Atlas, the order insert and stock reservation run in one transaction. The in-memory test server is standalone, so the same code falls back to conditional writes and compensates a partial reservation.
+- A cancellation restocks exactly once. A refund restocks only when the order has not been delivered; a delivered cake is not returned to stock.
+- Refunds call Razorpay only when keys are configured and the order has a gateway payment id. A cash order refund is recorded locally without a gateway call.
+- Order and refund emails are sent after the database write and are not retried by an outbox. A failed provider leaves the order state correct but the email unsent.
 - The API is on Render's free plan and can sleep after idle, so the first request may be slow.
-- This is a portfolio build, not a production storefront with real stock, tax, or fulfilment.
+- This is a portfolio build, not a production storefront with tax, delivery routing, or a live bakery.
 
 ## Security
 

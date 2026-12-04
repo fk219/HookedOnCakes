@@ -26,6 +26,31 @@ const Orders = () => {
   const { currency, backendURL, token, navigate } = useContext(ShopContext);
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [cancellingId, setCancellingId] = useState('');
+  const [actionError, setActionError] = useState('');
+
+  const cancelOrder = async (orderId) => {
+    setCancellingId(orderId);
+    setActionError('');
+    try {
+      const res = await fetch(`${backendURL}/api/order/${orderId}/cancel`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({}),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.message || 'The order could not be cancelled.');
+      }
+      setOrders((current) =>
+        current.map((order) => (order._id === orderId ? data.order : order))
+      );
+    } catch (error) {
+      setActionError(error.message || 'The order could not be cancelled.');
+    } finally {
+      setCancellingId('');
+    }
+  };
 
   useEffect(() => {
     const load = async () => {
@@ -89,6 +114,11 @@ const Orders = () => {
         </div>
       ) : (
         <div className="space-y-4">
+          {actionError && (
+            <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-600" role="alert">
+              {actionError}
+            </p>
+          )}
           {orders.map((order) => (
             <div key={order._id} className={STYLES.orderCard}>
               <div className={STYLES.metaRow}>
@@ -100,7 +130,12 @@ const Orders = () => {
                   <div className={STYLES.amount}>
                     {currency} {order.total}
                   </div>
-                  <div className={STYLES.status}>{order.status}</div>
+                  <div className="flex flex-col items-end gap-1">
+                    <div className={STYLES.status}>{order.status}</div>
+                    <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-ink/45">
+                      {order.paymentStatus || 'pending'}
+                    </span>
+                  </div>
                 </div>
               </div>
 
@@ -115,6 +150,16 @@ const Orders = () => {
                       </span>
                     ) : null}
                   </div>
+                  {(order.status === 'placed' || order.status === 'confirmed') && order.paymentStatus !== 'paid' ? (
+                    <button
+                      type="button"
+                      onClick={() => cancelOrder(order._id)}
+                      disabled={cancellingId === order._id}
+                      className="mt-4 rounded-full border border-ink/15 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink transition-colors hover:border-ink disabled:opacity-50"
+                    >
+                      {cancellingId === order._id ? 'Cancelling…' : 'Cancel order'}
+                    </button>
+                  ) : null}
                 </div>
               </div>
             </div>

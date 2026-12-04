@@ -71,3 +71,36 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+
+  e2e:
+    name: Storefront flow
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Install API dependencies
+        run: npm ci
+        working-directory: backend
+
+      - name: Install storefront dependencies
+        run: npm ci
+        working-directory: frontend
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: frontend
+
+      - name: Run the storefront flow
+        run: npm run test:e2e
+        working-directory: frontend
+        env:
+          CI: "1"
+          MONGOMS_STARTUP_TIMEOUT: "180000"

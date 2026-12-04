@@ -14,6 +14,7 @@ const ProductAdd = lazy(() => import('./pages/ProductAdd')); // Page for adding 
 const ProductList = lazy(() => import('./pages/ProductList')); // Page for listing all products
 const ProductEdit = lazy(() => import('./pages/ProductEdit')); // Page for editing a product
 const OrderManagement = lazy(() => import('./pages/OrderManagement')); // Page for managing orders
+const Inventory = lazy(() => import('./pages/Inventory')); // Stock ledger
 const Settings = lazy(() => import('./pages/Settings')); // Page for user settings
 
 // Main App component that sets up routing and global UI structure
@@ -68,6 +69,7 @@ function App() {
                   <Route path="products/edit/:id" element={<ProductEdit />} />
                   {/* Route for managing orders */}
                   <Route path="orders" element={<OrderManagement />} />
+                  <Route path="inventory" element={<Inventory />} />
                   {/* Route for user settings */}
                   <Route path="settings" element={<Settings />} />
                   {/* Catch-all route for invalid routes within authenticated section */}

@@ -28,6 +28,8 @@ Thumbs.db
 # ── Misc ──────────────────────────────────────────────────────────────────────
 .cache/
 coverage/
+test-results/
+playwright-report/
 # Environment files (keep examples, ignore real values)
 .env
 .env.*

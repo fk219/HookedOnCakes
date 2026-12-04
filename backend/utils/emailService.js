@@ -206,6 +206,56 @@ export const sendOrderStatusUpdateEmail = async (email, orderDetails, newStatus,
   }
 };
 
+// Send refund email
+export const sendOrderRefundEmail = async (email, orderDetails, userName) => {
+  try {
+    const transporter = createTransporter();
+
+    const mailOptions = {
+      from: `"Hooked On Cakes" <${process.env.EMAIL_FROM || 'no-reply@furqankhan.dev'}>`,
+      to: email,
+      subject: `Refund processed - Order #${orderDetails._id}`,
+      html: `
+        <!DOCTYPE html>
+        <html>
+          <head>
+            <style>
+              body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+              .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+              .header { background: #543A14; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
+              .content { background: #f9f9f9; padding: 30px; border-radius: 0 0 8px 8px; }
+              .total { font-size: 18px; font-weight: bold; color: #543A14; }
+              .footer { text-align: center; margin-top: 20px; color: #666; font-size: 12px; }
+            </style>
+          </head>
+          <body>
+            <div class="container">
+              <div class="header">
+                <h1>Refund processed</h1>
+              </div>
+              <div class="content">
+                <h2>Hello ${userName || 'Valued Customer'},</h2>
+                <p>Your refund for order <strong>#${orderDetails._id}</strong> has been recorded.</p>
+                <p class="total">Refunded: ₹${orderDetails.total}</p>
+                <p>If you paid online, the amount returns to the original payment method. Cash orders are refunded by the bakery directly.</p>
+              </div>
+              <div class="footer">
+                <p>&copy; ${new Date().getFullYear()} Hooked On Cakes. All rights reserved.</p>
+              </div>
+            </div>
+          </body>
+        </html>
+      `,
+    };
+
+    await transporter.sendMail(mailOptions);
+    return { success: true, message: 'Refund email sent successfully' };
+  } catch (error) {
+    console.error('Error sending refund email:', error);
+    return { success: false, message: 'Failed to send email' };
+  }
+};
+
 // Send welcome email
 export const sendWelcomeEmail = async (email, userName) => {
   try {
@@ -261,5 +311,6 @@ export default {
   sendPasswordResetEmail,
   sendOrderConfirmationEmail,
   sendOrderStatusUpdateEmail,
+  sendOrderRefundEmail,
   sendWelcomeEmail,
 };

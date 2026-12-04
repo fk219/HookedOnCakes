@@ -81,13 +81,24 @@ paymentRouter.post('/razorpay/verify', userAuth, async (req, res) => {
     }
 
     await orderModel.findOneAndUpdate(
-      { _id: order._id, paymentStatus: { $ne: 'paid' } },
+      { _id: order._id, paymentStatus: { $in: ['pending', 'failed'] } },
       {
         $set: {
           paymentStatus: 'paid',
           status: 'confirmed',
           paidAt: new Date(),
           'gatewayRefs.paymentId': razorpayPaymentId
+        },
+        $push: {
+          auditTrail: {
+            action: 'payment',
+            from: order.paymentStatus || 'pending',
+            to: 'paid',
+            actorId: String(req.userId),
+            actorRole: 'customer',
+            note: 'Razorpay checkout signature verified',
+            at: new Date()
+          }
         }
       }
     )
@@ -151,7 +162,7 @@ paymentRouter.post('/razorpay/webhook', async (req, res) => {
     }
 
     await orderModel.findOneAndUpdate(
-      { _id: order._id, paymentStatus: { $ne: 'paid' } },
+      { _id: order._id, paymentStatus: { $in: ['pending', 'failed'] } },
       {
         $set: {
           paymentStatus: 'paid',
@@ -159,6 +170,17 @@ paymentRouter.post('/razorpay/webhook', async (req, res) => {
           paidAt: new Date(),
           'gatewayRefs.lastEventId': req.body?.event_id || null,
           ...(paymentId ? { 'gatewayRefs.paymentId': paymentId } : {})
+        },
+        $push: {
+          auditTrail: {
+            action: 'payment',
+            from: order.paymentStatus || 'pending',
+            to: 'paid',
+            actorId: 'razorpay',
+            actorRole: 'gateway',
+            note: req.body?.event || 'Razorpay webhook',
+            at: new Date()
+          }
         }
       }
     )

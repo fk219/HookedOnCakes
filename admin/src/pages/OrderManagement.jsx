@@ -59,7 +59,9 @@ const OrderManagement = () => {
             })),
             totalAmount: o.total,
             paymentMethod: o.paymentMethod || o.gateway || 'N/A',
-            paymentStatus: (o.paymentStatus === 'paid' ? 'Paid' : o.paymentStatus === 'failed' ? 'Failed' : 'Pending'),
+            paymentStatus: (o.paymentStatus === 'paid' ? 'Paid' : o.paymentStatus === 'failed' ? 'Failed' : o.paymentStatus === 'refunded' ? 'Refunded' : 'Pending'),
+            rawPaymentStatus: o.paymentStatus || 'pending',
+            rawStatus: o.status,
             orderStatus: ({
               placed: 'Order Placed',
               confirmed: 'Confirmed',
@@ -114,8 +116,35 @@ const OrderManagement = () => {
     }
   };
 
-  const mapStatusToBackend = (uiStatus) => {
-    if(uiStatus === 'Order Placed') return 'placed'
+  const markPaid = async (order) => {
+    try {
+      const response = await api.post(`/api/order/admin/${order.rawId}/mark-paid`, { note: 'Marked paid in the admin ledger' });
+      const data = response.data;
+      if (!data?.success) throw new Error(data?.message || 'Could not mark the order paid');
+      setOrders((current) => current.map((row) => row.id === order.id
+        ? { ...row, paymentStatus: 'Paid', rawPaymentStatus: 'paid' }
+        : row));
+      toast.success(`Order ${order.id} marked paid`);
+    } catch (err) {
+      toast.error(err?.response?.data?.message || err.message || 'Could not mark the order paid');
+    }
+  };
+
+  const refundOrder = async (order) => {
+    try {
+      const response = await api.post(`/api/order/admin/${order.rawId}/refund`, { reason: 'Refunded in the admin ledger' });
+      const data = response.data;
+      if (!data?.success) throw new Error(data?.message || 'Could not refund the order');
+      setOrders((current) => current.map((row) => row.id === order.id
+        ? { ...row, paymentStatus: 'Refunded', rawPaymentStatus: 'refunded' }
+        : row));
+      toast.success(data.idempotentReplay ? `Order ${order.id} was already refunded` : `Order ${order.id} refunded`);
+    } catch (err) {
+      toast.error(err?.response?.data?.message || err.message || 'Could not refund the order');
+    }
+  };
+
+  const mapStatusToBackend = (uiStatus) => {    if(uiStatus === 'Order Placed') return 'placed'
     if(uiStatus === 'Confirmed') return 'confirmed'
     if(uiStatus === 'Packing') return 'baking'
     if(uiStatus === 'Out for delivery') return 'out_for_delivery'
@@ -369,6 +398,26 @@ const OrderManagement = () => {
                   <FiEye className="mr-1.5" size={14} />
                   View Details
                 </button>
+
+                {order.rawPaymentStatus === 'pending' && (
+                  <button
+                    onClick={() => markPaid(order)}
+                    className="px-4 py-2 bg-[#EAF2EE] text-[#15803D] font-semibold rounded-xl flex items-center justify-center text-sm transition-all duration-300 hover:bg-[#D1E7DD]"
+                  >
+                    <FiCheck className="mr-1.5" size={14} />
+                    Mark paid
+                  </button>
+                )}
+
+                {order.rawPaymentStatus === 'paid' && (
+                  <button
+                    onClick={() => refundOrder(order)}
+                    className="px-4 py-2 bg-red-50 text-red-700 font-semibold rounded-xl flex items-center justify-center text-sm transition-all duration-300 hover:bg-red-100"
+                  >
+                    <FiDollarSign className="mr-1.5" size={14} />
+                    Refund
+                  </button>
+                )}
               </div>
             </div>
           </div>
