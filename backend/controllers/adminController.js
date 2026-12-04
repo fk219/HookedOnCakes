@@ -14,6 +14,10 @@ const getDashboardAnalytics = async (req, res) => {
     const totalUsers = await userModel.countDocuments({ role: 'customer' });
     const totalProducts = await productModel.countDocuments({});
     const totalOrders = await orderModel.countDocuments({});
+    const openOrders = await orderModel.countDocuments({
+      status: { $in: ['placed', 'confirmed', 'baking', 'out_for_delivery'] }
+    });
+    const refundedOrders = await orderModel.countDocuments({ paymentStatus: 'refunded' });
 
     // Revenue calculations
     const allOrders = await orderModel.find({ status: { $nin: ['cancelled'] } });
@@ -110,6 +114,8 @@ const getDashboardAnalytics = async (req, res) => {
           totalUsers,
           totalProducts,
           totalOrders,
+          openOrders,
+          refundedOrders,
           totalRevenue: Math.round(totalRevenue),
           monthlyRevenue: Math.round(monthlyRevenue),
           weeklyRevenue: Math.round(weeklyRevenue)

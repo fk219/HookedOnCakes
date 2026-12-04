@@ -1,41 +1,59 @@
 import React from 'react';
-import { FiMenu, FiBell, FiUser } from 'react-icons/fi';
-import { Link } from 'react-router-dom'; // Import Link for navigation
+import { FiMenu, FiUser, FiExternalLink } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 
-const Header = ({ toggleSidebar }) => {
+const Header = ({ toggleSidebar, sidebarOpen }) => {
+  const today = new Date().toLocaleDateString('en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  });
+
   return (
-    <header className="bg-white/80 backdrop-blur-md border-b border-ink/5 shadow-sm sticky top-0 z-30">
-      <div className="flex items-center justify-between px-6 py-4">
-        <div className="flex items-center">
-          <button 
+    <header className="sticky top-0 z-30 border-b border-[#f8e9d8]/10 bakebook-topbar">
+      <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="flex min-w-0 items-center gap-3">
+          <button
+            type="button"
             onClick={toggleSidebar}
-            className="mr-4 p-2 text-ink/60 hover:text-ink hover:bg-cream rounded-full transition-colors lg:hidden"
+            aria-label={sidebarOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={sidebarOpen}
+            aria-controls="owner-navigation"
+            className="flex h-10 w-10 items-center justify-center border border-[#f8e9d8]/10 text-[#b39a8f] transition-colors hover:border-[#f8e9d8]/30 hover:text-[#f8e9d8] lg:hidden"
           >
-            <FiMenu size={24} />
+            <FiMenu size={19} aria-hidden="true" />
           </button>
-          <h2 className="text-xl font-serif font-bold text-ink tracking-tight">
-            Admin Panel
-          </h2>
+          <div className="min-w-0">
+            <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#8a7370]">
+              Service ledger
+            </p>
+            <p className="truncate font-serif text-lg leading-tight text-[#f8e9d8]">{today}</p>
+          </div>
         </div>
 
-        <div className="flex items-center space-x-4">
-          <button className="p-2.5 text-ink/60 hover:text-ink hover:bg-cream rounded-full transition-colors">
-            <FiBell size={20} />
-          </button>
+        <div className="flex items-center gap-2 sm:gap-4">
+          <a
+            href="https://hookedoncakes.furqankhan.dev"
+            target="_blank"
+            rel="noreferrer"
+            className="hidden items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#b39a8f] transition-colors hover:text-[#f8e9d8] sm:inline-flex"
+          >
+            Storefront
+            <FiExternalLink size={12} aria-hidden="true" />
+          </a>
 
-          <div className="relative flex items-center space-x-2 group cursor-pointer py-1">
-            <div className="w-8 h-8 bg-accent text-white rounded-full flex items-center justify-center shadow-sm">
-              <FiUser size={16} />
-            </div>
-            <span className="text-sm font-semibold text-ink/80 group-hover:text-ink transition-colors">Admin</span>
-
-            {/* Dropdown content */}
-            <div className="absolute right-0 top-full mt-2 w-44 bg-white/95 backdrop-blur-md border border-ink/5 rounded-2xl shadow-xl p-2 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-in-out">
-              <Link to="/settings" className="block px-3 py-2 text-sm text-ink/80 hover:text-ink hover:bg-cream transition-colors rounded-xl font-medium">
-                Settings
-              </Link>
-            </div>
-          </div>
+          <Link
+            to="/settings"
+            className="flex min-h-10 items-center gap-2 border border-[#f8e9d8]/10 px-2.5 text-[#b39a8f] transition-colors hover:border-[#e7b45e]/50 hover:text-[#f8e9d8]"
+            aria-label="Owner settings"
+          >
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-warm-rose text-[#160d0f]">
+              <FiUser size={13} aria-hidden="true" />
+            </span>
+            <span className="hidden font-mono text-[9px] uppercase tracking-[0.12em] sm:inline">
+              Owner
+            </span>
+          </Link>
         </div>
       </div>
     </header>

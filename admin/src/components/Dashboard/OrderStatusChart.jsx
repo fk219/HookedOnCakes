@@ -1,86 +1,62 @@
 import React from 'react';
-import {
-  PieChart,
-  Pie,
-  Cell,
-  ResponsiveContainer,
-  Legend,
-  Tooltip
-} from 'recharts';
+
+const ORDER = ['placed', 'confirmed', 'baking', 'out_for_delivery', 'delivered', 'cancelled'];
+
+const LABELS = {
+  placed: 'Placed',
+  confirmed: 'Confirmed',
+  baking: 'In the oven',
+  out_for_delivery: 'Out for delivery',
+  delivered: 'Delivered',
+  cancelled: 'Cancelled'
+};
 
 const OrderStatusChart = ({ orderStatusBreakdown = [] }) => {
-  // Colors for different statuses
-  const COLORS = {
-    placed: '#fbbf24',      // yellow
-    confirmed: '#3b82f6',   // blue
-    baking: '#8b5cf6',      // purple
-    out_for_delivery: '#f59e0b', // amber
-    delivered: '#10b981',   // green
-    cancelled: '#ef4444'    // red
-  };
-
-  // Format data for chart
-  const chartData = orderStatusBreakdown.map(item => ({
-    name: item._id.charAt(0).toUpperCase() + item._id.slice(1).replace(/_/g, ' '),
-    value: item.count,
-    color: COLORS[item._id] || '#6b7280'
+  const counts = Object.fromEntries(
+    orderStatusBreakdown.map((item) => [item._id, Number(item.count) || 0])
+  );
+  const rows = ORDER.filter((status) => counts[status]).map((status) => ({
+    status,
+    label: LABELS[status] || status,
+    count: counts[status]
   }));
-
-  // If no data, show empty state
-  if (chartData.length === 0) {
-    return (
-      <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
-        <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-          Order Status Breakdown
-        </h3>
-        <div className="h-48 flex items-center justify-center text-gray-500">
-          No order data available
-        </div>
-      </div>
-    );
-  }
+  const total = rows.reduce((sum, row) => sum + row.count, 0);
+  const max = Math.max(1, ...rows.map((row) => row.count));
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
-      <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-        Order Status Breakdown
-      </h3>
-      
-      <div className="h-48">
-        <ResponsiveContainer width="100%" height="100%">
-          <PieChart>
-            <Pie
-              data={chartData}
-              cx="50%"
-              cy="50%"
-              innerRadius={40}
-              outerRadius={70}
-              paddingAngle={2}
-              dataKey="value"
-            >
-              {chartData.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={entry.color} />
-              ))}
-            </Pie>
-            <Tooltip 
-              contentStyle={{ 
-                backgroundColor: '#fff',
-                border: '1px solid #e5e7eb',
-                borderRadius: '8px',
-                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-              }}
-            />
-            <Legend 
-              verticalAlign="middle" 
-              align="right"
-              layout="vertical"
-              iconType="circle"
-              wrapperStyle={{ fontSize: '12px' }}
-            />
-          </PieChart>
-        </ResponsiveContainer>
+    <section className="ledger-panel" aria-labelledby="status-title">
+      <div className="ledger-panel__head">
+        <h2 id="status-title">The pass</h2>
+        <p className="ledger-panel__meta">{total} orders in the book</p>
       </div>
-    </div>
+      <div className="ledger-panel__body">
+        {rows.length === 0 ? (
+          <div className="ledger-empty">
+            <p>No orders have been recorded yet.</p>
+            <p className="mt-2">The pass fills as customers check out.</p>
+          </div>
+        ) : (
+          <div className="ledger-tally">
+            {rows.map((row) => (
+              <div key={row.status} className="ledger-tally__row">
+                <span className="ledger-tally__label">{row.label}</span>
+                <span
+                  className="ledger-tally__track"
+                  role="img"
+                  aria-label={`${row.label}: ${row.count} of ${total} orders`}
+                >
+                  <span
+                    className="ledger-tally__fill"
+                    style={{ width: `${Math.max(4, (row.count / max) * 100)}%` }}
+                  />
+                </span>
+                <span className="ledger-tally__count">{row.count}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
   );
 };
 

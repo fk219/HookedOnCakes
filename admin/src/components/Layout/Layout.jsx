@@ -7,11 +7,17 @@ const Layout = () => {
   const [sidebarOpen, setSidebarOpen] = React.useState(false);
 
   return (
-    <div className="flex h-screen bg-cream text-ink">
+    <div className="admin-shell flex h-screen">
+      <a
+        href="#admin-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:border focus:border-[#e7b45e] focus:bg-[#120a0c] focus:px-4 focus:py-2 focus:font-mono focus:text-[10px] focus:uppercase focus:tracking-[0.14em] focus:text-[#f8e9d8]"
+      >
+        Skip to content
+      </a>
       <Sidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <Header toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
-        <main className="flex-1 overflow-auto p-6 main-content">
+      <div className="flex flex-1 flex-col overflow-hidden">
+        <Header toggleSidebar={() => setSidebarOpen(!sidebarOpen)} sidebarOpen={sidebarOpen} />
+        <main id="admin-main" className="main-content flex-1 overflow-auto" tabIndex={-1}>
           <Outlet />
         </main>
       </div>

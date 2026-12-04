@@ -1,112 +1,89 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FiEye } from 'react-icons/fi';
+import { FiArrowUpRight } from 'react-icons/fi';
+
+const STATUS_CLASS = {
+  delivered: 'ledger-stamp--pistachio',
+  completed: 'ledger-stamp--pistachio',
+  out_for_delivery: 'ledger-stamp--pistachio',
+  placed: 'ledger-stamp--honey',
+  pending: 'ledger-stamp--honey',
+  confirmed: 'ledger-stamp--honey',
+  baking: 'ledger-stamp--honey',
+  cancelled: 'ledger-stamp--berry',
+  refunded: 'ledger-stamp--berry'
+};
+
+const LABELS = {
+  placed: 'Placed',
+  confirmed: 'Confirmed',
+  baking: 'Baking',
+  out_for_delivery: 'On the way',
+  delivered: 'Delivered',
+  cancelled: 'Cancelled'
+};
 
 const RecentOrders = ({ orders = [] }) => {
-  const displayOrders = orders;
+  const formatOrderId = (id) => (id ? '#' + String(id).slice(-6).toUpperCase() : '#------');
+  const formatCurrency = (value) => '₹' + Number(value || 0).toLocaleString('en-IN');
+  const formatDate = (value) =>
+    value
+      ? new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+      : '';
 
-  const getStatusColor = (status) => {
-    switch (status) {
-      case 'delivered':
-      case 'completed':
-        return 'bg-emerald-50 text-emerald-700 border border-emerald-200/50';
-      case 'placed':
-      case 'pending':
-        return 'bg-amber-50 text-amber-700 border border-amber-200/50';
-      case 'confirmed':
-      case 'baking':
-      case 'out_for_delivery':
-        return 'bg-sky-50 text-sky-700 border border-sky-200/50';
-      case 'cancelled':
-        return 'bg-rose-50 text-rose-700 border border-rose-200/50';
-      default:
-        return 'bg-stone-50 text-stone-700 border border-stone-200/50';
-    }
-  };
+  const customerName = (order) =>
+    order.userId?.name || order.userId?.email || 'Unknown customer';
 
-  // Format order ID
-  const formatOrderId = (id) => {
-    if (!id) return '#----';
-    return '#' + id.toString().slice(-8).toUpperCase();
-  };
-
-  // Format currency
-  const formatCurrency = (value) => {
-    return '₹' + (value || 0).toLocaleString('en-IN');
-  };
-
-  // Format date
-  const formatDate = (dateString) => {
-    if (!dateString) return '';
-    return new Date(dateString).toLocaleDateString('en-IN', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric'
-    });
-  };
-
-  // Get customer name
-  const getCustomerName = (order) => {
-    if (order.userId?.name) return order.userId.name;
-    if (order.userId?.email) return order.userId.email;
-    return 'Unknown Customer';
-  };
-
-  // Get first product name
-  const getProductName = (order) => {
-    if (order.items?.[0]?.productId?.name) {
-      const name = order.items[0].productId.name;
-      const count = order.items.length;
-      return count > 1 ? `${name} +${count - 1} more` : name;
-    }
-    return 'Unknown Product';
-  };
+  const itemCount = (order) =>
+    (order.items || []).reduce((sum, item) => sum + Number(item.qty || 0), 0);
 
   return (
-    <div className="bg-[#FAF8F5]/80 backdrop-blur-md rounded-2xl p-6 shadow-[0_4px_20px_rgba(217,160,91,0.03)] border border-[#EEDCC6]/50 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(217,160,91,0.06)]">
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-extrabold text-stone-900 font-serif">
-          Recent Orders
-        </h3>
-        <Link to="/orders" className="text-amber-600 hover:text-amber-700 text-sm font-semibold tracking-wider uppercase text-xs">
-          View All
+    <section className="ledger-panel" aria-labelledby="recent-orders-title">
+      <div className="ledger-panel__head">
+        <h2 id="recent-orders-title">Latest dockets</h2>
+        <Link to="/orders" className="ledger-panel__link">
+          All orders
         </Link>
       </div>
-      
-      <div className="space-y-4">
-        {displayOrders.slice(0, 5).map((order) => (
-          <div key={order._id} className="flex items-center justify-between p-4 bg-white/50 border border-[#EEDCC6]/20 rounded-xl hover:bg-white/80 transition-colors duration-300">
-            <div className="flex-1">
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="text-sm font-bold text-stone-800">
-                  {formatOrderId(order._id)}
-                </span>
-                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${getStatusColor(order.status)}`}>
-                  {order.status}
-                </span>
-              </div>
-              <p className="text-xs text-stone-600 font-medium">
-                {getCustomerName(order)} • <span className="font-light italic">{getProductName(order)}</span>
-              </p>
-              <div className="flex items-center justify-between mt-2 pt-2 border-t border-dashed border-[#EEDCC6]/30">
-                <span className="text-sm font-semibold text-stone-900 font-serif">
-                  {formatCurrency(order.total)}
-                </span>
-                <span className="text-xs text-stone-400 font-light">
+      <div className="ledger-panel__body">
+        {orders.length === 0 ? (
+          <div className="ledger-empty">
+            <p>No orders have come through yet.</p>
+            <p className="mt-2">A new checkout will appear here as a docket.</p>
+          </div>
+        ) : (
+          <div>
+            {orders.slice(0, 6).map((order) => (
+              <Link
+                key={order._id}
+                to="/orders"
+                className="ledger-docket group"
+                aria-label={`Open order ${formatOrderId(order._id)} for ${customerName(order)}`}
+              >
+                <span className="ledger-docket__id">{formatOrderId(order._id)}</span>
+                <span className="ledger-docket__who">
+                  {customerName(order)} · {itemCount(order)} item{itemCount(order) === 1 ? '' : 's'} ·{' '}
                   {formatDate(order.createdAt)}
                 </span>
-              </div>
-            </div>
-            <Link to="/orders" className="ml-4 p-2 text-stone-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors" aria-label="Open order management">
-              <FiEye size={16} />
-            </Link>
+                <span className="ledger-docket__total">{formatCurrency(order.total)}</span>
+                <span className="flex items-center gap-2 justify-self-start sm:justify-self-end">
+                  <span
+                    className={`ledger-stamp ${STATUS_CLASS[order.status] || 'ledger-stamp--muted'}`}
+                  >
+                    {LABELS[order.status] || order.status}
+                  </span>
+                  <FiArrowUpRight
+                    size={13}
+                    aria-hidden="true"
+                    className="text-ink/30 transition-colors group-hover:text-warm-rose"
+                  />
+                </span>
+              </Link>
+            ))}
           </div>
-        ))}
-        {displayOrders.length === 0 && (
-          <p className="text-stone-500 text-center py-4 font-light text-sm">No recent orders</p>
         )}
       </div>
-    </div>
+    </section>
   );
 };
 

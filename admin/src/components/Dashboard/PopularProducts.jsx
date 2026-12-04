@@ -2,63 +2,69 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 const PopularProducts = ({ products = [] }) => {
-  const displayProducts = products;
+  const startingPrice = (product) => {
+    const sizes = product.sizes;
+    if (!sizes) return null;
+    const values =
+      typeof sizes.values === 'function'
+        ? Array.from(sizes.values())
+        : Object.values(sizes);
+    const prices = values.map((size) => Number(size?.price)).filter(Number.isFinite);
+    return prices.length ? Math.min(...prices) : null;
+  };
 
-  // Format currency
-  const formatCurrency = (value) => {
-    return '₹' + (value || 0).toLocaleString('en-IN');
+  const imageOf = (product) => {
+    if (typeof product.image === 'string') return product.image;
+    if (Array.isArray(product.images) && product.images.length) return product.images[0];
+    return null;
   };
 
   return (
-    <div className="bg-[#FAF8F5]/80 backdrop-blur-md rounded-2xl p-6 shadow-[0_4px_20px_rgba(217,160,91,0.03)] border border-[#EEDCC6]/50 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(217,160,91,0.06)]">
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-extrabold text-stone-900 font-serif">
-          Popular Products
-        </h3>
-        <Link to="/products" className="text-amber-600 hover:text-amber-700 text-sm font-semibold tracking-wider uppercase text-xs">
-          View All
+    <section className="ledger-panel" aria-labelledby="popular-products-title">
+      <div className="ledger-panel__head">
+        <h2 id="popular-products-title">Counter favourites</h2>
+        <Link to="/products" className="ledger-panel__link">
+          Catalogue
         </Link>
       </div>
-      
-      <div className="space-y-4">
-        {displayProducts.slice(0, 5).map((product, index) => (
-          <div key={product.name || index} className="flex items-center space-x-4 p-2 rounded-xl hover:bg-[#FAF8F5] transition-colors duration-300">
-            {product.image || product.productId?.image?.[0] ? (
-              <img
-                src={product.image || product.productId?.image?.[0]}
-                alt={product.name || product.productId?.name || ''}
-                className="w-12 h-12 rounded-lg object-cover shadow-sm border border-stone-100"
-              />
-            ) : (
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-stone-100 bg-stone-50 text-[9px] uppercase tracking-wider text-stone-400">
-                No image
-              </div>
-            )}
-            <div className="flex-1">
-              <h4 className="text-sm font-bold text-stone-800">
-                {product.name || product.productId?.name || 'Unknown Product'}
-              </h4>
-              <div className="flex items-center justify-between mt-1">
-                <span className="text-xs text-stone-500 font-light">
-                  {product.count || product.sales || 0} sales
-                </span>
-                <span className="text-sm font-semibold text-stone-900 font-serif">
-                  {formatCurrency(product.revenue)}
-                </span>
-              </div>
-            </div>
-            <div className="text-right">
-              <span className="text-xs font-bold text-stone-400">
-                #{index + 1}
-              </span>
-            </div>
+      <div className="ledger-panel__body">
+        {products.length === 0 ? (
+          <div className="ledger-empty">
+            <p>No product has sold yet.</p>
+            <p className="mt-2">The menu ranks itself as orders settle.</p>
           </div>
-        ))}
-        {displayProducts.length === 0 && (
-          <p className="text-stone-500 text-center py-4 font-light text-sm">No sales data yet</p>
+        ) : (
+          <div className="ledger-menu">
+            {products.slice(0, 6).map((product, index) => {
+              const image = imageOf(product);
+              const price = startingPrice(product);
+              return (
+                <div key={product._id || product.name || index} className="ledger-menu__item">
+                  <span className="ledger-menu__rank">{String(index + 1).padStart(2, '0')}</span>
+                  {image ? (
+                    <img src={image} alt="" className="ledger-menu__thumb" loading="lazy" />
+                  ) : (
+                    <span className="ledger-menu__thumb" aria-hidden="true" />
+                  )}
+                  <span className="min-w-0">
+                    <span className="ledger-menu__name block">
+                      {product.name || 'Unknown product'}
+                    </span>
+                    <span className="ledger-menu__meta mt-1 block">
+                      {Number(product.orderCount || 0)} sold
+                      {price !== null ? ` · from ₹${price.toLocaleString('en-IN')}` : ''}
+                    </span>
+                  </span>
+                  <span className="ledger-menu__meta">
+                    {product.category || 'Cake'}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         )}
       </div>
-    </div>
+    </section>
   );
 };
 

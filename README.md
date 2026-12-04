@@ -325,7 +325,7 @@ Set the secrets from the env table in the Render dashboard. The comments in `ren
 - The old history was purged locally and on the remote. The JWT and MongoDB credentials were rotated, the old Cloudinary key was deleted, Razorpay is unset, and email now uses Resend SMTP. Revoke any old Razorpay keys or Gmail app passwords in their provider dashboards if those accounts are still active.
 - Images require Cloudinary credentials. Without them, product uploads fail.
 - Email uses Resend SMTP. Set `EMAIL_PASS` to a Resend API key and `EMAIL_FROM` to a verified sender.
-- The admin settings screen stores its preferences in `localStorage`, and the active/inactive toggle in the product list is client-side only. Neither is persisted through the API.
+- The admin settings screen stores its preferences in `localStorage`, and the active/inactive toggle in the product list is client-side only. Neither is persisted through the API. Password changes and two-factor authentication are not exposed in the demo.
 - Inventory rows are created lazily on the first order or at boot for an existing catalogue, with a default of 20 units per size. The owner can change stock in the Inventory ledger. Rows are not automatically replenished.
 - On a replica set or Atlas, the order insert and stock reservation run in one transaction. The in-memory test server is standalone, so the same code falls back to conditional writes and compensates a partial reservation.
 - A cancellation restocks exactly once. A refund restocks only when the order has not been delivered; a delivered cake is not returned to stock.

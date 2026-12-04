@@ -189,7 +189,7 @@ const ProductEdit = () => {
   if (loading) {
     return (
       <div className="p-6">
-        <div className="animate-pulse">
+        <div className="animate-pulse motion-reduce:animate-none">
           <div className="h-8 bg-[#EEDCC6]/50 rounded-xl mb-4"></div>
           <div className="h-4 bg-[#EEDCC6]/50 rounded-xl w-1/4 mb-6"></div>
           <div className="bg-white rounded-[2rem] border border-ink/5 shadow-sm p-6 space-y-6">

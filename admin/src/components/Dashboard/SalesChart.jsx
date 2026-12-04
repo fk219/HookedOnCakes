@@ -10,81 +10,102 @@ import {
 } from 'recharts';
 
 const SalesChart = ({ salesTrend = [] }) => {
-  // Format data for chart
-  const chartData = salesTrend.map(day => ({
+  const chartData = salesTrend.map((day) => ({
     date: day.date,
     revenue: day.revenue || 0,
     orders: day.orders || 0
   }));
 
-  const formatCurrency = (value) => {
-    return '₹' + value.toLocaleString('en-IN');
-  };
+  const formatCurrency = (value) => '₹' + Number(value || 0).toLocaleString('en-IN');
+  const total = chartData.reduce((sum, day) => sum + day.revenue, 0);
+  const orders = chartData.reduce((sum, day) => sum + day.orders, 0);
+
+  const head = (
+    <div className="ledger-panel__head">
+      <h2>Seven-day take</h2>
+      <p className="ledger-panel__meta">
+        {orders} orders · {formatCurrency(total)}
+      </p>
+    </div>
+  );
 
   if (!chartData.some((day) => day.revenue > 0 || day.orders > 0)) {
     return (
-      <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
-        <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-          Sales Trend (7 Days)
-        </h3>
-        <div className="h-64 flex items-center justify-center text-gray-500">
-          No sales yet
+      <section className="ledger-panel" aria-labelledby="sales-chart-title">
+        {head}
+        <div className="ledger-empty">
+          <p id="sales-chart-title">No sales have been recorded in the last seven days.</p>
+          <p className="mt-2">When an order is placed, its takings appear here against the day.</p>
         </div>
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
-          Sales Trend (7 Days)
-        </h3>
+    <section className="ledger-panel" aria-labelledby="sales-chart-title">
+      <div className="ledger-panel__head">
+        <h2 id="sales-chart-title">Seven-day take</h2>
+        <p className="ledger-panel__meta">
+          {orders} orders · {formatCurrency(total)}
+        </p>
       </div>
-      
-      <div className="h-64">
-        <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={chartData}>
-            <defs>
-              <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#543A14" stopOpacity={0.3}/>
-                <stop offset="95%" stopColor="#543A14" stopOpacity={0}/>
-              </linearGradient>
-            </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-            <XAxis 
-              dataKey="date" 
-              stroke="#6b7280"
-              fontSize={12}
-              tickLine={false}
-            />
-            <YAxis 
-              stroke="#6b7280"
-              fontSize={12}
-              tickLine={false}
-              tickFormatter={(value) => `₹${value/1000}k`}
-            />
-            <Tooltip 
-              contentStyle={{ 
-                backgroundColor: '#fff',
-                border: '1px solid #e5e7eb',
-                borderRadius: '8px',
-                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-              }}
-              formatter={(value) => [formatCurrency(value), 'Revenue']}
-            />
-            <Area 
-              type="monotone" 
-              dataKey="revenue" 
-              stroke="#543A14" 
-              strokeWidth={2}
-              fillOpacity={1} 
-              fill="url(#colorRevenue)" 
-            />
-          </AreaChart>
-        </ResponsiveContainer>
-      </div>
-    </div>
+      <figure className="ledger-panel__body">
+        <div className="h-64" aria-hidden="true">
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+              <defs>
+                <linearGradient id="bakebookRevenue" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="var(--bb-honey)" stopOpacity={0.32} />
+                  <stop offset="100%" stopColor="var(--bb-honey)" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid stroke="var(--bb-line-soft)" vertical={false} />
+              <XAxis
+                dataKey="date"
+                stroke="var(--bb-muted)"
+                fontSize={10}
+                tickLine={false}
+                axisLine={{ stroke: 'var(--bb-line)' }}
+                tickFormatter={(value) => String(value).slice(5)}
+              />
+              <YAxis
+                stroke="var(--bb-muted)"
+                fontSize={10}
+                tickLine={false}
+                axisLine={false}
+                width={48}
+                tickFormatter={(value) => `₹${Math.round(value / 1000)}k`}
+              />
+              <Tooltip
+                cursor={{ stroke: 'var(--bb-line)' }}
+                contentStyle={{
+                  backgroundColor: '#160d0f',
+                  border: '1px solid rgba(248,233,216,0.2)',
+                  borderRadius: 2,
+                  color: '#f8e9d8',
+                  fontFamily: 'IBM Plex Mono, monospace',
+                  fontSize: 11
+                }}
+                labelStyle={{ color: '#b39a8f' }}
+                formatter={(value) => [formatCurrency(value), 'Revenue']}
+              />
+              <Area
+                type="monotone"
+                dataKey="revenue"
+                stroke="var(--bb-honey)"
+                strokeWidth={1.6}
+                fillOpacity={1}
+                fill="url(#bakebookRevenue)"
+                activeDot={{ r: 3, fill: 'var(--bb-honey)', stroke: 'var(--bb-paper)' }}
+              />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
+        <figcaption className="sr-only">
+          Revenue for the last seven recorded days. {orders} orders, {formatCurrency(total)} total.
+        </figcaption>
+      </figure>
+    </section>
   );
 };
 

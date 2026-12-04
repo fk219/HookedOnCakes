@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Gilda+Display&family=Manrope:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Gilda+Display&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -250,3 +250,505 @@ html[data-theme="light"] ::selection {
   background: rgba(194, 31, 75, 0.22);
   color: #241317;
 }
+
+/* ---------------------------------------------------------------- */
+/* Bake book: the owner's operations ledger                         */
+/* ---------------------------------------------------------------- */
+:root {
+  --bb-paper: #0c0708;
+  --bb-sheet: rgba(26, 15, 17, 0.72);
+  --bb-sheet-solid: #1a0f11;
+  --bb-line: rgba(248, 233, 216, 0.16);
+  --bb-line-soft: rgba(248, 233, 216, 0.08);
+  --bb-ink: #f8e9d8;
+  --bb-muted: rgba(248, 233, 216, 0.58);
+  --bb-honey: #e7b45e;
+  --bb-berry: #ff3f6f;
+  --bb-pistachio: #9bb27b;
+  --bb-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html[data-theme="light"] {
+  --bb-paper: #fbf6ee;
+  --bb-sheet: rgba(255, 250, 243, 0.86);
+  --bb-sheet-solid: #fffaf3;
+  --bb-line: rgba(36, 19, 23, 0.16);
+  --bb-line-soft: rgba(36, 19, 23, 0.08);
+  --bb-ink: #241317;
+  --bb-muted: #6b5a52;
+  --bb-honey: #8a4b12;
+  --bb-berry: #c21f4b;
+  --bb-pistachio: #4f6b3d;
+}
+
+.font-mono,
+.docket,
+.ledger-kicker,
+.ledger-stamp,
+.ledger-note {
+  font-family: var(--bb-mono);
+}
+
+.admin-shell {
+  background: var(--bb-paper);
+  color: var(--bb-ink);
+}
+
+.main-content {
+  padding: clamp(1rem, 2.4vw, 2.2rem);
+}
+
+.ledger-page {
+  width: min(100%, 92rem);
+  margin-inline: auto;
+}
+
+.ledger-kicker {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--bb-muted);
+}
+
+.ledger-title {
+  font-family: "Gilda Display", Georgia, serif;
+  font-size: clamp(2.7rem, 5.4vw, 5.1rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.ledger-title em {
+  color: var(--bb-honey);
+  font-style: italic;
+}
+
+.ledger-lede {
+  max-width: 40ch;
+  color: var(--bb-muted);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.ledger-masthead {
+  display: grid;
+  gap: 2rem;
+  border-bottom: 1px solid var(--bb-line);
+  padding-bottom: clamp(1.6rem, 3vw, 2.6rem);
+}
+
+@media (min-width: 900px) {
+  .ledger-masthead {
+    grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr);
+    align-items: end;
+  }
+}
+
+.ledger-totals {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--bb-line);
+}
+
+.ledger-totals > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  border-bottom: 1px solid var(--bb-line);
+  padding: 0.85rem 0;
+}
+
+.ledger-totals dt {
+  font-family: var(--bb-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bb-muted);
+}
+
+.ledger-totals dd {
+  font-family: "Gilda Display", Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1;
+  color: var(--bb-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-totals span {
+  grid-column: 1 / -1;
+  font-family: var(--bb-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bb-muted);
+}
+
+.ledger-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--bb-line);
+  margin-top: 1.8rem;
+}
+
+@media (min-width: 900px) {
+  .ledger-figures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ledger-figure {
+  border-bottom: 1px solid var(--bb-line-soft);
+  padding: 1.1rem 1.1rem 1.1rem 0;
+}
+
+.ledger-figure:nth-child(even) {
+  border-left: 1px solid var(--bb-line-soft);
+  padding-left: 1.1rem;
+}
+
+@media (min-width: 900px) {
+  .ledger-figure {
+    border-bottom: 0;
+    border-left: 1px solid var(--bb-line-soft);
+    padding: 1.2rem 1.4rem;
+  }
+
+  .ledger-figure:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+.ledger-figure dt {
+  font-family: var(--bb-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--bb-muted);
+}
+
+.ledger-figure dd {
+  margin-top: 0.45rem;
+  font-family: "Gilda Display", Georgia, serif;
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-figure span {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--bb-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bb-muted);
+}
+
+.ledger-panel {
+  border: 1px solid var(--bb-line);
+  background: var(--bb-sheet);
+  min-width: 0;
+}
+
+.ledger-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  border-bottom: 1px solid var(--bb-line);
+  padding: 0.85rem 1rem;
+}
+
+.ledger-panel__head h2,
+.ledger-panel__head h3 {
+  font-family: var(--bb-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bb-ink);
+}
+
+.ledger-panel__body {
+  padding: 1rem;
+}
+
+.ledger-panel__meta {
+  font-family: var(--bb-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bb-muted);
+}
+
+.ledger-panel__link {
+  font-family: var(--bb-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bb-honey);
+  transition: color 160ms ease;
+}
+
+.ledger-panel__link:hover {
+  color: var(--bb-ink);
+}
+
+.ledger-docket {
+  display: grid;
+  gap: 0.35rem 1rem;
+  align-items: baseline;
+  border-bottom: 1px dashed var(--bb-line-soft);
+  padding: 0.85rem 0;
+}
+
+.ledger-docket:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .ledger-docket {
+    grid-template-columns: minmax(7rem, 0.8fr) minmax(0, 1.7fr) auto auto;
+  }
+}
+
+.ledger-docket__id {
+  font-family: var(--bb-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--bb-ink);
+}
+
+.ledger-docket__who {
+  min-width: 0;
+  color: var(--bb-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.ledger-docket__total {
+  font-family: "Gilda Display", Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--bb-ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-stamp {
+  justify-self: start;
+  border: 1px solid currentColor;
+  padding: 0.16rem 0.4rem;
+  font-size: 0.52rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ledger-stamp--honey { color: var(--bb-honey); }
+.ledger-stamp--pistachio { color: var(--bb-pistachio); }
+.ledger-stamp--berry { color: var(--bb-berry); }
+.ledger-stamp--muted { color: var(--bb-muted); }
+
+.ledger-tally {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.ledger-tally__row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 0.9fr) minmax(0, 2fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.ledger-tally__label {
+  font-size: 0.72rem;
+  color: var(--bb-muted);
+  text-transform: capitalize;
+}
+
+.ledger-tally__track {
+  height: 0.32rem;
+  background: var(--bb-line-soft);
+  overflow: hidden;
+}
+
+.ledger-tally__fill {
+  height: 100%;
+  background: var(--bb-honey);
+}
+
+.ledger-tally__count {
+  font-family: var(--bb-mono);
+  font-size: 0.68rem;
+  color: var(--bb-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-menu {
+  display: grid;
+  gap: 0;
+}
+
+.ledger-menu__item {
+  display: grid;
+  grid-template-columns: 2rem 2.8rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+  border-bottom: 1px dashed var(--bb-line-soft);
+  padding: 0.75rem 0;
+}
+
+.ledger-menu__item:last-child {
+  border-bottom: 0;
+}
+
+.ledger-menu__rank {
+  font-family: var(--bb-mono);
+  font-size: 0.62rem;
+  color: var(--bb-honey);
+}
+
+.ledger-menu__thumb {
+  width: 2.8rem;
+  height: 2.8rem;
+  object-fit: cover;
+  border: 1px solid var(--bb-line);
+  background: var(--bb-sheet-solid);
+}
+
+.ledger-menu__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  color: var(--bb-ink);
+}
+
+.ledger-menu__meta {
+  font-family: var(--bb-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: var(--bb-muted);
+}
+
+.ledger-empty {
+  padding: 2rem 0.5rem;
+  text-align: center;
+  color: var(--bb-muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.ledger-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 1px solid var(--bb-line);
+  background: transparent;
+  padding: 0.62rem 0.9rem;
+  font-family: var(--bb-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bb-ink);
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.ledger-button:hover {
+  border-color: var(--bb-honey);
+  color: var(--bb-honey);
+}
+
+.ledger-button--solid {
+  border-color: var(--bb-honey);
+  background: var(--bb-honey);
+  color: #140b0d;
+}
+
+.ledger-button--solid:hover {
+  background: transparent;
+  color: var(--bb-honey);
+}
+
+/* The bake book uses square stock, not floating cards. */
+.main-content .rounded-sm,
+.main-content .rounded,
+.main-content .rounded-md,
+.main-content .rounded-lg,
+.main-content .rounded-xl,
+.main-content .rounded-2xl,
+.main-content .rounded-3xl,
+.main-content .rounded-\[2rem\],
+.main-content .rounded-\[2\.5rem\] {
+  border-radius: 2px !important;
+}
+
+.main-content [class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.main-content .shadow-sm,
+.main-content .shadow,
+.main-content .shadow-md,
+.main-content .shadow-lg,
+.main-content .shadow-xl {
+  box-shadow: none !important;
+}
+
+@media (max-width: 1023px) {
+  .sidebar-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(8, 4, 5, 0.62);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ledger-button,
+  .ledger-panel__link {
+    transition: none;
+  }
+}
+
+.bakebook-sidebar {
+  background: #120a0c;
+  color: #f8e9d8;
+}
+
+.bakebook-topbar {
+  background: rgba(12, 7, 8, 0.96);
+  color: #f8e9d8;
+}
+
+html[data-theme="light"] .ledger-button--solid {
+  color: #fffaf3;
+}
+
+html[data-theme="light"] .ledger-button--solid:hover {
+  color: var(--bb-honey);
+}
+
+/* Readable secondary ink and borders in the daylight theme. */
+html[data-theme="light"] .text-ink\/35 { color: rgba(36, 19, 23, 0.55) !important; }
+html[data-theme="light"] .text-ink\/40 { color: rgba(36, 19, 23, 0.62) !important; }
+html[data-theme="light"] .text-ink\/45 { color: rgba(36, 19, 23, 0.68) !important; }
+html[data-theme="light"] .text-ink\/55 { color: rgba(36, 19, 23, 0.62) !important; }
+html[data-theme="light"] .text-ink\/70 { color: rgba(36, 19, 23, 0.72) !important; }
+html[data-theme="light"] .border-ink\/15 { border-color: rgba(36, 19, 23, 0.18) !important; }
+html[data-theme="light"] .border-ink\/20 { border-color: rgba(36, 19, 23, 0.22) !important; }
+html[data-theme="light"] .text-\[\#ff9aae\] { color: #b3264a !important; }

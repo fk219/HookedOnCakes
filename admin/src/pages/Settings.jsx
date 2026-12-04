@@ -130,7 +130,7 @@ const Settings = () => {
         <div className="mt-6 flex justify-end pt-4 border-t border-ink/5">
           <button
             type="submit"
-            className="px-6 py-2.5 bg-dark-choco hover:bg-accent text-white font-semibold rounded-xl transition-all duration-300 shadow-md shadow-dark-choco/10 hover:shadow-accent/20 flex items-center justify-center"
+            className="ledger-button ledger-button--solid"
           >
             <FiSave className="mr-2" size={16} />
             Save Profile
@@ -240,7 +240,7 @@ const Settings = () => {
         <div className="mt-6 flex justify-end pt-4 border-t border-ink/5">
           <button
             type="submit"
-            className="px-6 py-2.5 bg-dark-choco hover:bg-accent text-white font-semibold rounded-xl transition-all duration-300 shadow-md shadow-dark-choco/10 hover:shadow-accent/20 flex items-center justify-center"
+            className="ledger-button ledger-button--solid"
           >
             <FiSave className="mr-2" size={16} />
             Save Settings
@@ -290,7 +290,7 @@ const Settings = () => {
         <div className="mt-6 flex justify-end pt-4 border-t border-ink/5">
           <button
             type="submit"
-            className="px-6 py-2.5 bg-dark-choco hover:bg-accent text-white font-semibold rounded-xl transition-all duration-300 shadow-md shadow-dark-choco/10 hover:shadow-accent/20 flex items-center justify-center"
+            className="ledger-button ledger-button--solid"
           >
             <FiSave className="mr-2" size={16} />
             Save Preferences
@@ -301,96 +301,81 @@ const Settings = () => {
   );
 
   const renderSecuritySettings = () => (
-    <div className="space-y-6 animate-fadeIn">
+    <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-bold text-ink font-serif mb-4">
-          Security Settings
+        <h3 className="text-lg font-bold text-ink font-serif mb-2">
+          Security
         </h3>
-        
-        <div className="space-y-6">
-          <div>
-            <h4 className="font-bold text-ink mb-3 text-sm sm:text-base">Change Password</h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <input
-                type="password"
-                placeholder="Current Password"
-                className="px-4 py-2.5 border border-ink/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent bg-white text-ink transition-all duration-300 shadow-sm placeholder-ink/40 font-medium"
-              />
-              <input
-                type="password"
-                placeholder="New Password"
-                className="px-4 py-2.5 border border-ink/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent bg-white text-ink transition-all duration-300 shadow-sm placeholder-ink/40 font-medium"
-              />
-            </div>
-            <button className="mt-4 px-6 py-2.5 bg-dark-choco hover:bg-accent text-white font-semibold rounded-xl transition-all duration-300 shadow-md shadow-dark-choco/10 hover:shadow-accent/20">
-              Update Password
-            </button>
-          </div>
-          
-          <div className="pt-6 border-t border-ink/5">
-            <h4 className="font-bold text-ink mb-1.5 text-sm sm:text-base">Two-Factor Authentication</h4>
-            <p className="text-sm text-ink/60 mb-4 font-medium">
-              Add an extra layer of security to your owner admin account.
-            </p>
-            <button className="px-6 py-2.5 bg-[#EAF2EE] text-[#15803D] hover:bg-[#D1E7DD] border border-[#D1E7DD] font-semibold rounded-xl transition-all duration-300 flex items-center justify-center shadow-sm">
-              Enable 2FA
-            </button>
-          </div>
-          
-          <div className="pt-6 border-t border-ink/5">
-            <h4 className="font-bold text-ink mb-1.5 text-sm sm:text-base">Active Sessions</h4>
-            <p className="text-sm text-ink/60 mb-3 font-medium">
-              Manage your active login sessions across different platforms.
-            </p>
-            <div className="bg-mist/20 p-4 rounded-xl border border-ink/5 flex items-center justify-between">
-              <div>
-                <p className="text-sm font-bold text-ink font-serif">Current Session</p>
-                <p className="text-xs text-ink/50 mt-0.5">Chrome on Windows • Last active now</p>
-              </div>
-              <span className="px-2.5 py-1 bg-[#EAF2EE] text-[#15803D] border border-[#D1E7DD] text-xs font-bold rounded-full">
-                Active
-              </span>
-            </div>
-          </div>
+        <p className="max-w-xl text-sm leading-relaxed text-ink/60">
+          Password changes and two-factor authentication are not exposed in this
+          demo. The owner account is seeded by the API; rotate its password in the
+          backend environment and redeploy.
+        </p>
+
+        <div className="mt-5 border border-ink/10 p-4">
+          <p className="ledger-kicker">Current session</p>
+          <p className="mt-1 font-serif text-lg text-ink">This browser</p>
+          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink/45">
+            Owner token stored locally · sign out from the sidebar to end it
+          </p>
         </div>
       </div>
     </div>
   );
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="settings-card flex flex-col bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
-        <h1 className="text-2xl font-bold text-ink mb-2 font-serif">
-          Settings
-        </h1>
-        <p className="text-ink/60">
-          Manage your owner account details and system preferences
-        </p>
-      </div>
+    <div className="ledger-page">
+      <header className="ledger-masthead">
+        <div>
+          <p className="ledger-kicker">House / owner settings</p>
+          <h1 className="ledger-title mt-4">
+            House <em>rules.</em>
+          </h1>
+          <p className="ledger-lede mt-5">
+            Account details, the currency and timezone this ledger reports, and the
+            notifications the kitchen sends. Preferences stay in this browser.
+          </p>
+        </div>
+        <dl className="ledger-totals">
+          <div>
+            <dt>Signed in as</dt>
+            <dd className="!text-2xl">Owner</dd>
+            <span>single-owner demo account</span>
+          </div>
+          <div>
+            <dt>Storage</dt>
+            <dd className="!text-2xl">Local</dd>
+            <span>profile and preferences</span>
+          </div>
+        </dl>
+      </header>
 
-      {/* Tabs */}
-      <div className="settings-card bg-white rounded-[2rem] shadow-sm border border-ink/5 overflow-hidden">
-        <div className="border-b border-ink/5 bg-mist/10">
-          <nav className="flex space-x-8 px-6">
+      <div className="ledger-panel mt-8">
+        <div className="ledger-panel__head">
+          <h2>Settings</h2>
+          <span className="ledger-panel__meta">Saved in this browser</span>
+        </div>
+        <div className="border-b border-ink/10">
+          <nav className="flex gap-6 overflow-x-auto px-4" aria-label="Settings sections">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`py-4 border-b-2 font-semibold text-sm flex items-center transition-all duration-300 ${
+                aria-current={activeTab === tab.id ? 'page' : undefined}
+                className={`flex shrink-0 items-center border-b-2 py-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] transition-colors ${
                   activeTab === tab.id
-                    ? 'border-accent text-accent'
-                    : 'border-transparent text-ink/50 hover:text-ink/80'
+                    ? 'border-warm-rose text-warm-rose'
+                    : 'border-transparent text-ink/50 hover:text-ink'
                 }`}
               >
-                <tab.icon className="mr-2" size={16} />
+                <tab.icon className="mr-2" size={14} aria-hidden="true" />
                 {tab.name}
               </button>
             ))}
           </nav>
         </div>
 
-        <div className="p-6">
+        <div className="p-5">
           {activeTab === 'profile' && renderProfileSettings()}
           {activeTab === 'system' && renderSystemSettings()}
           {activeTab === 'notifications' && renderNotificationSettings()}

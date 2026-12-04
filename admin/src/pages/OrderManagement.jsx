@@ -1,130 +1,184 @@
-import React, { useState, useEffect } from 'react';
-import { gsap } from 'gsap';
-import { FiSearch, FiFilter, FiEye, FiEdit, FiPackage, FiTruck, FiCheck, FiClock, FiDollarSign, FiX } from 'react-icons/fi';
+import React, { useEffect, useMemo, useState } from 'react';
+import { FiEye, FiSearch, FiX } from 'react-icons/fi';
 import { toast } from 'react-toastify';
 import { api } from '../lib/api';
 
 const PLACEHOLDER_IMAGE =
-  "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23EEF2FF'/%3E%3Cstop%20offset='1'%20stop-color='%23FDF2F8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='800'%20height='600'%20rx='28'%20fill='url(%23g)'/%3E%3Ccircle%20cx='400'%20cy='280'%20r='120'%20fill='%23FFFFFF'/%3E%3Ctext%20x='400'%20y='305'%20text-anchor='middle'%20font-family='ui-sans-serif,system-ui,-apple-system,Segoe%20UI,Roboto'%20font-size='44'%20font-weight='800'%20fill='%230F172A'%3EHOC%3C/text%3E%3Ctext%20x='400'%20y='365'%20text-anchor='middle'%20font-family='ui-sans-serif,system-ui,-apple-system,Segoe%20UI,Roboto'%20font-size='18'%20font-weight='600'%20fill='%23475569'%3EItem%3C/text%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%3E%3Crect%20width='800'%20height='600'%20fill='%23211417'/%3E%3Ctext%20x='400'%20y='310'%20text-anchor='middle'%20font-family='Georgia'%20font-size='42'%20fill='%23e7b45e'%3EHOC%3C/text%3E%3C/svg%3E";
+
+const ORDER_STATUSES = ['Order Placed', 'Confirmed', 'Packing', 'Out for delivery', 'Delivered', 'Cancelled'];
+const PAYMENT_STATUSES = ['Pending', 'Paid', 'Failed', 'Refunded'];
+
+const STATUS_LABEL = {
+  placed: 'Order Placed',
+  confirmed: 'Confirmed',
+  baking: 'Packing',
+  out_for_delivery: 'Out for delivery',
+  delivered: 'Delivered',
+  cancelled: 'Cancelled',
+};
+
+const STATUS_CLASS = {
+  'Order Placed': 'ledger-stamp--honey',
+  Confirmed: 'ledger-stamp--honey',
+  Packing: 'ledger-stamp--honey',
+  'Out for delivery': 'ledger-stamp--pistachio',
+  Delivered: 'ledger-stamp--pistachio',
+  Cancelled: 'ledger-stamp--berry',
+};
+
+const PAYMENT_LABEL = {
+  paid: 'Paid',
+  failed: 'Failed',
+  refunded: 'Refunded',
+  pending: 'Pending',
+};
+
+const mapStatusToBackend = (uiStatus) => ({
+  'Order Placed': 'placed',
+  Confirmed: 'confirmed',
+  Packing: 'baking',
+  'Out for delivery': 'out_for_delivery',
+  Delivered: 'delivered',
+  Cancelled: 'cancelled',
+}[uiStatus] || 'placed');
 
 const resolveImageUrl = (value) => {
-  const raw =
-    value?.image ??
-    value?.images ??
-    value?.productImage ??
-    value?.productImages ??
-    value?.thumbnail ??
-    value?.thumb;
-
+  const raw = value?.image ?? value?.images ?? value?.productImage ?? value?.thumbnail;
   if (Array.isArray(raw)) return raw[0] || PLACEHOLDER_IMAGE;
   if (typeof raw === 'string' && raw) return raw;
   return PLACEHOLDER_IMAGE;
 };
 
+const money = (value) => '₹' + Number(value || 0).toLocaleString('en-IN');
+
 const OrderManagement = () => {
   const [orders, setOrders] = useState([]);
-
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('');
   const [filterPayment, setFilterPayment] = useState('');
   const [showFilters, setShowFilters] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState(null);
-  const [showOrderDetails, setShowOrderDetails] = useState(false);
-
-  const orderStatuses = ['Order Placed', 'Confirmed', 'Packing', 'Out for delivery', 'Delivered', 'Cancelled'];
-  const paymentStatuses = ['Pending', 'Paid', 'Failed', 'Refunded'];
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    gsap.fromTo('.order-management-card', 
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }
-    );
     const load = async () => {
       try {
         const response = await api.get('/api/order/admin/list');
-        const d = response.data;
-        if (d && d.success && Array.isArray(d.orders)) {
-          const mapped = d.orders.map((o) => ({
-            id: '#' + o._id.slice(-6).toUpperCase(),
-            rawId: o._id,
-            customerName: (o.address?.name) || o.userId?.name || 'Customer',
-            customerEmail: o.userId?.email || '—',
-            customerAddress: `${o.address?.city || ''}, ${o.address?.state || ''}, ${o.address?.pincode || ''}`,
-            items: o.items.map((i) => ({
-              name: i.name || i.productName || String(i.productId || 'Item'),
-              quantity: Number(i.qty) || 0,
-              size: i.size || '',
-              price: Number(i.unitPrice) || 0,
-              image: resolveImageUrl(i),
-            })),
-            totalAmount: o.total,
-            paymentMethod: o.paymentMethod || o.gateway || 'N/A',
-            paymentStatus: (o.paymentStatus === 'paid' ? 'Paid' : o.paymentStatus === 'failed' ? 'Failed' : o.paymentStatus === 'refunded' ? 'Refunded' : 'Pending'),
-            rawPaymentStatus: o.paymentStatus || 'pending',
-            rawStatus: o.status,
-            orderStatus: ({
-              placed: 'Order Placed',
-              confirmed: 'Confirmed',
-              baking: 'Packing',
-              out_for_delivery: 'Out for delivery',
-              delivered: 'Delivered',
-              cancelled: 'Cancelled'
-            })[o.status] || 'Order Placed',
-            orderDate: new Date(o.createdAt).toLocaleDateString(),
-            deliveryDate: ''
-          }));
-          setOrders(mapped);
+        const data = response.data;
+        if (!data?.success || !Array.isArray(data.orders)) {
+          throw new Error('The order ledger returned no rows.');
         }
-      } catch {}
+        setOrders(
+          data.orders.map((order) => ({
+            id: '#' + String(order._id).slice(-6).toUpperCase(),
+            rawId: order._id,
+            customerName: order.address?.name || order.userId?.name || 'Customer',
+            customerEmail: order.userId?.email || '—',
+            customerAddress: [order.address?.city, order.address?.state, order.address?.pincode]
+              .filter(Boolean)
+              .join(', '),
+            items: (order.items || []).map((item) => ({
+              name: item.productId?.name || item.name || 'Cake',
+              quantity: Number(item.qty) || 0,
+              size: item.size || '',
+              price: Number(item.unitPrice) || 0,
+              image: resolveImageUrl(item.productId || item),
+            })),
+            totalAmount: Number(order.total) || 0,
+            paymentMethod: order.paymentMethod || order.gateway || 'COD',
+            rawPaymentStatus: order.paymentStatus || 'pending',
+            paymentStatus: PAYMENT_LABEL[order.paymentStatus] || 'Pending',
+            rawStatus: order.status,
+            orderStatus: STATUS_LABEL[order.status] || 'Order Placed',
+            orderDate: order.createdAt
+              ? new Date(order.createdAt).toLocaleDateString('en-IN', {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric',
+                })
+              : '',
+            note: order.note || '',
+            history: order.history || order.auditTrail || [],
+          }))
+        );
+        setError('');
+      } catch {
+        setError('The order ledger could not be loaded. Check the API and try again.');
+      } finally {
+        setLoading(false);
+      }
     };
     load();
   }, []);
 
-  const filteredOrders = orders.filter(order => {
-    const matchesSearch = order.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         order.customerName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         order.customerEmail.toLowerCase().includes(searchTerm.toLowerCase());
+  const stats = useMemo(() => {
+    const open = orders.filter((order) => !['Delivered', 'Cancelled'].includes(order.orderStatus)).length;
+    const delivered = orders.filter((order) => order.orderStatus === 'Delivered').length;
+    const paidRevenue = orders
+      .filter((order) => order.paymentStatus === 'Paid')
+      .reduce((sum, order) => sum + order.totalAmount, 0);
+    return { total: orders.length, open, delivered, paidRevenue };
+  }, [orders]);
+
+  useEffect(() => {
+    if (!selectedOrder) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setSelectedOrder(null);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedOrder]);
+
+  const filteredOrders = orders.filter((order) => {
+    const term = searchTerm.toLowerCase();
+    const matchesSearch =
+      !term ||
+      order.id.toLowerCase().includes(term) ||
+      order.customerName.toLowerCase().includes(term) ||
+      order.customerEmail.toLowerCase().includes(term);
     const matchesStatus = !filterStatus || order.orderStatus === filterStatus;
     const matchesPayment = !filterPayment || order.paymentStatus === filterPayment;
-    
     return matchesSearch && matchesStatus && matchesPayment;
   });
 
-  const updateOrderStatus = async (orderId, newStatus) => {
-    const order = orders.find((o) => o.id === orderId);
-    const rawId = order?.rawId;
-    if (!rawId) {
-      toast.error('Unable to update order: missing order id');
-      return;
-    }
-
+  const updateOrderStatus = async (order, newStatus) => {
     try {
-      const response = await api.patch(`/api/order/admin/${rawId}/status`, { status: mapStatusToBackend(newStatus) });
-      const data = response.data;
-      if (data && data.success) {
-        setOrders(orders.map(order =>
-          order.id === orderId
-            ? { ...order, orderStatus: newStatus }
-            : order
-        ));
-        toast.success(`Order ${orderId} status updated to ${newStatus}`);
-      } else {
-        toast.error('Failed to update status')
-      }
+      const response = await api.patch(`/api/order/admin/${order.rawId}/status`, {
+        status: mapStatusToBackend(newStatus),
+      });
+      if (!response.data?.success) throw new Error(response.data?.message || 'Update failed');
+      setOrders((current) =>
+        current.map((row) =>
+          row.id === order.id
+            ? { ...row, orderStatus: newStatus, rawStatus: mapStatusToBackend(newStatus) }
+            : row
+        )
+      );
+      toast.success(`${order.id} moved to ${newStatus}`);
     } catch (err) {
-      toast.error(err?.response?.data?.message || 'Failed to update status')
+      toast.error(err?.response?.data?.message || err.message || 'Could not update the order');
     }
   };
 
   const markPaid = async (order) => {
     try {
-      const response = await api.post(`/api/order/admin/${order.rawId}/mark-paid`, { note: 'Marked paid in the admin ledger' });
-      const data = response.data;
-      if (!data?.success) throw new Error(data?.message || 'Could not mark the order paid');
-      setOrders((current) => current.map((row) => row.id === order.id
-        ? { ...row, paymentStatus: 'Paid', rawPaymentStatus: 'paid' }
-        : row));
-      toast.success(`Order ${order.id} marked paid`);
+      const response = await api.post(`/api/order/admin/${order.rawId}/mark-paid`, {
+        note: 'Marked paid in the owner ledger',
+      });
+      if (!response.data?.success) throw new Error(response.data?.message || 'Could not mark paid');
+      setOrders((current) =>
+        current.map((row) =>
+          row.id === order.id ? { ...row, paymentStatus: 'Paid', rawPaymentStatus: 'paid' } : row
+        )
+      );
+      toast.success(`${order.id} marked paid`);
     } catch (err) {
       toast.error(err?.response?.data?.message || err.message || 'Could not mark the order paid');
     }
@@ -132,401 +186,345 @@ const OrderManagement = () => {
 
   const refundOrder = async (order) => {
     try {
-      const response = await api.post(`/api/order/admin/${order.rawId}/refund`, { reason: 'Refunded in the admin ledger' });
-      const data = response.data;
-      if (!data?.success) throw new Error(data?.message || 'Could not refund the order');
-      setOrders((current) => current.map((row) => row.id === order.id
-        ? { ...row, paymentStatus: 'Refunded', rawPaymentStatus: 'refunded' }
-        : row));
-      toast.success(data.idempotentReplay ? `Order ${order.id} was already refunded` : `Order ${order.id} refunded`);
+      const response = await api.post(`/api/order/admin/${order.rawId}/refund`, {
+        reason: 'Refunded in the owner ledger',
+      });
+      if (!response.data?.success) throw new Error(response.data?.message || 'Refund failed');
+      setOrders((current) =>
+        current.map((row) =>
+          row.id === order.id
+            ? { ...row, paymentStatus: 'Refunded', rawPaymentStatus: 'refunded' }
+            : row
+        )
+      );
+      toast.success(
+        response.data.idempotentReplay ? `${order.id} was already refunded` : `${order.id} refunded`
+      );
     } catch (err) {
       toast.error(err?.response?.data?.message || err.message || 'Could not refund the order');
     }
   };
 
-  const mapStatusToBackend = (uiStatus) => {    if(uiStatus === 'Order Placed') return 'placed'
-    if(uiStatus === 'Confirmed') return 'confirmed'
-    if(uiStatus === 'Packing') return 'baking'
-    if(uiStatus === 'Out for delivery') return 'out_for_delivery'
-    if(uiStatus === 'Delivered') return 'delivered'
-    if(uiStatus === 'Cancelled') return 'cancelled'
-    return 'placed'
-  }
-
-  const getStatusColor = (status) => {
-    switch (status) {
-      case 'Order Placed':
-        return 'bg-[#EAF2EE] text-[#15803D] border border-[#D1E7DD] font-semibold rounded-full';
-      case 'Packing':
-        return 'bg-[#FDF6ED] text-[#B45309] border border-[#FBE3CC] font-semibold rounded-full';
-      case 'Confirmed':
-        return 'bg-indigo-50 text-indigo-700 border border-indigo-100 font-semibold rounded-full';
-      case 'Out for delivery':
-        return 'bg-orange-50 text-orange-700 border border-orange-100 font-semibold rounded-full';
-      case 'Delivered':
-        return 'bg-emerald-50 text-emerald-700 border border-emerald-100 font-semibold rounded-full';
-      case 'Cancelled':
-        return 'bg-red-50 text-red-700 border border-red-200/50 font-semibold rounded-full';
-      default:
-        return 'bg-mist/50 text-ink/60 border border-ink/5 font-semibold rounded-full';
-    }
-  };
-
-  const getPaymentStatusColor = (status) => {
-    switch (status) {
-      case 'Paid':
-        return 'bg-[#EAF2EE] text-[#15803D] border border-[#D1E7DD] font-semibold rounded-full';
-      case 'Pending':
-        return 'bg-[#FDF6ED] text-[#B45309] border border-[#FBE3CC] font-semibold rounded-full';
-      case 'Failed':
-        return 'bg-red-50 text-red-700 border border-red-200/50 font-semibold rounded-full';
-      case 'Refunded':
-        return 'bg-mist text-ink/60 border border-ink/5 font-semibold rounded-full';
-      default:
-        return 'bg-mist text-ink/60 border border-ink/5 font-semibold rounded-full';
-    }
-  };
-
-  const getStatusIcon = (status) => {
-    switch (status) {
-      case 'Order Placed':
-        return <FiClock className="w-3.5 h-3.5" />;
-      case 'Packing':
-        return <FiPackage className="w-3.5 h-3.5" />;
-      case 'Confirmed':
-        return <FiCheck className="w-3.5 h-3.5" />;
-      case 'Out for delivery':
-        return <FiTruck className="w-3.5 h-3.5" />;
-      case 'Delivered':
-        return <FiCheck className="w-3.5 h-3.5" />;
-      case 'Cancelled':
-        return <FiX className="w-3.5 h-3.5" />;
-      default:
-        return <FiClock className="w-3.5 h-3.5" />;
-    }
-  };
-
-  const viewOrderDetails = (order) => {
-    setSelectedOrder(order);
-    setShowOrderDetails(true);
-  };
+  const getStatusColor = (status) => STATUS_CLASS[status] || 'ledger-stamp--muted';
+  const getPaymentColor = (status) =>
+    status === 'Paid'
+      ? 'ledger-stamp--pistachio'
+      : status === 'Refunded' || status === 'Failed'
+        ? 'ledger-stamp--berry'
+        : 'ledger-stamp--honey';
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="order-management-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
-        <h1 className="text-2xl font-bold text-ink mb-2">
-          Order Management
-        </h1>
-        <p className="text-ink/60">
-          Manage and track all customer orders
-        </p>
-      </div>
-
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="order-management-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-semibold text-ink/60">Total Orders</p>
-              <p className="text-2xl font-bold text-ink mt-1">{orders.length}</p>
-            </div>
-            <div className="p-3 rounded-xl bg-accent/10 text-accent">
-              <FiPackage size={24} />
-            </div>
+    <div className="ledger-page">
+      <header className="ledger-masthead">
+        <div>
+          <p className="ledger-kicker">Service floor / orders</p>
+          <h1 className="ledger-title mt-4">
+            The <em>pass.</em>
+          </h1>
+          <p className="ledger-lede mt-5">
+            Every docket in the book, from the first confirmation to the handover.
+            Move one forward, mark cash paid, or refund it without leaving the ledger.
+          </p>
+        </div>
+        <dl className="ledger-totals">
+          <div>
+            <dt>Open in the kitchen</dt>
+            <dd>{stats.open}</dd>
+            <span>{stats.total} dockets all time</span>
           </div>
+          <div>
+            <dt>Paid revenue</dt>
+            <dd>{money(stats.paidRevenue)}</dd>
+            <span>only orders marked paid</span>
+          </div>
+        </dl>
+      </header>
+
+      <dl className="ledger-figures" aria-label="Order totals">
+        <div className="ledger-figure">
+          <dt>Dockets</dt>
+          <dd>{stats.total}</dd>
+          <span>all orders</span>
+        </div>
+        <div className="ledger-figure">
+          <dt>Open</dt>
+          <dd>{stats.open}</dd>
+          <span>placed to out for delivery</span>
+        </div>
+        <div className="ledger-figure">
+          <dt>Delivered</dt>
+          <dd>{stats.delivered}</dd>
+          <span>handed over</span>
+        </div>
+        <div className="ledger-figure">
+          <dt>Paid</dt>
+          <dd>{money(stats.paidRevenue)}</dd>
+          <span>cash and gateway</span>
+        </div>
+      </dl>
+
+      <section className="ledger-panel mt-6" aria-labelledby="dockets-title">
+        <div className="ledger-panel__head">
+          <h2 id="dockets-title">Dockets</h2>
+          <span className="ledger-panel__meta">
+            {filteredOrders.length} of {orders.length}
+          </span>
         </div>
 
-        <div className="order-management-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-semibold text-ink/60">Pending Orders</p>
-              <p className="text-2xl font-bold text-ink mt-1 font-serif text-dark-choco">
-                {orders.filter(o => o.orderStatus !== 'Delivered').length}
-              </p>
-            </div>
-            <div className="p-3 rounded-xl bg-[#FDF6ED] text-[#B45309]">
-              <FiClock size={24} />
-            </div>
-          </div>
-        </div>
-
-        <div className="order-management-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-semibold text-ink/60">Delivered</p>
-              <p className="text-2xl font-bold text-ink mt-1">
-                {orders.filter(o => o.orderStatus === 'Delivered').length}
-              </p>
-            </div>
-            <div className="p-3 rounded-xl bg-[#EAF2EE] text-[#15803D]">
-              <FiCheck size={24} />
-            </div>
-          </div>
-        </div>
-
-        <div className="order-management-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-semibold text-ink/60">Total Revenue</p>
-              <p className="text-2xl font-bold text-ink mt-1 font-serif text-dark-choco">
-                ₹{orders.reduce((sum, order) => sum + order.totalAmount, 0).toFixed(2)}
-              </p>
-            </div>
-            <div className="p-3 rounded-xl bg-warm-rose/10 text-warm-rose">
-              <FiDollarSign size={24} />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Search and Filters */}
-      <div className="order-management-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5">
-        <div className="flex flex-col lg:flex-row gap-4">
-          <div className="relative flex-1">
-            <FiSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink/40" />
-            <input
-              type="text"
-              placeholder="Search orders by ID, customer name, or email..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 border border-ink/10 rounded-xl bg-white text-ink placeholder-ink/40 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
-            />
-          </div>
-          
-          <button
-            onClick={() => setShowFilters(!showFilters)}
-            className="px-4 py-2.5 border border-ink/10 rounded-xl bg-white text-ink hover:bg-mist/30 transition-all duration-300 flex items-center shadow-sm font-medium"
-          >
-            <FiFilter className="mr-2 text-accent" size={16} />
-            Filters
-          </button>
-        </div>
-
-        {showFilters && (
-          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-ink/5">
-            <select
-              value={filterStatus}
-              onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-3 py-2.5 border border-ink/10 rounded-xl bg-white text-ink focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
+        <div className="ledger-panel__body">
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <label className="relative flex-1">
+              <span className="sr-only">Search orders</span>
+              <FiSearch
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                placeholder="Search by docket, customer, or email"
+                className="w-full border border-ink/15 bg-transparent py-2.5 pl-9 pr-3 text-sm text-ink placeholder:text-ink/35 focus:border-warm-rose focus:outline-none"
+              />
+            </label>
+            <button
+              type="button"
+              onClick={() => setShowFilters((value) => !value)}
+              aria-expanded={showFilters}
+              className="ledger-button"
             >
-              <option value="">All Order Status</option>
-              {orderStatuses.map(status => (
-                <option key={status} value={status}>{status}</option>
-              ))}
-            </select>
-            
-            <select
-              value={filterPayment}
-              onChange={(e) => setFilterPayment(e.target.value)}
-              className="px-3 py-2.5 border border-ink/10 rounded-xl bg-white text-ink focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300 shadow-sm"
-            >
-              <option value="">All Payment Status</option>
-              {paymentStatuses.map(status => (
-                <option key={status} value={status}>{status}</option>
-              ))}
-            </select>
+              <FiSearch size={12} aria-hidden="true" />
+              Filters
+            </button>
           </div>
-        )}
-      </div>
 
-      {/* Orders List */}
-      <div className="space-y-4">
-        {filteredOrders.map((order) => (
-          <div key={order.id} className="order-management-card bg-white rounded-[2rem] p-6 shadow-sm border border-ink/5 overflow-hidden transition-all duration-300 hover:shadow-md">
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-              {/* Order Info */}
-              <div className="flex items-start space-x-4">
-                <div className="p-3 bg-mist/30 text-accent rounded-xl">
-                  <FiPackage size={24} />
-                </div>
-                
-                <div className="flex-1">
-                  <div className="flex flex-wrap items-center gap-3 mb-2">
-                    <h3 className="text-lg font-bold text-ink font-serif">
-                      {order.id}
-                    </h3>
-                    <span className={`px-3 py-1 text-xs font-semibold rounded-full border shadow-sm flex items-center gap-1.5 ${getStatusColor(order.orderStatus)}`}>
-                      {getStatusIcon(order.orderStatus)}
-                      {order.orderStatus}
-                    </span>
-                  </div>
-                  
-                  <div className="space-y-1 text-sm text-ink/75 font-medium">
-                    <p><strong className="text-ink">Customer:</strong> {order.customerName}</p>
-                    <p><strong className="text-ink">Email:</strong> {order.customerEmail}</p>
-                    <p><strong className="text-ink">Address:</strong> {order.customerAddress}</p>
-                    <p><strong className="text-ink">Items:</strong> {order.items.length} item(s)</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Order Details */}
-              <div className="lg:text-right space-y-2">
-                <div className="flex lg:flex-col items-center lg:items-end gap-2 lg:gap-1">
-                  <span className="text-2xl font-bold text-dark-choco font-serif">
-                    ₹{order.totalAmount.toFixed(2)}
-                  </span>
-                  <span className={`px-3 py-1 text-xs font-bold border shadow-sm ${getPaymentStatusColor(order.paymentStatus)}`}>
-                    {order.paymentStatus}
-                  </span>
-                </div>
-                
-                <div className="text-sm text-ink/70">
-                  <p><strong className="text-ink font-semibold">Method:</strong> {order.paymentMethod}</p>
-                  <p><strong className="text-ink font-semibold">Date:</strong> {order.orderDate}</p>
-                  <p><strong className="text-ink font-semibold">Delivery:</strong> {order.deliveryDate}</p>
-                </div>
-              </div>
-
-              {/* Actions */}
-              <div className="flex lg:flex-col gap-2">
+          {showFilters && (
+            <div className="mt-3 grid gap-3 border-t border-ink/10 pt-3 sm:grid-cols-2">
+              <label className="block">
+                <span className="ledger-kicker">Order status</span>
                 <select
-                  value={order.orderStatus}
-                  onChange={(e) => updateOrderStatus(order.id, e.target.value)}
-                  className="px-3 py-2 border border-ink/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent bg-white text-ink text-sm transition-all duration-300 shadow-sm font-semibold"
+                  value={filterStatus}
+                  onChange={(event) => setFilterStatus(event.target.value)}
+                  className="mt-1 w-full border border-ink/15 bg-transparent px-3 py-2 text-sm text-ink focus:border-warm-rose focus:outline-none"
                 >
-                  {orderStatuses.map(status => (
+                  <option value="">All order statuses</option>
+                  {ORDER_STATUSES.map((status) => (
                     <option key={status} value={status}>{status}</option>
                   ))}
                 </select>
-                
-                <button
-                  onClick={() => viewOrderDetails(order)}
-                  className="px-4 py-2 bg-dark-choco hover:bg-accent text-white font-semibold rounded-xl flex items-center justify-center text-sm transition-all duration-300 shadow-sm shadow-dark-choco/10 hover:shadow-accent/20"
+              </label>
+              <label className="block">
+                <span className="ledger-kicker">Payment</span>
+                <select
+                  value={filterPayment}
+                  onChange={(event) => setFilterPayment(event.target.value)}
+                  className="mt-1 w-full border border-ink/15 bg-transparent px-3 py-2 text-sm text-ink focus:border-warm-rose focus:outline-none"
                 >
-                  <FiEye className="mr-1.5" size={14} />
-                  View Details
-                </button>
-
-                {order.rawPaymentStatus === 'pending' && (
-                  <button
-                    onClick={() => markPaid(order)}
-                    className="px-4 py-2 bg-[#EAF2EE] text-[#15803D] font-semibold rounded-xl flex items-center justify-center text-sm transition-all duration-300 hover:bg-[#D1E7DD]"
-                  >
-                    <FiCheck className="mr-1.5" size={14} />
-                    Mark paid
-                  </button>
-                )}
-
-                {order.rawPaymentStatus === 'paid' && (
-                  <button
-                    onClick={() => refundOrder(order)}
-                    className="px-4 py-2 bg-red-50 text-red-700 font-semibold rounded-xl flex items-center justify-center text-sm transition-all duration-300 hover:bg-red-100"
-                  >
-                    <FiDollarSign className="mr-1.5" size={14} />
-                    Refund
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {filteredOrders.length === 0 && (
-        <div className="order-management-card text-center py-12 bg-white rounded-[2rem] border border-ink/5 shadow-sm">
-          <p className="text-ink/60 text-lg">
-            No orders found matching your criteria.
-          </p>
-        </div>
-      )}
-
-      {/* Order Details Modal */}
-      {showOrderDetails && selectedOrder && (
-        <div className="fixed inset-0 bg-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-[2.5rem] max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-ink/5 shadow-2xl product-list-card">
-            <div className="p-6 border-b border-ink/5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xl font-bold text-ink font-serif">
-                  Order Details - {selectedOrder.id}
-                </h3>
-                <button
-                  onClick={() => setShowOrderDetails(false)}
-                  className="text-ink/50 hover:text-ink w-8 h-8 rounded-full hover:bg-mist/30 transition-all duration-300 flex items-center justify-center text-lg font-bold"
-                >
-                  ✕
-                </button>
-              </div>
-            </div>
-            
-            <div className="p-6 space-y-6">
-              {/* Customer Information */}
-              <div>
-                <h4 className="text-lg font-bold text-ink font-serif mb-3">Customer Information</h4>
-                <div className="bg-mist/20 p-5 rounded-[1.5rem] border border-ink/5">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <p className="text-sm text-ink/50">Name</p>
-                      <p className="font-bold text-ink">{selectedOrder.customerName}</p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-ink/50">Email</p>
-                      <p className="font-bold text-ink">{selectedOrder.customerEmail}</p>
-                    </div>
-                    <div className="md:col-span-2">
-                      <p className="text-sm text-ink/50">Address</p>
-                      <p className="font-bold text-ink">{selectedOrder.customerAddress}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Order Items */}
-              <div>
-                <h4 className="text-lg font-bold text-ink font-serif mb-3">Order Items</h4>
-                <div className="space-y-3">
-                  {selectedOrder.items.map((item, index) => (
-                    <div key={index} className="flex items-center space-x-4 p-4 bg-mist/20 rounded-[1.5rem] border border-ink/5">
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="w-16 h-16 object-cover rounded-xl border border-ink/5"
-                        loading="lazy"
-                        onError={(e) => {
-                          e.currentTarget.src = PLACEHOLDER_IMAGE;
-                        }}
-                      />
-                      <div className="flex-1">
-                        <h5 className="font-bold text-ink">{item.name}</h5>
-                        <p className="text-sm text-ink/60 font-semibold">
-                          Size: {item.size} • Quantity: {item.quantity}
-                        </p>
-                      </div>
-                      <div className="text-right">
-                        <p className="font-bold text-dark-choco">₹{item.price.toFixed(2)}</p>
-                      </div>
-                    </div>
+                  <option value="">All payments</option>
+                  {PAYMENT_STATUSES.map((status) => (
+                    <option key={status} value={status}>{status}</option>
                   ))}
-                </div>
-              </div>
+                </select>
+              </label>
+            </div>
+          )}
 
-              {/* Order Summary */}
+          {error && (
+            <p className="mt-4 text-sm text-[#ff9aae]" role="alert">{error}</p>
+          )}
+
+          {loading ? (
+            <div className="mt-4 space-y-2">
+              {Array.from({ length: 3 }).map((_, index) => (
+                <div key={index} className="h-20 animate-pulse motion-reduce:animate-none border border-[var(--bb-line)] bg-[var(--bb-line-soft)]" />
+              ))}
+            </div>
+          ) : filteredOrders.length === 0 ? (
+            <div className="ledger-empty">
+              <p>
+                {orders.length === 0
+                  ? 'No dockets in the book yet.'
+                  : 'No dockets match this view.'}
+              </p>
+              <p className="mt-2">
+                {orders.length === 0
+                  ? 'The first storefront checkout will appear here as a docket.'
+                  : 'Clear the filters, or wait for the next checkout to land in the book.'}
+              </p>
+              {(searchTerm || filterStatus || filterPayment) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchTerm('');
+                    setFilterStatus('');
+                    setFilterPayment('');
+                  }}
+                  className="ledger-button mt-4"
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="mt-2">
+              {filteredOrders.map((order) => (
+                <article
+                  key={order.id}
+                  className="grid gap-3 border-b border-ink/10 py-4 last:border-b-0 lg:grid-cols-[8rem_minmax(0,1fr)_auto] lg:items-start"
+                >
+                  <div>
+                    <p className="ledger-docket__id">{order.id}</p>
+                    <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.1em] text-ink/40">
+                      {order.orderDate}
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      <span className={`ledger-stamp ${getStatusColor(order.orderStatus)}`}>
+                        {order.orderStatus}
+                      </span>
+                      <span className={`ledger-stamp ${getPaymentColor(order.paymentStatus)}`}>
+                        {order.paymentStatus}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="min-w-0">
+                    <p className="text-sm text-ink">{order.customerName}</p>
+                    <p className="mt-0.5 truncate font-mono text-[10px] text-ink/45">
+                      {order.customerEmail}
+                    </p>
+                    <p className="mt-1 text-xs text-ink/55">{order.customerAddress || 'No address on file'}</p>
+                    <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.1em] text-ink/40">
+                      {order.items.length} item{order.items.length === 1 ? '' : 's'} · {order.paymentMethod}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col items-start gap-2 lg:items-end">
+                    <p className="ledger-docket__total">{money(order.totalAmount)}</p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label className="sr-only" htmlFor={`status-${order.rawId}`}>
+                        Order status for {order.id}
+                      </label>
+                      <select
+                        id={`status-${order.rawId}`}
+                        value={order.orderStatus}
+                        onChange={(event) => updateOrderStatus(order, event.target.value)}
+                        className="border border-ink/15 bg-transparent px-2 py-1.5 text-xs text-ink focus:border-warm-rose focus:outline-none"
+                      >
+                        {ORDER_STATUSES.map((status) => (
+                          <option key={status} value={status}>{status}</option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedOrder(order)}
+                        className="ledger-button px-2.5 py-1.5"
+                      >
+                        <FiEye size={12} aria-hidden="true" />
+                        View
+                      </button>
+                      {order.rawPaymentStatus === 'pending' && (
+                        <button
+                          type="button"
+                          onClick={() => markPaid(order)}
+                          className="ledger-button px-2.5 py-1.5"
+                        >
+                          Mark paid
+                        </button>
+                      )}
+                      {order.rawPaymentStatus === 'paid' && (
+                        <button
+                          type="button"
+                          onClick={() => refundOrder(order)}
+                          className="ledger-button px-2.5 py-1.5 text-[#ff9aae]"
+                        >
+                          Refund
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {selectedOrder && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="order-detail-title"
+        >
+          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto border border-ink/15 bg-[#160d0f]">
+            <div className="flex items-start justify-between gap-4 border-b border-ink/10 p-5">
               <div>
-                <h4 className="text-lg font-bold text-ink font-serif mb-3">Order Summary</h4>
-                <div className="bg-mist/20 p-5 rounded-[1.5rem] border border-ink/5">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                      <p className="text-sm text-ink/50">Order Date</p>
-                      <p className="font-bold text-ink">{selectedOrder.orderDate}</p>
+                <p className="ledger-kicker">Docket</p>
+                <h2 id="order-detail-title" className="mt-1 font-serif text-3xl text-ink">
+                  {selectedOrder.id}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedOrder(null)}
+                className="p-2 text-ink/60 transition-colors hover:text-ink"
+                aria-label="Close order details"
+                autoFocus
+              >
+                <FiX size={20} />
+              </button>
+            </div>
+
+            <div className="grid gap-6 p-5 sm:grid-cols-2">
+              <div>
+                <p className="ledger-kicker">Customer</p>
+                <p className="mt-2 text-sm text-ink">{selectedOrder.customerName}</p>
+                <p className="font-mono text-[10px] text-ink/50">{selectedOrder.customerEmail}</p>
+                <p className="mt-1 text-sm text-ink/60">{selectedOrder.customerAddress}</p>
+                <p className="mt-3 ledger-kicker">Payment</p>
+                <p className="mt-1 text-sm text-ink">
+                  {selectedOrder.paymentStatus} · {selectedOrder.paymentMethod}
+                </p>
+              </div>
+              <div>
+                <p className="ledger-kicker">Notes</p>
+                <p className="mt-2 text-sm text-ink/60">{selectedOrder.note || 'No note on this docket.'}</p>
+                <p className="mt-3 ledger-kicker">History</p>
+                <p className="mt-1 font-mono text-[10px] text-ink/50">
+                  {selectedOrder.history.length} recorded event{selectedOrder.history.length === 1 ? '' : 's'}
+                </p>
+              </div>
+            </div>
+
+            <div className="border-t border-ink/10 p-5">
+              <p className="ledger-kicker">Items</p>
+              <div className="mt-3">
+                {selectedOrder.items.map((item, index) => (
+                  <div
+                    key={`${item.name}-${index}`}
+                    className="grid grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-ink/10 py-3 last:border-b-0"
+                  >
+                    <img
+                      src={item.image}
+                      alt=""
+                      className="h-12 w-12 border border-ink/10 object-cover"
+                      onError={(event) => {
+                        event.currentTarget.src = PLACEHOLDER_IMAGE;
+                      }}
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm text-ink">{item.name}</p>
+                      <p className="font-mono text-[9px] uppercase tracking-[0.1em] text-ink/40">
+                        {item.size} · qty {item.quantity}
+                      </p>
                     </div>
-                    <div>
-                      <p className="text-sm text-ink/50">Delivery Date</p>
-                      <p className="font-bold text-ink">{selectedOrder.deliveryDate || 'N/A'}</p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-ink/50">Payment Method</p>
-                      <p className="font-bold text-ink">{selectedOrder.paymentMethod}</p>
-                    </div>
+                    <p className="ledger-menu__meta">{money(item.price)}</p>
                   </div>
-                  
-                  <div className="mt-4 pt-4 border-t border-ink/10">
-                    <div className="flex justify-between items-center">
-                      <span className="text-lg font-bold text-ink">Total Amount</span>
-                      <span className="text-2xl font-bold text-dark-choco font-serif">₹{selectedOrder.totalAmount.toFixed(2)}</span>
-                    </div>
-                  </div>
-                </div>
+                ))}
+              </div>
+              <div className="mt-4 flex items-center justify-between border-t border-ink/10 pt-4">
+                <span className="ledger-kicker">Total</span>
+                <span className="font-serif text-2xl text-ink">{money(selectedOrder.totalAmount)}</span>
               </div>
             </div>
           </div>
