@@ -9,7 +9,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
-    baseURL: 'http://localhost:5174',
+    baseURL: 'http://localhost:5176',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
@@ -27,8 +27,8 @@ export default defineConfig({
       timeout: 180_000,
     },
     {
-      command: 'npm run dev -- --port 5174 --strictPort',
-      url: 'http://localhost:5174',
+      command: 'npm run dev -- --port 5176 --strictPort',
+      url: 'http://localhost:5176',
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
       env: { VITE_BACKEND_URL: 'http://localhost:5100' },
