@@ -34,7 +34,7 @@ export const sendPasswordResetEmail = async (email, resetToken, userName) => {
     const resetUrl = `${process.env.FRONTEND_URL}/reset-password/${resetToken}`;
     
     const mailOptions = {
-      from: `"Hooked On Cakes" <${process.env.EMAIL_USER}>`,
+      from: `"Hooked On Cakes" <${process.env.EMAIL_FROM || 'no-reply@furqankhan.dev'}>`,
       to: email,
       subject: 'Password Reset Request - Hooked On Cakes',
       html: `
@@ -91,7 +91,7 @@ export const sendOrderConfirmationEmail = async (email, orderDetails, userName) 
     ).join('');
 
     const mailOptions = {
-      from: `"Hooked On Cakes" <${process.env.EMAIL_USER}>`,
+      from: `"Hooked On Cakes" <${process.env.EMAIL_FROM || 'no-reply@furqankhan.dev'}>`,
       to: email,
       subject: `Order Confirmation #${orderDetails._id}`,
       html: `
@@ -160,7 +160,7 @@ export const sendOrderStatusUpdateEmail = async (email, orderDetails, newStatus,
     };
 
     const mailOptions = {
-      from: `"Hooked On Cakes" <${process.env.EMAIL_USER}>`,
+      from: `"Hooked On Cakes" <${process.env.EMAIL_FROM || 'no-reply@furqankhan.dev'}>`,
       to: email,
       subject: `Order Status Update - ${newStatus.replace(/_/g, ' ').toUpperCase()}`,
       html: `
@@ -212,7 +212,7 @@ export const sendWelcomeEmail = async (email, userName) => {
     const transporter = createTransporter();
     
     const mailOptions = {
-      from: `"Hooked On Cakes" <${process.env.EMAIL_USER}>`,
+      from: `"Hooked On Cakes" <${process.env.EMAIL_FROM || 'no-reply@furqankhan.dev'}>`,
       to: email,
       subject: 'Welcome to Hooked On Cakes! 🎂',
       html: `
