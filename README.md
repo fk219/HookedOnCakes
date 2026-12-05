@@ -336,9 +336,9 @@ Set the secrets from the env table in the Render dashboard. The comments in `ren
 
 ## Security
 
-Read [SECURITY.md](SECURITY.md) before making this repository public or reusing it.
+Read [SECURITY.md](SECURITY.md) before reusing the app or publishing changes.
 
-The old `.env` files have been removed from every reachable commit, and the remote history has been rewritten. The JWT secret and MongoDB password were rotated on Render and locally; the old Cloudinary key was deleted and replaced; Razorpay is unset; email uses Resend SMTP. The repository is public. Revoke any old Razorpay keys or Gmail app passwords in their provider dashboards if those accounts are still active. `SECURITY.md` has the full record.
+The `.env` files are gone from every reachable commit. `backend/env.txt` is gone from the current tree, but its old blob remains reachable in history; the exposed MongoDB URI is rejected and the old Cloudinary key is disabled, and the other values were rotated. Razorpay is unset, email uses Resend SMTP, and the repository is public. Recreate the repository from the cleaned tree if you want the old blob fully removed from GitHub. Revoke any old Razorpay keys or Gmail app passwords in their provider dashboards if those accounts are still active. `SECURITY.md` has the full record.
 
 ## License
 

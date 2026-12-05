@@ -6,7 +6,7 @@ Updated after the payment hardening and history cleanup.
 
 **Done**
 
-- `.env`, `backend/.env`, `frontend/.env`, and `env.txt` are no longer present in any reachable commit. The history was rewritten with `git filter-branch`, old refs were removed, the reflog was expired, and the repository was garbage-collected. The old SHA is no longer fetchable from the remote.
+- `.env`, `backend/.env`, and `frontend/.env` are no longer present in any reachable commit. `backend/env.txt` is gone from the current tree, but its old blob is still reachable in commit `c543dbe` (removed in `a963dc8`). The old MongoDB URI is rejected and the old Cloudinary API key is disabled, both verified on 2026-12-05; the other values were rotated. The remaining values are dead, but recreate the repository from the cleaned tree if you want the blob fully removed from GitHub.
 - `.env` files are ignored; only `.env.example` files are tracked.
 - JWT secret rotated on Render and in the local `.env`; sessions signed with the old secret no longer validate.
 - The MongoDB `portfolio_deployer` password was rotated in Atlas, then updated on Render and in the local `.env`. The old URI now fails authentication.
@@ -26,7 +26,7 @@ Updated after the payment hardening and history cleanup.
 
 **Public release**
 
-The sensitive app credentials that were exposed in the old history have been rotated or removed, and the old Cloudinary key has been deleted. The repository is public as of 2026-12-03. If you later recreate it from the cleaned tree, do so to eliminate GitHub's unreachable-object cache completely; then enable secret scanning and push protection.
+The sensitive app credentials that were exposed in the old history have been rotated or removed, and the old Cloudinary key has been deleted. The repository is public as of 2026-12-03. The old `backend/env.txt` blob is still reachable in history but contains only dead values; recreate the repository from the cleaned tree to eliminate GitHub's unreachable-object cache completely, then enable secret scanning and push protection.
 
 ## Payment flow
 
