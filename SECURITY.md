@@ -28,6 +28,14 @@ Updated after the payment hardening and history cleanup.
 
 The sensitive app credentials that were exposed in the old history have been rotated or removed, and the old Cloudinary key has been deleted. The repository is public as of 2026-12-03. The old `backend/env.txt` blob is still reachable in history but contains only dead values; recreate the repository from the cleaned tree to eliminate GitHub's unreachable-object cache completely, then enable secret scanning and push protection.
 
+**Verification (2026-12-05)**
+
+- The old MongoDB URI is rejected by Atlas.
+- The old Cloudinary API key is disabled.
+- An admin JWT signed with the old `JWT_SECRET` returns `401` from the live API.
+- The old Gmail SMTP credentials return `EAUTH`.
+- The Razorpay values in history are placeholder test strings and were never configured on Render.
+
 ## Payment flow
 
 ### Create an order
