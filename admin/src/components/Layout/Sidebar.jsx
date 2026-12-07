@@ -109,7 +109,7 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
               <FiShoppingBag size={16} aria-hidden="true" />
             </span>
             <span className="min-w-0">
-              <span className="block truncate text-[13px] font-semibold tracking-[-0.01em] text-[#f8e9d8]">
+              <span className="block truncate font-serif text-[20px] leading-none tracking-[-0.01em] text-[#f8e9d8]">
                 Hooked on Cakes
               </span>
               <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.18em] text-[#f8e9d8]/50">
