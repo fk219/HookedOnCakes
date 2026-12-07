@@ -11,6 +11,8 @@ import {
   FiShoppingCart,
   FiBox,
   FiMail,
+  FiUser,
+  FiShoppingBag,
   FiExternalLink
 } from 'react-icons/fi';
 import { toast } from 'react-toastify';
@@ -71,6 +73,13 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
   const storefrontUrl =
     import.meta.env.VITE_STOREFRONT_URL || 'https://hookedoncakes.furqankhan.dev';
 
+  let owner = {};
+  try {
+    owner = JSON.parse(localStorage.getItem('hoc_admin_profile') || '{}');
+  } catch {
+    owner = {};
+  }
+
   return (
     <>
       {isOpen && (
@@ -86,21 +95,26 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
         id="owner-navigation"
         aria-label="Owner navigation"
         className={`
-          fixed inset-y-0 left-0 z-50 flex w-[17.5rem] flex-col border-r border-[#f8e9d8]/10
+          fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-[#f8e9d8]/10
           bakebook-sidebar transition-transform duration-300 ease-out
-          lg:static lg:z-auto lg:translate-x-0
+          lg:static lg:z-auto lg:h-[calc(100dvh-1.5rem)] lg:w-[244px] lg:translate-x-0
+          lg:rounded-[28px] lg:border lg:border-[#f8e9d8]/10 lg:shadow-[0_30px_80px_-40px_rgba(0,0,0,0.75)]
           ${isOpen ? 'translate-x-0' : '-translate-x-full'}
           ${isOpen ? '' : 'invisible lg:visible'}
         `}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#f8e9d8]/10 px-5 py-6">
-          <NavLink to="/dashboard" className="block" onClick={close}>
-            <span className="ledger-kicker text-warm-rose/80">Hooked on Cakes</span>
-            <span className="mt-2 block font-serif text-[1.65rem] leading-none tracking-[-0.04em] text-[#f8e9d8]">
-              The bake book
+        <div className="flex h-[72px] shrink-0 items-center justify-between gap-2 border-b border-[#f8e9d8]/10 px-4">
+          <NavLink to="/dashboard" className="flex items-center gap-2.5" onClick={close}>
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#f4cf8a,#e7b45e)] text-[#160d0f] shadow-[0_10px_24px_-12px_rgba(231,180,94,0.8)]">
+              <FiShoppingBag size={16} aria-hidden="true" />
             </span>
-            <span className="mt-2 block font-mono text-[9px] uppercase tracking-[0.16em] text-[#b39a8f]">
-              Owner&apos;s ledger
+            <span className="min-w-0">
+              <span className="block truncate text-[13px] font-semibold tracking-[-0.01em] text-[#f8e9d8]">
+                Hooked on Cakes
+              </span>
+              <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.18em] text-[#f8e9d8]/50">
+                Owner&apos;s ledger
+              </span>
             </span>
           </NavLink>
           <button
@@ -125,10 +139,10 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
                       to={item.path}
                       onClick={close}
                       className={({ isActive }) =>
-                        `group flex min-h-11 items-center gap-3 border-l-2 px-3 py-2.5 text-sm transition-colors ${
+                        `group flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
                           isActive
-                            ? 'border-warm-rose bg-warm-rose/10 font-medium text-[#f4cf8a]'
-                            : 'border-transparent text-[#b39a8f] hover:border-[#f8e9d8]/25 hover:bg-[#f8e9d8]/5 hover:text-[#f8e9d8]'
+                            ? 'bg-[linear-gradient(135deg,#f4cf8a,#e7b45e)] font-semibold text-[#160d0f] shadow-[0_12px_30px_-16px_rgba(231,180,94,0.7)]'
+                            : 'text-[#b39a8f] hover:bg-[#f8e9d8]/5 hover:text-[#f8e9d8]'
                         }`
                       }
                     >
@@ -143,11 +157,27 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
         </nav>
 
         <div className="border-t border-[#f8e9d8]/10 px-3 py-4">
+          <div className="mb-2 flex items-center gap-3 rounded-xl px-3 py-2">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f8e9d8]/10 text-[#f8e9d8]">
+              <FiUser size={14} aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13px] font-medium text-[#f8e9d8]">
+                {owner.name || 'Owner'}
+              </p>
+              <p className="truncate text-[11px] text-[#f8e9d8]/55">
+                {owner.email || 'Owner account'}
+              </p>
+            </div>
+            <span className="shrink-0 rounded-full border border-[#e7b45e]/30 bg-[#e7b45e]/10 px-1.5 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.08em] text-[#e7b45e]">
+              Owner
+            </span>
+          </div>
           <a
             href={storefrontUrl}
             target="_blank"
             rel="noreferrer"
-            className="flex min-h-11 items-center justify-between gap-3 px-3 py-2.5 text-sm text-[#b39a8f] transition-colors hover:text-[#f8e9d8]"
+            className="flex min-h-11 items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm text-[#b39a8f] transition-colors hover:bg-[#f8e9d8]/5 hover:text-[#f8e9d8]"
           >
             View storefront
             <FiExternalLink size={14} aria-hidden="true" />
@@ -155,7 +185,7 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
           <button
             type="button"
             onClick={handleLogout}
-            className="flex min-h-11 w-full items-center gap-3 px-3 py-2.5 text-sm text-[#b39a8f] transition-colors hover:text-[#ff9aae]"
+            className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-[#b39a8f] transition-colors hover:bg-[#f8e9d8]/5 hover:text-[#ff9aae]"
           >
             <FiLogOut size={17} aria-hidden="true" />
             Log out

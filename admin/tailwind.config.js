@@ -16,8 +16,8 @@ export default {
       },
       fontFamily: {
         sans: ['Manrope', 'sans-serif'],
-        serif: ['"Gilda Display"', 'serif'],
-        display: ['"Gilda Display"', 'serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        display: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
     },
   },

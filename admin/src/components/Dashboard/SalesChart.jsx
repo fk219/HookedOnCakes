@@ -81,9 +81,9 @@ const SalesChart = ({ salesTrend = [] }) => {
                 contentStyle={{
                   backgroundColor: '#160d0f',
                   border: '1px solid rgba(248,233,216,0.2)',
-                  borderRadius: 2,
+                  borderRadius: 10,
                   color: '#f8e9d8',
-                  fontFamily: 'IBM Plex Mono, monospace',
+                  fontFamily: 'Manrope, sans-serif',
                   fontSize: 11
                 }}
                 labelStyle={{ color: '#b39a8f' }}
