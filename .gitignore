@@ -1,0 +1,36 @@
+# ── Node ─────────────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Environment files ─────────────────────────────────────────────────────────
+.env
+.env.local
+.env.production
+env.txt
+
+# ── Vite / Build output ───────────────────────────────────────────────────────
+frontend/dist/
+admin/dist/
+
+# ── Backend compiled frontend output ─────────────────────────────────────────
+# These are generated at deploy-time by the build script.
+# Do NOT commit them — the CI/CD platform rebuilds them fresh each deploy.
+backend/public/
+
+# ── OS / Editor ───────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+*.log
+
+# ── Misc ──────────────────────────────────────────────────────────────────────
+.cache/
+coverage/
+test-results/
+playwright-report/
+# Environment files (keep examples, ignore real values)
+.env
+.env.*
+!.env.example

@@ -1,0 +1,32 @@
+# render.yaml — Render deployment configuration
+# Docs: https://render.com/docs/render-yaml-reference
+
+services:
+  - type: web
+    name: hookedoncakes
+    runtime: node
+    region: singapore           # change to your preferred region
+    plan: free                  # or "starter" for paid
+    rootDir: .                  # monorepo root
+    buildCommand: npm run build && npm install --prefix backend
+    startCommand: cd backend && node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      # Set these as secret env vars in the Render dashboard:
+      # - key: MONGO_URI
+      # - key: JWT_SECRET
+      # - key: CLOUDINARY_CLOUD_NAME
+      # - key: CLOUDINARY_API_KEY
+      # - key: CLOUDINARY_API_SECRET
+      # - key: ADMIN_EMAIL
+      # - key: ADMIN_PASSWORD
+      # - key: RAZORPAY_KEY_ID
+      # - key: RAZORPAY_KEY_SECRET
+      # - key: EMAIL_HOST
+      # - key: EMAIL_USER
+      # - key: EMAIL_PASS
+      - key: CORS_ORIGINS
+        value: https://hookedoncakes.furqankhan.dev,https://hookedoncakes-admin.furqankhan.dev,http://localhost:5173,http://localhost:5174
