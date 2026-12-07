@@ -4,6 +4,14 @@
 
 ![Architecture](architecture.svg)
 
+| Proof | Where |
+|---|---|
+| Live storefront | https://hookedoncakes.furqankhan.dev |
+| Live owner dashboard | https://hookedoncakes-admin.furqankhan.dev |
+| Demo owner | `admin@hookedoncakes.example` / `CakeDemo123!` |
+| Tests | 48 API tests + 1 Playwright flow; `cd backend && npm test` |
+| CI | https://github.com/fk219/HookedOnCakes/actions/workflows/ci.yml |
+
 ## Problem
 
 A patisserie needs two products that share one truth: a customer storefront for cakes, custom commissions, checkout, and order history, and an owner back office for catalogue, stock, orders, refunds, customers, and the transactional email queue. The interesting work is not the shop page. It is keeping stock, money, order state, and email consistent when a checkout is retried, a refund is issued, or a webhook arrives twice.
