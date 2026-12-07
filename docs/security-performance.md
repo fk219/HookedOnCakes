@@ -15,6 +15,7 @@ Scope: the critical path from storefront checkout through admin order/refund and
 - Password reset: 3 requests / hour.
 - Order creation: 10 / hour.
 - Reviews: 5 / hour.
+- Live check: `POST /api/user/owner` returns `ratelimit-limit: 5`.
 - Validation middleware covers register, login, forgot/reset password, order creation, address, review, profile update, and order status.
 - Uploads are image-only and capped at 5 MB.
 
