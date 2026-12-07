@@ -1,0 +1,9 @@
+flowchart LR
+  S[Storefront<br/>React + Vite] -->|/api| X[Express API]
+  A[Owner dashboard<br/>React + Vite] -->|/api| X
+  X --> M[(MongoDB Atlas)]
+  X --> C[Cloudinary<br/>product images]
+  X --> R[Razorpay<br/>checkout + webhook]
+  X --> O[Email outbox worker]
+  O --> E[Resend<br/>HTTPS API]
+  R -->|signed webhook| X

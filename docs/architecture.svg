@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870.9499999999999 300.65000000000003" width="870.9499999999999" height="300.65000000000003" style="--bg:#ffffff;--fg:#1f2328;--line:#d1d9e0;--accent:#0969da;--muted:#59636e;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="S" data-to="X" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="/api" points="273.39200000000005,66.9 360.26800000000003,66.9 360.26800000000003,143.70000000000002 372.26800000000003,143.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="X" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="/api" points="249.39200000000002,148.70000000000002 360.26800000000003,148.70000000000002 360.26800000000003,151.08 372.26800000000003,151.08" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="X" data-to="M" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="489.059,154.76999999999998 507.05899999999997,154.76999999999998 507.05899999999997,73.05083333333336 525.059,73.05083333333336" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="X" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="489.059,154.76999999999998 507.05899999999997,154.76999999999998 507.05899999999997,153.40083333333337 525.059,153.40083333333337" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="X" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="372.26800000000003,158.46 348.26800000000003,158.46 348.26800000000003,219.50000000000003 348.26800000000003,219.50000000000003 348.26800000000003,221.53333333333336 201.992,221.53333333333336" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="X" data-to="O" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="489.059,154.76999999999998 507.05899999999997,154.76999999999998 507.05899999999997,226.75083333333333 525.059,226.75083333333333" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="O" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="685.569,226.75083333333336 721.569,226.75083333333336" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="X" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="signed webhook" points="201.992,239.4666666666667 237.992,239.4666666666667 237.992,241.50000000000003 360.26800000000003,241.50000000000003 360.26800000000003,165.84 372.26800000000003,165.84" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="S" data-to="X" data-label="/api">
+  <rect x="317.39200000000005" y="50.90000000000001" width="34.876" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="334.83000000000004" y="66.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">/api</text>
+</g>
+<g class="edge-label" data-from="A" data-to="X" data-label="/api">
+  <rect x="293.39200000000005" y="132.70000000000002" width="34.876" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="310.83000000000004" y="147.85000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">/api</text>
+</g>
+<g class="edge-label" data-from="R" data-to="X" data-label="signed webhook">
+  <rect x="245.992" y="225.50000000000003" width="94.27600000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="293.13" y="240.65000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">signed webhook</text>
+</g>
+<g class="node" data-id="S" data-label="Storefront
+React + Vite" data-shape="rectangle">
+  <rect x="163.27000000000004" y="40" width="110.122" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="218.33100000000005" y="66.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="218.33100000000005" dy="-3.9000000000000012">Storefront</tspan><tspan x="218.33100000000005" dy="16.900000000000002">React + Vite</tspan></text>
+</g>
+<g class="node" data-id="X" data-label="Express API" data-shape="rectangle">
+  <rect x="372.26800000000003" y="136.32" width="116.79099999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="430.6635" y="154.76999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Express API</text>
+</g>
+<g class="node" data-id="A" data-label="Owner dashboard
+React + Vite" data-shape="rectangle">
+  <rect x="101.47900000000001" y="121.80000000000001" width="147.913" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="175.43550000000002" y="148.70000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="175.43550000000002" dy="-3.9000000000000012">Owner dashboard</tspan><tspan x="175.43550000000002" dy="16.900000000000002">React + Vite</tspan></text>
+</g>
+<g class="node" data-id="M" data-label="MongoDB Atlas" data-shape="cylinder">
+  <rect x="525.059" y="54.600833333333355" width="132.352" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="525.059" y1="54.600833333333355" x2="525.059" y2="91.50083333333336" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="657.411" y1="54.600833333333355" x2="657.411" y2="91.50083333333336" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="591.235" cy="91.50083333333336" rx="66.176" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="591.235" cy="54.600833333333355" rx="66.176" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="591.235" y="73.05083333333336" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">MongoDB Atlas</text>
+</g>
+<g class="node" data-id="C" data-label="Cloudinary
+product images" data-shape="rectangle">
+  <rect x="525.059" y="126.50083333333336" width="131.611" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="590.8644999999999" y="153.40083333333337" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="590.8644999999999" dy="-3.9000000000000012">Cloudinary</tspan><tspan x="590.8644999999999" dy="16.900000000000002">product images</tspan></text>
+</g>
+<g class="node" data-id="R" data-label="Razorpay
+checkout + webhook" data-shape="rectangle">
+  <rect x="40" y="203.60000000000002" width="161.992" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="120.996" y="230.50000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="120.996" dy="-3.9000000000000012">Razorpay</tspan><tspan x="120.996" dy="16.900000000000002">checkout + webhook</tspan></text>
+</g>
+<g class="node" data-id="O" data-label="Email outbox worker" data-shape="rectangle">
+  <rect x="525.059" y="208.30083333333334" width="160.51" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="605.314" y="226.75083333333333" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Email outbox worker</text>
+</g>
+<g class="node" data-id="E" data-label="Resend
+HTTPS API" data-shape="rectangle">
+  <rect x="721.569" y="199.85083333333336" width="109.381" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="776.2595" y="226.75083333333336" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="776.2595" dy="-3.9000000000000012">Resend</tspan><tspan x="776.2595" dy="16.900000000000002">HTTPS API</tspan></text>
+</g>
+</svg>

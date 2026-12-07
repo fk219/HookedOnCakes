@@ -10,6 +10,14 @@ Hooked on Cakes is a full-stack patisserie demo: a React storefront for browsing
 
 Part of [Furqan Khan's portfolio](https://furqankhan.dev).
 
+## Review this project
+
+- [Case study](docs/case-study.md): problem, constraints, architecture, failure handling, trade-offs.
+- [Architecture](docs/architecture.svg): one diagram of the storefront, admin, API, outbox, and payments.
+- [90-second walkthrough](docs/walkthrough.md): the exact demo path and what to say.
+- [Security and performance pass](docs/security-performance.md): authz, rate limits, validation, indexes, bundle sizes, and live LCP.
+- [CI](https://github.com/fk219/HookedOnCakes/actions/workflows/ci.yml): 48 API tests plus the storefront flow.
+
 **Live:** https://hookedoncakes.furqankhan.dev · **Source:** https://github.com/fk219/HookedOnCakes · **Case study:** https://furqankhan.dev
 
 ## What it is
