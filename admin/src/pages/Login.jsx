@@ -26,6 +26,15 @@ const Login = ({ setToken }) => {
       const { data } = response;
       if (data?.success && data.token) {
         localStorage.setItem('hoc_admin_token', data.token);
+        try {
+          const saved = JSON.parse(localStorage.getItem('hoc_admin_profile') || '{}');
+          localStorage.setItem(
+            'hoc_admin_profile',
+            JSON.stringify({ ...saved, email: emailValue })
+          );
+        } catch {
+          localStorage.setItem('hoc_admin_profile', JSON.stringify({ email: emailValue }));
+        }
         setToken(data.token);
         navigate('/dashboard');
       } else {
