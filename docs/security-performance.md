@@ -54,6 +54,10 @@ Build output:
 
 The admin dashboard chunk is dominated by Recharts. It is route-lazy, so it does not block the storefront or the admin shell.
 
+## Cold start
+
+The Render API sleeps on the free plan. On a cold wake the dashboard can render its analytics error state before the request completes; reload once the API is awake and the real records appear. The demo owner login is environment-based and does not depend on the database being warm.
+
 ## Findings
 
 - **No critical authorization or validation gap found** on the reviewed path.
