@@ -1,0 +1,157 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0c0708;
+      background-image:
+        radial-gradient(circle at 78% -10%, rgba(255, 63, 111, 0.14), transparent 42rem),
+        radial-gradient(circle at 8% 34%, rgba(231, 180, 94, 0.08), transparent 34rem);
+      font-family: "Inter", sans-serif;
+      color: #f8e9d8;
+      overflow: hidden;
+    }
+    .s2-kicker {
+      position: absolute;
+      top: 72px;
+      left: 120px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(248, 233, 216, 0.55);
+    }
+    .s2-card {
+      position: absolute;
+      left: 260px;
+      top: 230px;
+      width: 900px;
+      background: #160d0f;
+      border: 1px solid rgba(248, 233, 216, 0.16);
+      border-radius: 12px;
+      padding: 44px 52px;
+    }
+    .s2-order {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 22px;
+      letter-spacing: 0.14em;
+      color: #e7b45e;
+    }
+    .s2-cake {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 46px;
+      margin-top: 16px;
+      color: #f8e9d8;
+    }
+    .s2-meta {
+      font-size: 24px;
+      color: rgba(248, 233, 216, 0.62);
+      margin-top: 14px;
+    }
+    .s2-key {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 24px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(248, 233, 216, 0.16);
+      color: rgba(248, 233, 216, 0.68);
+    }
+    .s2-key em {
+      font-style: normal;
+      color: #f8e9d8;
+      font-weight: 700;
+    }
+    .s2-chip {
+      position: absolute;
+      left: 1260px;
+      top: 330px;
+      width: 480px;
+      background: #160d0f;
+      border: 1px solid rgba(248, 233, 216, 0.16);
+      border-radius: 10px;
+      padding: 26px 32px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 23px;
+      color: rgba(248, 233, 216, 0.68);
+      opacity: 0;
+    }
+    .s2-chip em {
+      font-style: normal;
+      font-weight: 700;
+      color: #f8e9d8;
+    }
+    .s2-stamp {
+      position: absolute;
+      left: 1280px;
+      top: 560px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #9bb27b;
+      border: 4px solid #9bb27b;
+      border-radius: 8px;
+      padding: 16px 30px;
+      transform: rotate(-6deg);
+      opacity: 0;
+    }
+    .s2-side {
+      position: absolute;
+      left: 260px;
+      top: 780px;
+      width: 1400px;
+      font-size: 25px;
+      color: rgba(248, 233, 216, 0.62);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+    <div id="s2-kicker-clip" class="clip" data-start="0.05" data-duration="4.55" data-track-index="1">
+      <p id="s2-kicker" class="s2-kicker">Checkout · One key, one order</p>
+    </div>
+
+    <div id="s2-card-clip" class="clip" data-start="0.15" data-duration="4.45" data-track-index="2">
+      <div id="s2-card" class="s2-card">
+        <span class="s2-order">ORDER · 8-331</span>
+        <p class="s2-cake">Midnight Berry — 8 inch</p>
+        <p class="s2-meta">cream cheese frosting · gold-dusted · collects Friday</p>
+        <p class="s2-key">idempotency key <em>ord-8-331-7f2</em></p>
+      </div>
+    </div>
+
+    <div id="s2-chip-clip" class="clip" data-start="1.5" data-duration="3.1" data-track-index="3">
+      <div id="s2-chip" class="s2-chip">attempt 2 · <em>same key</em> · returns the existing order</div>
+    </div>
+
+    <div id="s2-stamp-clip" class="clip" data-start="2.3" data-duration="2.3" data-track-index="4">
+      <div id="s2-stamp" class="s2-stamp">SAME ORDER</div>
+    </div>
+
+    <div id="s2-side-clip" class="clip" data-start="3.2" data-duration="1.4" data-track-index="5">
+      <p id="s2-side" class="s2-side">never a double charge, never a second cake</p>
+    </div>
+
+    <!-- SFX -->
+    <audio id="s2-chip" data-start="1.55" data-duration="0.06" data-track-index="8" data-volume="0.45" src="assets/sfx/tick-soft.ogg"></audio>
+    <audio id="s2-stamp" data-start="2.35" data-duration="0.12" data-track-index="8" data-volume="0.75" src="assets/sfx/flip.ogg"></audio>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s2-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s2-card", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 0.15);
+    tl.fromTo("#s2-chip", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 1.5);
+
+    // beat-locked: SAME ORDER stamp
+    tl.fromTo(
+      "#s2-stamp",
+      { opacity: 0, scale: 1.7, rotate: 4 },
+      { opacity: 1, scale: 1, rotate: -6, duration: 0.32, ease: "power4.in" },
+      2.3
+    );
+    tl.fromTo("#s2-side", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.2);
+    tl.to(["#s2-kicker-clip", "#s2-card-clip", "#s2-chip-clip", "#s2-stamp-clip", "#s2-side-clip"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.25);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

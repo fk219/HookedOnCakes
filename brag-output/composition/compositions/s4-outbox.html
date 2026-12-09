@@ -1,0 +1,123 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0c0708;
+      background-image:
+        radial-gradient(circle at 78% -10%, rgba(255, 63, 111, 0.14), transparent 42rem),
+        radial-gradient(circle at 8% 34%, rgba(231, 180, 94, 0.08), transparent 34rem);
+      font-family: "Inter", sans-serif;
+      color: #f8e9d8;
+      overflow: hidden;
+    }
+    .s4-kicker {
+      position: absolute;
+      top: 72px;
+      left: 120px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(248, 233, 216, 0.55);
+    }
+    .s4-card {
+      position: absolute;
+      left: 260px;
+      top: 240px;
+      width: 900px;
+      background: #160d0f;
+      border: 1px solid rgba(248, 233, 216, 0.16);
+      border-radius: 12px;
+      padding: 42px 50px;
+    }
+    .s4-msg {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 24px;
+      color: #f8e9d8;
+      line-height: 1.8;
+    }
+    .s4-msg .key { color: #e7b45e; font-weight: 700; }
+    .s4-state {
+      margin-top: 26px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 23px;
+      color: rgba(248, 233, 216, 0.62);
+    }
+    .s4-fail {
+      position: absolute;
+      left: 260px;
+      top: 640px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #ff3f6f;
+      opacity: 0;
+    }
+    .s4-retry {
+      position: absolute;
+      left: 260px;
+      top: 720px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #9bb27b;
+      opacity: 0;
+    }
+    .s4-side {
+      position: absolute;
+      left: 1280px;
+      top: 280px;
+      width: 500px;
+      font-size: 26px;
+      color: rgba(248, 233, 216, 0.68);
+      line-height: 1.6;
+    }
+    .s4-side strong { color: #f8e9d8; }
+  </style>
+
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div id="s4-kicker-clip" class="clip" data-start="0.05" data-duration="4.55" data-track-index="1">
+      <p id="s4-kicker" class="s4-kicker">Email · Outbox before send</p>
+    </div>
+
+    <div id="s4-card-clip" class="clip" data-start="0.15" data-duration="4.45" data-track-index="2">
+      <div id="s4-card" class="s4-card">
+        <p class="s4-msg">
+          intent — order confirmation<br />
+          to <span class="key">nadia@example.com</span><br />
+          written to the outbox <span class="key">before</span> any send
+        </p>
+        <p class="s4-state">state: pending → sending → sent | failed (kept)</p>
+      </div>
+    </div>
+
+    <div id="s4-fail-clip" class="clip" data-start="1.9" data-duration="2.7" data-track-index="3">
+      <p id="s4-fail" class="s4-fail">send failed — error recorded, message kept</p>
+    </div>
+
+    <div id="s4-retry-clip" class="clip" data-start="3.1" data-duration="1.5" data-track-index="4">
+      <p id="s4-retry" class="s4-retry">retry #1 · backoff 30s · sent</p>
+    </div>
+
+    <div id="s4-side-clip" class="clip" data-start="0.9" data-duration="3.7" data-track-index="3">
+      <p id="s4-side" class="s4-side"><strong>Nothing is lost.</strong> The owner's dashboard lists every send and can retry it by hand.</p>
+    </div>
+
+    <!-- SFX -->
+    <audio id="s4-t1" data-start="1.95" data-duration="0.06" data-track-index="8" data-volume="0.5" src="assets/sfx/tick-soft.ogg"></audio>
+    <audio id="s4-t2" data-start="3.15" data-duration="0.06" data-track-index="8" data-volume="0.5" src="assets/sfx/tick-soft.ogg"></audio>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s4-card", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 0.15);
+    tl.fromTo("#s4-side", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.9);
+    tl.fromTo("#s4-fail", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 1.9);
+    tl.fromTo("#s4-retry", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.1);
+    tl.to(["#s4-kicker-clip", "#s4-card-clip", "#s4-fail-clip", "#s4-retry-clip", "#s4-side-clip"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.25);
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

@@ -1,0 +1,1 @@
+﻿HookedOnCakes: a patisserie storefront and owner dashboard sharing one truth. Retried checkouts hit an idempotency key, stock is reserved atomically and released on refund, and email goes through an outbox that retries visibly - stock, money, order state, and email never drift apart.

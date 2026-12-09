@@ -1,0 +1,145 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0c0708;
+      background-image:
+        radial-gradient(circle at 78% -10%, rgba(255, 63, 111, 0.14), transparent 42rem),
+        radial-gradient(circle at 8% 34%, rgba(231, 180, 94, 0.08), transparent 34rem);
+      font-family: "Inter", sans-serif;
+      color: #f8e9d8;
+      overflow: hidden;
+    }
+    .s3-kicker {
+      position: absolute;
+      top: 72px;
+      left: 120px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(248, 233, 216, 0.55);
+    }
+    .s3-row {
+      position: absolute;
+      left: 260px;
+      top: 260px;
+      width: 1000px;
+      background: #160d0f;
+      border: 1px solid rgba(248, 233, 216, 0.16);
+      border-radius: 12px;
+      padding: 38px 48px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+    .s3-cake {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 38px;
+      color: #f8e9d8;
+    }
+    .s3-size {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 22px;
+      color: rgba(248, 233, 216, 0.62);
+    }
+    .s3-qty {
+      margin-left: auto;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 44px;
+      font-weight: 700;
+      color: #e7b45e;
+    }
+    .s3-evt {
+      position: absolute;
+      left: 260px;
+      width: 1000px;
+      background: #1b0f11;
+      border: 1px solid rgba(248, 233, 216, 0.16);
+      border-radius: 10px;
+      padding: 26px 36px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+    }
+    .s3-evt--1 { top: 560px; }
+    .s3-evt--2 { top: 680px; }
+    .s3-evt-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .s3-evt-label--honey { color: #e7b45e; }
+    .s3-evt-label--pist { color: #9bb27b; }
+    .s3-evt-text {
+      font-size: 24px;
+      color: rgba(248, 233, 216, 0.68);
+      margin-left: auto;
+    }
+    .s3-side {
+      position: absolute;
+      left: 1360px;
+      top: 300px;
+      width: 440px;
+      font-size: 25px;
+      color: rgba(248, 233, 216, 0.68);
+      line-height: 1.6;
+    }
+    .s3-side strong { color: #f8e9d8; }
+  </style>
+
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div id="s3-kicker-clip" class="clip" data-start="0.05" data-duration="4.55" data-track-index="1">
+      <p id="s3-kicker" class="s3-kicker">Stock · Reserved atomically</p>
+    </div>
+
+    <div id="s3-row-clip" class="clip" data-start="0.15" data-duration="4.45" data-track-index="2">
+      <div id="s3-row" class="s3-row">
+        <div>
+          <p class="s3-cake">Midnight Berry</p>
+          <p class="s3-size">8-inch · one row per product size</p>
+        </div>
+        <span id="s3-qty" class="s3-qty">qty 3</span>
+      </div>
+    </div>
+
+    <div id="s3-evt1-clip" class="clip" data-start="1.4" data-duration="3.2" data-track-index="3">
+      <div id="s3-evt1" class="s3-evt s3-evt--1">
+        <span class="s3-evt-label s3-evt-label--honey">RESERVED</span>
+        <span class="s3-evt-text">qty 3 → 2, before the order is accepted</span>
+      </div>
+    </div>
+
+    <div id="s3-evt2-clip" class="clip" data-start="2.6" data-duration="2" data-track-index="4">
+      <div id="s3-evt2" class="s3-evt s3-evt--2">
+        <span class="s3-evt-label s3-evt-label--pist">REFUND → RELEASED</span>
+        <span class="s3-evt-text">qty 2 → 3, tied to the transition, not a click</span>
+      </div>
+    </div>
+
+    <div id="s3-side-clip" class="clip" data-start="2.0" data-duration="2.6" data-track-index="5">
+      <p id="s3-side" class="s3-side"><strong>One row per product size.</strong> The reserve and release are atomic — no oversell, no phantom stock.</p>
+    </div>
+
+    <!-- SFX -->
+    <audio id="s3-t1" data-start="1.45" data-duration="0.06" data-track-index="8" data-volume="0.5" src="assets/sfx/tick-soft.ogg"></audio>
+    <audio id="s3-t2" data-start="2.65" data-duration="0.06" data-track-index="8" data-volume="0.5" src="assets/sfx/tick-soft.ogg"></audio>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s3-row", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 0.15);
+    tl.fromTo("#s3-evt1", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 1.4);
+    tl.to("#s3-qty", { textContent: "qty 2", duration: 0.01 }, 1.45);
+    tl.fromTo("#s3-evt2", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 2.6);
+    tl.to("#s3-qty", { textContent: "qty 3", duration: 0.01 }, 2.65);
+    tl.fromTo("#s3-side", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.0);
+    tl.to(["#s3-kicker-clip", "#s3-row-clip", "#s3-evt1-clip", "#s3-evt2-clip", "#s3-side-clip"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.25);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

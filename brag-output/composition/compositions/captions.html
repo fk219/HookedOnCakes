@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .cap {
+      position: absolute;
+      left: 120px;
+      bottom: 84px;
+      background: rgba(248, 233, 216, 0.92);
+      color: #0c0708;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 1;
+      padding: 20px 30px;
+      border-radius: 10px;
+    }
+    .cap em {
+      color: #a83220;
+      font-style: normal;
+    }
+  </style>
+
+  <div id="root" data-composition-id="caps" data-width="1920" data-height="1080">
+    <div id="cap-1" class="clip" data-start="0.5" data-duration="2.5" data-track-index="2">
+      <p id="cap1-text" class="cap">Two storefronts. <em>One truth.</em></p>
+    </div>
+    <div id="cap-2" class="clip" data-start="3.4" data-duration="4.2" data-track-index="2">
+      <p id="cap2-text" class="cap">Same order. <em>Never a double.</em></p>
+    </div>
+    <div id="cap-3" class="clip" data-start="8.0" data-duration="4.2" data-track-index="2">
+      <p id="cap3-text" class="cap">Reserved <em>atomically.</em></p>
+    </div>
+    <div id="cap-4" class="clip" data-start="12.6" data-duration="4" data-track-index="2">
+      <p id="cap4-text" class="cap">Outbox <em>before</em> send.</p>
+    </div>
+    <div id="cap-5" class="clip" data-start="17.4" data-duration="3.4" data-track-index="2">
+      <p id="cap5-text" class="cap">Sweet shop, hard problems.</p>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const entries = [
+      ["#cap1-text", 0.5],
+      ["#cap2-text", 3.4],
+      ["#cap3-text", 8.0],
+      ["#cap4-text", 12.6],
+      ["#cap5-text", 17.4]
+    ];
+    entries.forEach(([sel, at]) => {
+      tl.fromTo(sel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, at);
+    });
+    window.__timelines["caps"] = tl;
+  </script>
+</template>
