@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "historyId": "727371d6-a9e3-4642-9ff7-688aa1adf2e3",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/footage/03-deep.png": {
+      "hash": "d248f276b4416eed7f0f8c0cfdedd27f9747ac5070c3dd2e6aab32b6281cf2c0",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\727371d6-a9e3-4642-9ff7-688aa1adf2e3\\blobs\\d2\\d248f276b4416eed7f0f8c0cfdedd27f9747ac5070c3dd2e6aab32b6281cf2c0"
+    },
+    "assets/footage/04-end.png": {
+      "hash": "8ab788d8528264778a11875369238c7657f33e2babfc8189ec71534627de47df",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\727371d6-a9e3-4642-9ff7-688aa1adf2e3\\blobs\\8a\\8ab788d8528264778a11875369238c7657f33e2babfc8189ec71534627de47df"
+    },
+    "assets/sfx/land.ogg": {
+      "hash": "8a5c85c0009cfd985634e8fdb4e0350690be5d85fd49f43a90b35c7de0bef7c0",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\727371d6-a9e3-4642-9ff7-688aa1adf2e3\\blobs\\8a\\8a5c85c0009cfd985634e8fdb4e0350690be5d85fd49f43a90b35c7de0bef7c0"
+    },
+    "assets/voiceover.wav": {
+      "hash": "d2ce7bb8f53b7392ce26ac7928546853e972d4c41c4fd7ac1d20b3bb7641d11a",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\727371d6-a9e3-4642-9ff7-688aa1adf2e3\\blobs\\d2\\d2ce7bb8f53b7392ce26ac7928546853e972d4c41c4fd7ac1d20b3bb7641d11a"
+    },
+    "compositions/s1-hero.html": {
+      "hash": "59e9f3a5926aefadb34c7a5bafb364bd82b64f37d1e094563c38865ffb8f5692",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\727371d6-a9e3-4642-9ff7-688aa1adf2e3\\blobs\\59\\59e9f3a5926aefadb34c7a5bafb364bd82b64f37d1e094563c38865ffb8f5692"
+    },
+    "compositions/s2-demo.html": {
+      "hash": "58ed671a7620251967199532db878f0173066948fab7b9668f4d777b92f815bc",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\727371d6-a9e3-4642-9ff7-688aa1adf2e3\\blobs\\58\\58ed671a7620251967199532db878f0173066948fab7b9668f4d777b92f815bc"
+    },
+    "compositions/s3-inter.html": {
+      "hash": "63a49302e308e676fa3ea01cda90488732145fe4412852833043130552649ad1",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\727371d6-a9e3-4642-9ff7-688aa1adf2e3\\blobs\\63\\63a49302e308e676fa3ea01cda90488732145fe4412852833043130552649ad1"
+    },
+    "compositions/s4-mid.html": {
+      "hash": "2f7e92427442f3dace536bdb21963cca7bba6ec8e58d3d1ab182174ac959f1f0",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\727371d6-a9e3-4642-9ff7-688aa1adf2e3\\blobs\\2f\\2f7e92427442f3dace536bdb21963cca7bba6ec8e58d3d1ab182174ac959f1f0"
+    },
+    "compositions/s5-deep.html": {
+      "hash": "6486244f134739cccab97542b98637ef32138a0c2c724c00d13cc5038f82a30f",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\727371d6-a9e3-4642-9ff7-688aa1adf2e3\\blobs\\64\\6486244f134739cccab97542b98637ef32138a0c2c724c00d13cc5038f82a30f"
+    },
+    "compositions/s6-outro.html": {
+      "hash": "f6c2c1ed653d5d51683b32b701f9a048436ea92d10ac302a158ff84f9fc85b03",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\727371d6-a9e3-4642-9ff7-688aa1adf2e3\\blobs\\f6\\f6c2c1ed653d5d51683b32b701f9a048436ea92d10ac302a158ff84f9fc85b03"
+    },
+    "index.html": {
+      "hash": "b516008bc36ff402ebf98623ebd459d0e280b82f1876d3c79e2c2cff353b84ef",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\727371d6-a9e3-4642-9ff7-688aa1adf2e3\\blobs\\b5\\b516008bc36ff402ebf98623ebd459d0e280b82f1876d3c79e2c2cff353b84ef"
+    },
+    "assets/footage/01-hero.png": {
+      "hash": "849c85fccdf86e78b04504236766a849213457c5c288db41217277e4fc5a5cf3",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\727371d6-a9e3-4642-9ff7-688aa1adf2e3\\blobs\\84\\849c85fccdf86e78b04504236766a849213457c5c288db41217277e4fc5a5cf3"
+    },
+    "assets/footage/02-mid.png": {
+      "hash": "07936f676b9467514a8415f5e2f44450389175d494e91f1e029a893182e1f68f",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\727371d6-a9e3-4642-9ff7-688aa1adf2e3\\blobs\\07\\07936f676b9467514a8415f5e2f44450389175d494e91f1e029a893182e1f68f"
+    },
+    "assets/footage/demo.mp4": {
+      "hash": "b03ebc946c80ca5ccb7de44008d0011eb782ccf9d5840e244b73a2284c1ee00e",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\727371d6-a9e3-4642-9ff7-688aa1adf2e3\\blobs\\b0\\b03ebc946c80ca5ccb7de44008d0011eb782ccf9d5840e244b73a2284c1ee00e"
+    },
+    "assets/music/happy-beats-business-moves-vol-10-by-ende-dot-app.mp3": {
+      "hash": "f9912f2c962ada1e579f5ccc5a7d854d67e5e81ee96a7dd8c885a8480ae58d09",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\727371d6-a9e3-4642-9ff7-688aa1adf2e3\\blobs\\f9\\f9912f2c962ada1e579f5ccc5a7d854d67e5e81ee96a7dd8c885a8480ae58d09"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "908c2617-d005-4166-ba51-1db531b1ffb9"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "908c2617-d005-4166-ba51-1db531b1ffb9",
+        "scope": "project",
+        "report": "E:\\FKodeLabs\\Portfolio Projects\\HookedOnCakes\\brag-output\\composition-v3\\.hyperframes\\artifacts\\checks\\908c2617-d005-4166-ba51-1db531b1ffb9.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796922647329,
+        "contentHash": "f59530a9486787f0a1344e8ef4137a57925317acb7432cc085745dbf7a4dbdd1",
+        "revision": null,
+        "inputFingerprint": "b744e3e6e340a08f43a4a4ed0a9e09703308560a68b115869cad2fa45a7e8463",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "d82c6fcf-f422-4980-b6d3-cfa85d4a7446",
+      "completedAt": 1796923428326,
+      "output": "E:\\FKodeLabs\\Portfolio Projects\\HookedOnCakes\\brag-output\\brag-v3.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}
